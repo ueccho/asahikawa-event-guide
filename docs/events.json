@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T22:20:35+09:00",
+  "updated_at": "2026-12-05T23:06:01+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -47,6 +47,30 @@
       "source_url": "https://lifefit.tech/store/asahikawaasahimachi/",
       "source_name": "LifeFit公式サイト",
       "approved_at": "2026-12-05T22:19:38+09:00"
+    },
+    {
+      "id": "kodomo-opera-mittsu-no-kobuta-20261212",
+      "kind": "event",
+      "title": "こどもオペラ「3匹のこぶた」",
+      "categories": [
+        "event",
+        "family",
+        "music"
+      ],
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "date_label": "12/12（土）",
+      "meta": "開場13:30／開演14:00（上演約60分）｜大雪クリスタルホール コンサートホール（旭川市神楽3条7丁目）｜大人2,000円・3歳〜中学生500円・2歳以下無料（当日券は各500円増）",
+      "description": "童謡とオペラの名曲を組み合わせた、小さな子ども連れでも楽しめるファミリー向けクラシックコンサート。",
+      "links": [
+        {
+          "label": "大雪クリスタルホール公式サイト（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-03/d084916.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-03/d084916.html",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-05T23:06:01+09:00"
     },
     {
       "id": "yukinowa-christmas-20261219",
