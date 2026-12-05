@@ -12,6 +12,11 @@ sources:
     url: https://www.city.asahikawa.hokkaido.jp/event/event.html
     note: 件数が多い。公民館の「開放事業」（卓球・囲碁将棋などの定例開放）とサークル体験は除く。講座・コンサート・子ども向け・展示は拾う
 
+  - name: 旭川市 イベントカレンダー（翌月分）
+    type: official
+    url: https://www.city.asahikawa.hokkaido.jp/event/event{NEXT_YYYYMM}.html
+    note: 上と同じ。{NEXT_YYYYMM} は自動で翌月になる
+
   - name: 旭川市 祭り・催し
     type: official
     url: https://www.city.asahikawa.hokkaido.jp/event/category-01/event.html
@@ -42,6 +47,30 @@ sources:
     url: https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/
     note: 行事予定は情報誌「CADENZA」（PDF）に載っている。お知らせ記事とCADENZAのページをたどって読む
 
+  - name: 旭川経済新聞 ヘッドライン（自社記事）
+    type: official
+    url: https://asahikawa.keizai.biz/headline/archives/1/
+    note: 自社記事。開店・イベントの記事を拾う。リンク名は「関連記事（旭川経済新聞） ↗」、出典は記事のURL
+
+  - name: asatan 新店
+    type: aggregator
+    url: https://asatan.com/keyword/247
+    note: 開店情報。店の公式サイト・SNS・運営会社の発表があればそちらも出典にする
+
+  - name: asatan イベント
+    type: aggregator
+    url: https://asatan.com/event
+
+  - name: ライナーウェブ イベント
+    type: aggregator
+    url: https://liner.jp/event
+    note: 相談会・住宅見学会・セミナーなど営業目的のものは入れない
+
+  - name: PR TIMES「旭川」検索
+    type: aggregator
+    url: https://prtimes.jp/main/action.php?run=html&page=searchkey&search_word=%E6%97%AD%E5%B7%9D
+    note: 全国の発表が混ざる。対象地域で開かれるイベント・開店・期間限定ショップだけ拾う。出典はプレスリリースのURL
+
   - name: HOKKAIDO LOVE!（北海道公式観光サイト）旭川・層雲峡エリア
     type: aggregator
     url: https://www.visit-hokkaido.jp/event/index_1_2_11.html
@@ -50,6 +79,20 @@ sources:
     type: aggregator
     url: https://www.gutabi.jp/event/
     note: 道全体。対象地域のものだけ拾う
+
+  - name: 旭川市 報道発表（報道依頼文書）
+    type: official
+    url: https://www.city.asahikawa.hokkaido.jp/700/723/729/index.html
+    note: 年度ごとの一覧。イベント・行事、新施設の開業などだけ拾う。入札・契約・会議・募集は入れない
+
+  - name: イオンモール旭川駅前 イベント
+    type: official
+    url: https://asahikawaekimae.aeonmall.jp/event
+
+  - name: イオンモール旭川西 イベント・お知らせ
+    type: official
+    url: https://asahikawanishi-aeonmall.com/news
+    note: イベントニュースのみ。セール・販売会（オンワード特別販売会など）は入れない
 
 # 外したもの
 # - イベンティア：AIの読み取りでページが開けなかった

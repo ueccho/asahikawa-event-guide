@@ -38,6 +38,23 @@ def issue_body(ev):
 """
 
 
+def bigrams(s):
+    return {s[i:i + 2] for i in range(len(s) - 1)} or {s}
+
+
+def similar(a, b):
+    """開始日・終了日が同じで、名前がほぼ同じなら同じイベントとみなす"""
+    if a["start"] != b["start"] or a["end"] != b["end"]:
+        return False
+    x, y = norm(a["title"]), norm(b["title"])
+    if not x or not y:
+        return False
+    if x in y or y in x:
+        return True
+    bx, by = bigrams(x), bigrams(y)
+    return len(bx & by) / len(bx | by) >= 0.6
+
+
 def main():
     cands = load(ROOT / "candidates" / "new.json", [])
     if not isinstance(cands, list) or not cands:
@@ -48,6 +65,7 @@ def main():
     ids = set(known["ids"]) | {e["id"] for e in published}
     urls = set(known["urls"])
     keys = set(known["keys"]) | {norm(e["title"]) + e["start"] for e in published}
+    seen = [{"title": e["title"], "start": e["start"], "end": e["end"]} for e in published] + known.get("events", [])
 
     subprocess.run(["gh", "label", "create", LABEL, "--color", "1769c2", "--force"], capture_output=True)
     made = 0
@@ -57,15 +75,17 @@ def main():
             print("スキップ（形式エラー）:", ev.get("title"), errs)
             continue
         key = norm(ev["title"]) + ev["start"]
-        if ev["id"] in ids or key in keys or (ev["source_url"] in urls and ev["kind"] != "program"):
+        if ev["id"] in ids or key in keys or any(similar(ev, o) for o in seen):
             print("スキップ（既出）:", ev["title"])
             continue
         title = f"{ev['date_label']}｜{ev['title']}".replace("\n", " ")
         gh("issue", "create", "--title", title[:200], "--label", LABEL, "--body-file", "-", input=issue_body(ev))
         ids.add(ev["id"]); keys.add(key); urls.add(ev["source_url"])
+        seen.append({"title": ev["title"], "start": ev["start"], "end": ev["end"]})
         made += 1
         print("Issue作成:", title)
-    save(KNOWN, {"ids": sorted(ids), "urls": sorted(urls), "keys": sorted(keys)})
+    events_log = [o for o in seen if o not in [{"title": e["title"], "start": e["start"], "end": e["end"]} for e in published]]
+    save(KNOWN, {"ids": sorted(ids), "urls": sorted(urls), "keys": sorted(keys), "events": events_log[-500:]})
     print(f"{made}件のIssueを作成")
 
 
