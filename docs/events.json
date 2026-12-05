@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T23:06:01+09:00",
+  "updated_at": "2026-12-05T23:06:29+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -71,6 +71,29 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-03/d084916.html",
       "source_name": "大雪クリスタルホール",
       "approved_at": "2026-12-05T23:06:01+09:00"
+    },
+    {
+      "id": "kurosaki-takumi-piano-recital-20261212",
+      "kind": "event",
+      "title": "黒崎拓海ピアノリサイタル ～名曲とともに～",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "date_label": "12/12（土）",
+      "meta": "開場13:30／開演14:00｜神楽公民館・木楽輪（旭川市神楽3条6丁目1番12号）｜前売一般2,500円・学生2,000円（当日券+500円、全席自由）",
+      "description": "旭川出身のピアニスト黒崎拓海さんが地元に凱旋し、クラシックの名曲を演奏するリサイタル。",
+      "links": [
+        {
+          "label": "公式案内（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-09/d084922.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-09/d084922.html",
+      "source_name": "黒崎拓海ピアノリサイタル実行委員会",
+      "approved_at": "2026-12-05T23:06:29+09:00"
     },
     {
       "id": "yukinowa-christmas-20261219",
