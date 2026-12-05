@@ -2,7 +2,7 @@ name: 収集（観測先を見に行って候補を作る）
 
 on:
   schedule:
-    - cron: "0 21,3,9 * * *"   # 日本時間 6時・12時・18時
+    - cron: "0 21,9 * * *"   # 日本時間 6時・18時
   workflow_dispatch:
 
 permissions:
@@ -27,6 +27,11 @@ jobs:
       - name: Claude Code を入れる
         run: npm install -g @anthropic-ai/claude-code
 
+      - name: CoCoDeのカレンダーを取ってくる
+        run: |
+          mkdir -p work
+          curl -sfL -o work/cocode.ics 'https://calendar.google.com/calendar/ical/cocodeasahikawa%40gmail.com/public/basic.ics' || echo 'CoCoDeのカレンダーは取得できませんでした'
+
       - name: 観測してAIで候補を作る
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -35,8 +40,9 @@ jobs:
           TODAY=$(TZ=Asia/Tokyo date +%Y-%m-%d)
           PROMPT=$(sed "s/{{TODAY}}/$TODAY/g" prompts/collect.md)
           claude -p "$PROMPT" \
+            --model sonnet \
             --allowedTools "WebFetch,WebSearch,Read,Write,Edit" \
-            --max-turns 120
+            --max-turns 150
           echo "---- 候補 ----"
           cat candidates/new.json
 

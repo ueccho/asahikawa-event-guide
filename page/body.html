@@ -1,4 +1,4 @@
-<div id="asahikawa-event-guide" data-src="https://raw.githubusercontent.com/GITHUBユーザー名/asahikawa-event-guide/main/docs/events.json" data-current-view="near" data-current-category="all">
+<div id="asahikawa-event-guide" data-src="https://raw.githubusercontent.com/ueccho/asahikawa-event-guide/main/docs/events.json" data-current-view="near" data-current-category="all">
 <!-- ヒーロー画像（任意）：画像をCMSにアップしてsrcを差し替え。不要ならこのままでOK -->
 <!-- <p class="keg-hero"><img alt="旭川イベントガイド｜今日・今週末・直近イベント情報" src="画像のURL" width="1280" height="670"></p> -->
 
@@ -147,7 +147,8 @@ function init(data){
   r.querySelector('.keg-filters').hidden=false;r.querySelector('.keg-categories').hidden=false;
   show();setInterval(show,60000);
 }
-var src=r.getAttribute('data-src');
+var DEFAULT_SRC='https://raw.githubusercontent.com/ueccho/asahikawa-event-guide/main/docs/events.json';
+var src=r.getAttribute('data-src');if(!src||src.indexOf('ueccho')<0)src=DEFAULT_SRC;
 fetch(src+(src.indexOf('?')<0?'?':'&')+'t='+Math.floor(Date.now()/300000),{cache:'no-store'})
   .then(function(res){if(!res.ok)throw new Error(res.status);return res.json();})
   .then(init)

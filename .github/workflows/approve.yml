@@ -43,7 +43,7 @@ jobs:
           npm install -g @anthropic-ai/claude-code
           TODAY=$(TZ=Asia/Tokyo date +%Y-%m-%d)
           PROMPT=$(sed "s/{{TODAY}}/$TODAY/g" prompts/revise.md)
-          claude -p "$PROMPT" --allowedTools "WebFetch,Read,Write,Edit" --max-turns 30
+          claude -p "$PROMPT" --model sonnet --allowedTools "WebFetch,Read,Write,Edit" --max-turns 30
           cat work/event.json
 
       - name: events.json に反映して保存

@@ -3,12 +3,14 @@
 # type:
 #   official   … 主催者・自治体・会場など一次情報。出典リンクにそのまま使う
 #   aggregator … まとめサイト。ネタ探し用。掲載時は公式ページを探して出典にする
+#   file       … 事前にダウンロードしておいたファイル（url はファイルの場所）
 # url が空のものはスキップされる
 
 sources:
   - name: 旭川市 イベントカレンダー
     type: official
     url: https://www.city.asahikawa.hokkaido.jp/event/event.html
+    note: 件数が多い。公民館の「開放事業」（卓球・囲碁将棋などの定例開放）とサークル体験は除く。講座・コンサート・子ども向け・展示は拾う
 
   - name: 旭川市 祭り・催し
     type: official
@@ -22,14 +24,23 @@ sources:
     type: official
     url: https://www.kaimonokouen.com/event_calendar
 
-  - name: 旭川市市民活動交流センター CoCoDe
-    type: official
-    url: ""   # 公式サイトのURLが確認できたら入れる
+  - name: 旭川市市民活動交流センター CoCoDe（Googleカレンダー）
+    type: file
+    url: work/cocode.ics
+    note: 公式サイト https://cocode.jp に埋め込まれた公開カレンダー。出典リンクは https://cocode.jp
 
-  - name: イベンティア（北海道）
-    type: aggregator
-    url: https://event-ia.com/ja/are/pref/01
-    note: 北海道全体なので旭川・上川の分だけ拾う
+  - name: 旭山動物園 イベント一覧
+    type: official
+    url: https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event.html
+
+  - name: 旭川市科学館サイパル イベント一覧
+    type: official
+    url: https://www.city.asahikawa.hokkaido.jp/science/20/d072584.html
+
+  - name: 大雪クリスタルホール
+    type: official
+    url: https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/
+    note: 行事予定は情報誌「CADENZA」（PDF）に載っている。お知らせ記事とCADENZAのページをたどって読む
 
   - name: HOKKAIDO LOVE!（北海道公式観光サイト）旭川・層雲峡エリア
     type: aggregator
@@ -38,6 +49,8 @@ sources:
   - name: ぐうたび北海道 イベントカレンダー
     type: aggregator
     url: https://www.gutabi.jp/event/
+    note: 道全体。対象地域のものだけ拾う
 
-# イベントバンクは一般公開の一覧ページがなく、データ提供は「イベント情報API配信」（要問い合わせ）。
-# 使う場合は契約後に別途組み込む。
+# 外したもの
+# - イベンティア：AIの読み取りでページが開けなかった
+# - イベントバンク：一般公開の一覧ページがなく、データ提供は「イベント情報API配信」（要問い合わせ）
