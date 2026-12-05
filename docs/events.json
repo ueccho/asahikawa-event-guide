@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T23:06:29+09:00",
+  "updated_at": "2026-12-05T23:07:02+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -47,6 +47,29 @@
       "source_url": "https://lifefit.tech/store/asahikawaasahimachi/",
       "source_name": "LifeFit公式サイト",
       "approved_at": "2026-12-05T22:19:38+09:00"
+    },
+    {
+      "id": "cocode-apop-square-9-20261206",
+      "kind": "event",
+      "title": "第9回 A.POP.Square",
+      "categories": [
+        "event",
+        "art"
+      ],
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "date_label": "12/6（日）",
+      "meta": "11:00〜｜旭川市市民活動交流センターCoCoDe（旭川市宮前1条3丁目3-30）｜要確認",
+      "description": "旭川の創作・同人活動を支える市民団体による即売会。同人誌やイラスト、ハンドメイド作品の販売やコスプレ参加もできる。",
+      "links": [
+        {
+          "label": "公式サイト（A.POP.Square） ↗",
+          "url": "https://apopasahikawa.wixsite.com/index"
+        }
+      ],
+      "source_url": "https://apopasahikawa.wixsite.com/index",
+      "source_name": "A.POP.Square",
+      "approved_at": "2026-12-05T23:07:02+09:00"
     },
     {
       "id": "kodomo-opera-mittsu-no-kobuta-20261212",
