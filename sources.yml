@@ -1,0 +1,43 @@
+# 観測先リスト
+# 追加・削除はこのファイルを編集するだけ。
+# type:
+#   official   … 主催者・自治体・会場など一次情報。出典リンクにそのまま使う
+#   aggregator … まとめサイト。ネタ探し用。掲載時は公式ページを探して出典にする
+# url が空のものはスキップされる
+
+sources:
+  - name: 旭川市 イベントカレンダー
+    type: official
+    url: https://www.city.asahikawa.hokkaido.jp/event/event.html
+
+  - name: 旭川市 祭り・催し
+    type: official
+    url: https://www.city.asahikawa.hokkaido.jp/event/category-01/event.html
+
+  - name: 旭川観光コンベンション協会
+    type: official
+    url: https://www.atca.jp/
+
+  - name: 旭川平和通商店街振興組合（買物公園）イベントカレンダー
+    type: official
+    url: https://www.kaimonokouen.com/event_calendar
+
+  - name: 旭川市市民活動交流センター CoCoDe
+    type: official
+    url: ""   # 公式サイトのURLが確認できたら入れる
+
+  - name: イベンティア（北海道）
+    type: aggregator
+    url: https://event-ia.com/ja/are/pref/01
+    note: 北海道全体なので旭川・上川の分だけ拾う
+
+  - name: HOKKAIDO LOVE!（北海道公式観光サイト）旭川・層雲峡エリア
+    type: aggregator
+    url: https://www.visit-hokkaido.jp/event/index_1_2_11.html
+
+  - name: ぐうたび北海道 イベントカレンダー
+    type: aggregator
+    url: https://www.gutabi.jp/event/
+
+# イベントバンクは一般公開の一覧ページがなく、データ提供は「イベント情報API配信」（要問い合わせ）。
+# 使う場合は契約後に別途組み込む。

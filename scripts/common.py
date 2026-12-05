@@ -1,0 +1,67 @@
+import json, re, unicodedata
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+JST = timezone(timedelta(hours=9))
+EVENTS = ROOT / "docs" / "events.json"
+KNOWN = ROOT / "data" / "known.json"
+MARK_START = "<!-- event-json"
+MARK_END = "event-json -->"
+
+KINDS = {"event", "opening", "crowdfunding", "illumi", "program", "evergreen"}
+REQUIRED = ["id", "kind", "title", "categories", "start", "end", "date_label", "meta", "description", "links", "source_url"]
+CAT_NAMES = {"event": "イベント", "opening": "ニューオープン", "family": "子育て・親子",
+             "music": "音楽イベント", "art": "アート・展示", "crowd": "クラファン"}
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def now_jst():
+    return datetime.now(JST)
+
+
+def load(path, default):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def save(path, data):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKC", s or "").lower()
+    return re.sub(r"[\s　「」『』【】()（）〈〉・、。!！?？~〜\-ー]", "", s)
+
+
+def validate(ev):
+    """問題点のリストを返す（空なら合格）"""
+    errs = [f"{k} がない" for k in REQUIRED if not ev.get(k)]
+    if ev.get("kind") and ev["kind"] not in KINDS:
+        errs.append(f"kind が不正: {ev['kind']}")
+    for k in ("start", "end", "open_date"):
+        if ev.get(k) and not DATE_RE.match(ev[k]):
+            errs.append(f"{k} の形式が不正: {ev[k]}")
+    for d in ev.get("dates") or []:
+        if not DATE_RE.match(d):
+            errs.append(f"dates の形式が不正: {d}")
+    if ev.get("start") and ev.get("end") and ev["end"] < ev["start"]:
+        errs.append("end が start より前")
+    if not re.match(r"^[a-z0-9][a-z0-9\-]*$", ev.get("id") or ""):
+        errs.append("id は英小文字・数字・ハイフンのみ")
+    for l in ev.get("links") or []:
+        if not str(l.get("url", "")).startswith("http"):
+            errs.append("links の url が不正")
+    return errs
+
+
+def extract_json(body):
+    i, j = body.find(MARK_START), body.find(MARK_END)
+    if i < 0 or j < 0:
+        raise ValueError("Issue本文にイベントデータが見つかりません")
+    chunk = body[i + len(MARK_START):j]
+    chunk = chunk.strip().removeprefix("```json").removesuffix("```").strip()
+    return json.loads(chunk)

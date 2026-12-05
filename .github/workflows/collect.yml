@@ -1,0 +1,54 @@
+name: 収集（観測先を見に行って候補を作る）
+
+on:
+  schedule:
+    - cron: "0 21,3,9 * * *"   # 日本時間 6時・12時・18時
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: guide-write
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Claude Code を入れる
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: 観測してAIで候補を作る
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          echo '[]' > candidates/new.json
+          TODAY=$(TZ=Asia/Tokyo date +%Y-%m-%d)
+          PROMPT=$(sed "s/{{TODAY}}/$TODAY/g" prompts/collect.md)
+          claude -p "$PROMPT" \
+            --allowedTools "WebFetch,WebSearch,Read,Write,Edit" \
+            --max-turns 120
+          echo "---- 候補 ----"
+          cat candidates/new.json
+
+      - name: 候補をIssueにする
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/create_issues.py
+
+      - name: 記録を保存
+        run: |
+          git config user.name "event-guide-bot"
+          git config user.email "event-guide-bot@users.noreply.github.com"
+          git add data/known.json
+          git commit -m "候補の記録を更新" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

@@ -1,0 +1,70 @@
+name: 承認（閉じたIssueをページに反映）
+
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: guide-write
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: contains(github.event.issue.labels.*.name, '候補') && github.event.issue.state_reason == 'completed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Issueからデータを取り出す
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/from_issue.py
+          gh api "repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/comments" \
+            --jq '[.[] | select(.user.type != "Bot") | .body] | join("\n---\n")' > work/comments.txt
+          echo "COMMENTS=$(test -s work/comments.txt && echo yes || echo no)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        if: env.COMMENTS == 'yes'
+        with:
+          node-version: 20
+
+      - name: コメントの指示どおりに直す
+        if: env.COMMENTS == 'yes'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          TODAY=$(TZ=Asia/Tokyo date +%Y-%m-%d)
+          PROMPT=$(sed "s/{{TODAY}}/$TODAY/g" prompts/revise.md)
+          claude -p "$PROMPT" --allowedTools "WebFetch,Read,Write,Edit" --max-turns 30
+          cat work/event.json
+
+      - name: events.json に反映して保存
+        env:
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          python3 scripts/publish.py
+          git config user.name "event-guide-bot"
+          git config user.email "event-guide-bot@users.noreply.github.com"
+          git add docs/events.json
+          git commit -m "掲載: $TITLE" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+
+      - name: 結果をIssueにコメント
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then
+            MSG="掲載しました。5分ほどでページに反映されます。"
+          else
+            MSG="⚠️ 掲載に失敗しました。Actionsのログを確認してください。"
+          fi
+          gh issue comment ${{ github.event.issue.number }} --body "$MSG"

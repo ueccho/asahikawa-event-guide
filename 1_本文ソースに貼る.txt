@@ -1,0 +1,156 @@
+﻿<div id="asahikawa-event-guide" data-src="https://raw.githubusercontent.com/GITHUBユーザー名/asahikawa-event-guide/main/docs/events.json" data-current-view="near" data-current-category="all">
+<!-- ヒーロー画像（任意）：画像をCMSにアップしてsrcを差し替え。不要ならこのままでOK -->
+<!-- <p class="keg-hero"><img alt="旭川イベントガイド｜今日・今週末・直近イベント情報" src="画像のURL" width="1280" height="670"></p> -->
+
+<p class="keg-intro">旭川のまちを楽しむイベント、新しいお店、親子のお出かけ、音楽、地域の挑戦。旭川市を中心に、周辺の情報も紹介します。カテゴリーと時期を組み合わせてご覧ください。開店済みの店・施設は「最近オープン」に掲載しています。</p>
+
+<p class="keg-note">最終更新：<span class="keg-updated">読み込み中…</span>｜自社記事・主催者・会場の公式案内をもとに編集</p>
+
+<div aria-label="カテゴリー" class="keg-categories" role="group" hidden><button aria-pressed="true" data-category="all" type="button">すべて <span class="keg-count">0</span></button><button aria-pressed="false" data-category="event" type="button">イベント <span class="keg-count">0</span></button><button aria-pressed="false" data-category="opening" type="button">ニューオープン <span class="keg-count">0</span></button><button aria-pressed="false" data-category="family" type="button">子育て・親子 <span class="keg-count">0</span></button><button aria-pressed="false" data-category="music" type="button">音楽イベント <span class="keg-count">0</span></button><button aria-pressed="false" data-category="art" type="button">アート・展示 <span class="keg-count">0</span></button><button aria-pressed="false" data-category="crowd" type="button">クラファン <span class="keg-count">0</span></button></div>
+
+<p class="keg-illumi-jump" style="margin:8px 0" hidden><a href="#keg-illumi" style="display:inline-block;margin-left:6px;padding:6px 14px;border-radius:999px;background:#f2f0fa;border:1px solid #b9aee3;color:#43348a;font-weight:bold;text-decoration:none">✨ 冬のイルミネーション情報はこちら ↓</a></p>
+
+<div aria-label="開催時期" class="keg-filters" role="group" hidden><button aria-pressed="false" data-view="today" type="button">今日</button><button aria-pressed="false" data-view="weekend" type="button">今週末</button><button aria-pressed="true" data-view="near" type="button">直近</button><button aria-pressed="false" data-view="all" type="button">今後すべて</button></div>
+
+<p aria-live="polite" class="keg-range">読み込み中…</p>
+
+<div class="keg-events"></div>
+
+<section class="keg-illumi" id="keg-illumi" style="margin:24px 0;padding:14px;background:#f2f0fa;scroll-margin-top:110px" hidden>
+<h3 class="keg-section-title">冬のイルミネーション情報（旭川・上川）</h3>
+<p class="keg-note">主なイルミネーションです。点灯時間や中止は各主催者の案内をご確認ください。この欄は日別のイベント件数に含めません。</p>
+<div class="keg-illumi-list"></div>
+</section>
+
+<section class="keg-upcoming-openings">
+<h3 class="keg-section-title">これからオープン</h3>
+<p class="keg-note">開店・移転オープン予定を紹介します。日程は変更される場合があります。来店前に店舗の公式案内をご確認ください。開店状況を確認した情報は「最近オープン」へ移します。</p>
+<p aria-live="polite" class="keg-upcoming-opening-range"></p>
+<div class="keg-upcoming-openings-list"></div>
+</section>
+
+<section class="keg-openings" id="keg-recent-openings">
+<h3 class="keg-section-title">最近オープン</h3>
+<p class="keg-note">〈開店〉〈施設オープン〉〈リニューアル〉の情報を紹介します。開店・開業日を含む45日間を掲載し、日別のイベント件数とは分けています。営業時間・定休日は取材時点の情報です。来店前に店舗の最新案内をご確認ください。</p>
+<p aria-live="polite" class="keg-opening-range"></p>
+<div class="keg-openings-list"></div>
+<p class="keg-opening-empty" hidden>現在、開店から45日以内の掲載情報はありません。</p>
+</section>
+
+<section class="keg-crowdfunding">
+<h3 class="keg-section-title">クラウドファンディング</h3>
+<p class="keg-note">旭川・上川で、新しい挑戦や地域の活動を進めるプロジェクトを紹介します。募集期間や支援条件、最新の受付状況は、各プロジェクトの公式ページでご確認ください。開催日別のイベント件数とは分けて掲載しています。</p>
+<div class="keg-crowd-list"></div>
+</section>
+
+<section class="keg-evergreen" hidden>
+<h3 class="keg-section-title">子育て・親子の常設情報</h3>
+<div class="keg-evergreen-list"></div>
+</section>
+
+<section class="keg-programs" hidden>
+<h3 class="keg-section-title">定期市・連続講座の案内</h3>
+<p class="keg-note">定期開催・連続講座の基本情報です。この案内欄自体は日別のイベント件数に含めません。開催日を確認できた回は、上の開催日別一覧にも掲載します。</p>
+<div class="keg-program-list"></div>
+</section>
+
+<p class="keg-empty" hidden>この条件に該当する掲載情報はありません。別の時期・カテゴリーを選んでご覧ください。</p>
+
+<p class="keg-footer">旭川経済新聞のヘッドライン・フォトフラッシュで紹介した情報、編集部が指定した情報、編集部が承認した推薦情報を掲載しています。同じ催しが複数のカテゴリーに属する場合も、一覧では1件として表示します。<br>
+「今日」「今週末」「直近」は日本時間の閲覧日が基準です。直近は今日を含む30日間。終了日時が確認できる催しはその時刻まで、終了時刻が不明な催しは開催日まで表示します。連続講座は確認できた開催日のみを掲載し、定期開催のルールだけで次回日程を確定しません。開店済みの情報は開店日を含む45日間「最近オープン」に表示し、開催予定の件数と分けています。営業時間・受付状況・残席・料金・中止等は各公式案内でご確認ください。</p>
+</div>
+
+<script>
+(function(){
+var r=document.getElementById('asahikawa-event-guide');if(!r)return;
+var day=86400000,view='near',category='all',rows=[],programsCount=0,
+names={all:'すべて',event:'イベント',opening:'ニューオープン',family:'子育て・親子',music:'音楽イベント',art:'アート・展示',crowd:'クラファン'},
+events=r.querySelector('.keg-events'),recent=r.querySelector('.keg-openings-list'),upcoming=r.querySelector('.keg-upcoming-openings-list'),
+crowd=r.querySelector('.keg-crowd-list'),evergreen=r.querySelector('.keg-evergreen-list');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function iso(t){return new Date(t).toISOString().slice(0,10);}
+function md(s){return Number(s.slice(5,7))+'/'+Number(s.slice(8,10));}
+function cats(e){return(e.getAttribute('data-categories')||'event').split(/\s+/);}
+function linksHtml(ls,cls){return (ls||[]).filter(function(l){return /^https?:\/\//.test(l.url||'');}).map(function(l){return '<a'+(cls?' class="'+cls+'"':'')+' href="'+esc(l.url)+'" rel="noopener" target="_blank">'+esc(l.label)+'</a>';}).join(' ');}
+function build(ev){
+  var d=document.createElement('div');d.className='keg-row'+(ev.kind==='opening'?' keg-opening-row':'');
+  var at={'data-categories':(ev.categories||['event']).join(' '),'data-start':ev.start,'data-end':ev.end,'data-dates':(ev.dates||[]).join(','),'data-end-at':ev.end_at,'data-open-date':ev.open_date,'data-status':ev.status,'data-kind':(ev.kind==='event'?'':ev.kind),'data-event-id':ev.id,'data-source-url':ev.source_url};
+  for(var k in at){if(at[k])d.setAttribute(k,at[k]);}
+  d.id='ev-'+ev.id;
+  d.innerHTML='<div class="keg-date">'+esc(ev.date_label).replace(/\n/g,'<br>')+'</div><div>'+
+    '<h3 class="keg-title">'+(ev.kind_label?'<span class="keg-kind">'+esc(ev.kind_label)+'</span> ':'')+esc(ev.title)+'</h3>'+
+    '<p class="keg-category-tags">'+(ev.categories||[]).map(function(c){return '<span>'+esc(names[c]||c)+'</span>';}).join('')+'</p>'+
+    '<p class="keg-meta">'+esc(ev.meta)+'</p>'+
+    (ev.description?'<p class="keg-description">'+esc(ev.description)+'</p>':'')+
+    '<div class="keg-actions">'+linksHtml(ev.links)+'</div>'+
+    (ev.details?'<details><summary>内容・参加条件</summary><p>'+esc(ev.details)+'</p></details>':'')+'</div>';
+  return d;
+}
+function buildDetails(ev){
+  var d=document.createElement('details');d.style.cssText='padding:8px 0;border-top:1px solid #d9d2ee';
+  d.innerHTML='<summary>'+esc(ev.title)+(ev.date_label?'｜'+esc(ev.date_label):'')+'</summary>'+
+    (ev.description?'<p>'+esc(ev.description)+'</p>':'')+(ev.details?'<p>'+esc(ev.details)+'</p>':'')+'<p>'+linksHtml(ev.links)+'</p>';
+  return d;
+}
+function show(){
+var now=Date.now(),today=iso(now+9*3600000),t=Date.parse(today+'T00:00:00Z'),dow=new Date(t).getUTCDay(),
+sat=t+(dow===0?-1:6-dow)*day,a=t,b=t,label='',cutoff=iso(t-44*day);
+if(view==='weekend'){a=sat;b=sat+day;label=md(iso(a))+'（土）・'+md(iso(b))+'（日）';}
+else if(view==='all'){b=Date.parse('2099-12-31T00:00:00Z');label='今日から先の掲載日程';}
+else if(view==='near'){b=t+29*day;label=md(today)+'〜'+md(iso(b))+'｜直近30日';}
+else{label=md(today)+'（'+'日月火水木金土'.charAt(dow)+'）の日程';}
+var start=iso(a),end=iso(b),counts={all:0,event:0,opening:0,family:0,music:0,art:0,crowd:0},n=0,o=0,c=0,g=0,u=0;
+function nextDate(e){var ds=e.getAttribute('data-dates');if(ds)return ds.split(',').filter(function(d){return d>=start;})[0]||'9999-12-31';var s=e.getAttribute('data-start')||today;return s<start?start:s;}
+rows.sort(function(x,y){var ox=x.getAttribute('data-open-date'),oy=y.getAttribute('data-open-date');if(ox&&oy&&ox<=today&&oy<=today)return oy.localeCompare(ox);return nextDate(x).localeCompare(nextDate(y));});
+rows.forEach(function(e){
+var opening=e.getAttribute('data-open-date'),kind=e.getAttribute('data-kind'),cs=cats(e),until=e.getAttribute('data-end-at'),
+expired=until&&isFinite(Date.parse(until))&&Date.parse(until)<=now,ok=false,bucket=events;
+if(opening){if(e.getAttribute('data-status')==='開店予定'||opening>today){ok=opening>=start&&opening<=end;bucket=upcoming;}else{ok=opening>=cutoff;bucket=recent;}}
+else if(kind==='evergreen'){ok=!expired;bucket=evergreen;}
+else if(kind==='crowdfunding'){ok=e.getAttribute('data-status')!=='終了'&&e.getAttribute('data-status')!=='停止'&&!expired&&(!e.getAttribute('data-start')||e.getAttribute('data-start')<=today)&&(!e.getAttribute('data-end')||e.getAttribute('data-end')>=today);bucket=crowd;}
+else{var ds=e.getAttribute('data-dates');ok=!expired&&(ds?ds.split(',').some(function(d){return d>=start&&d<=end;}):e.getAttribute('data-start')<=end&&e.getAttribute('data-end')>=start);}
+bucket.appendChild(e);
+if(ok){counts.all++;cs.forEach(function(k){if(k in counts)counts[k]++;});}
+var selected=ok&&(category==='all'||cs.indexOf(category)!==-1);e.hidden=!selected;
+if(selected){if(bucket===recent)o++;else if(bucket===upcoming)u++;else if(bucket===crowd)c++;else if(bucket===evergreen)g++;else n++;}
+});
+r.querySelectorAll('button[data-view]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-view')===view));});
+r.querySelectorAll('button[data-category]').forEach(function(b){var k=b.getAttribute('data-category');b.setAttribute('aria-pressed',String(k===category));var count=b.querySelector('.keg-count');if(count)count.textContent=counts[k];else b.textContent=names[k]+' '+counts[k];});
+events.hidden=category==='opening'||category==='crowd';
+r.querySelector('.keg-openings').hidden=category!=='all'&&category!=='opening';
+r.querySelector('.keg-upcoming-openings').hidden=(category!=='all'&&category!=='opening')||u===0;
+r.querySelector('.keg-upcoming-opening-range').textContent=u+'件｜開店予定';
+r.querySelector('.keg-crowdfunding').hidden=c===0;
+r.querySelector('.keg-evergreen').hidden=g===0;
+r.querySelector('.keg-programs').hidden=programsCount===0||(category!=='all'&&category!=='event');
+var total=n+o+c+g+u;
+r.querySelector('.keg-range').textContent=names[category]+'｜'+(category==='opening'?'開店予定：'+label+'／開店済み：開店日を含む45日間':category==='crowd'?'現在募集中の掲載情報':label)+' ／ '+total+'件'+(category==='all'?'（開催予定'+n+'・開店予定'+u+'・最近オープン'+o+(c?'・クラウドファンディング'+c:'')+(g?'・常設情報'+g:'')+'）':'');
+var empty=r.querySelector('.keg-empty');empty.hidden=total!==0;
+empty.textContent=category==='crowd'?'現在、ガイドに掲載中のプロジェクトはありません。募集期間・内容を確認したプロジェクトを掲載します。':'この条件に該当する掲載情報はありません。別の時期・カテゴリーを選んでご覧ください。';
+r.querySelector('.keg-opening-range').textContent=o+'件｜開店日を含む45日間';
+r.querySelector('.keg-opening-empty').hidden=o!==0;
+r.setAttribute('data-current-view',view);r.setAttribute('data-current-category',category);
+}
+function init(data){
+  var list=(data&&data.events)||[],today=iso(Date.now()+9*3600000),illumiN=0;
+  list.forEach(function(ev){
+    if(ev.kind==='illumi'){if((ev.end||'9999')>=today){r.querySelector('.keg-illumi-list').appendChild(buildDetails(ev));illumiN++;}}
+    else if(ev.kind==='program'){r.querySelector('.keg-program-list').appendChild(buildDetails(ev));programsCount++;}
+    else rows.push(build(ev));
+  });
+  r.querySelector('.keg-illumi').hidden=illumiN===0;r.querySelector('.keg-illumi-jump').hidden=illumiN===0;
+  var up=data&&data.updated_at;
+  if(up){var dt=new Date(Date.parse(up)+9*3600000);r.querySelector('.keg-updated').textContent=dt.getUTCFullYear()+'年'+(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+'日 '+dt.getUTCHours()+':'+String(dt.getUTCMinutes()).padStart(2,'0')+' JST';}
+  else r.querySelector('.keg-updated').textContent='—';
+  r.querySelectorAll('button[data-view]').forEach(function(b){b.addEventListener('click',function(){view=b.getAttribute('data-view');show();});});
+  r.querySelectorAll('button[data-category]').forEach(function(b){b.addEventListener('click',function(){category=b.getAttribute('data-category');show();});});
+  r.querySelector('.keg-filters').hidden=false;r.querySelector('.keg-categories').hidden=false;
+  show();setInterval(show,60000);
+}
+var src=r.getAttribute('data-src');
+fetch(src+(src.indexOf('?')<0?'?':'&')+'t='+Math.floor(Date.now()/300000),{cache:'no-store'})
+  .then(function(res){if(!res.ok)throw new Error(res.status);return res.json();})
+  .then(init)
+  .catch(function(){r.querySelector('.keg-range').textContent='イベント情報を読み込めませんでした。時間をおいて再度お試しください。';r.querySelector('.keg-updated').textContent='—';});
+})();
+</script>
