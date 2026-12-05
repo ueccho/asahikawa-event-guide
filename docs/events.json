@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T22:16:35+09:00",
+  "updated_at": "2026-12-05T22:19:38+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -22,6 +22,31 @@
       "source_url": "https://machiakari.atca.jp/yukinowa",
       "source_name": "ユキノワ アサヒカワ公式サイト",
       "approved_at": "2026-12-05T22:16:35+09:00"
+    },
+    {
+      "id": "lifefit-asahimachi-20261205",
+      "kind": "opening",
+      "title": "LifeFit 旭川旭町店",
+      "kind_label": "開店",
+      "categories": [
+        "opening"
+      ],
+      "start": "2026-12-05",
+      "end": "2026-12-05",
+      "open_date": "2026-12-05",
+      "date_label": "12/5（土）",
+      "meta": "24時間営業｜旭川市旭町2条7丁目25-181｜お試し500円・30日プラン2,980円〜",
+      "description": "旭町に24時間営業の新フィットネスジムが開店。マシンからフリーウエイト、ヨガ・ピラティスまで揃う。開店週は無料体験会も実施。",
+      "details": "12/5〜7は無料体験会を実施",
+      "links": [
+        {
+          "label": "公式サイト（LifeFit） ↗",
+          "url": "https://lifefit.tech/store/asahikawaasahimachi/"
+        }
+      ],
+      "source_url": "https://lifefit.tech/store/asahikawaasahimachi/",
+      "source_name": "LifeFit公式サイト",
+      "approved_at": "2026-12-05T22:19:38+09:00"
     }
   ]
 }
