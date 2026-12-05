@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T23:07:02+09:00",
+  "updated_at": "2026-12-05T23:08:21+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -70,6 +70,34 @@
       "source_url": "https://apopasahikawa.wixsite.com/index",
       "source_name": "A.POP.Square",
       "approved_at": "2026-12-05T23:07:02+09:00"
+    },
+    {
+      "id": "asahiyama-zoo-tokoton-asahiyama-20261212",
+      "kind": "event",
+      "title": "事前予約制園内イベント「とことん旭山」",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-12",
+      "end": "2027-01-09",
+      "dates": [
+        "2026-12-12",
+        "2027-01-09"
+      ],
+      "date_label": "12/12（土）・1/9（土）",
+      "meta": "9:30〜（約1時間）｜旭山動物園 西門前集合（旭川市東旭川町倉沼）｜要確認",
+      "description": "開園前の旭山動物園を特別に見学できる、電話予約制（先着順）の特別イベント。",
+      "details": "定員約20名。予約は各回3週間前の9時から電話受付（先着順、0166-36-1104）。12/12回は受付開始済みのため空き状況は要確認、1/9回は12/19受付開始。",
+      "links": [
+        {
+          "label": "公式案内（旭山動物園） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d079724.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d079724.html",
+      "source_name": "旭山動物園",
+      "approved_at": "2026-12-05T23:08:21+09:00"
     },
     {
       "id": "kodomo-opera-mittsu-no-kobuta-20261212",
