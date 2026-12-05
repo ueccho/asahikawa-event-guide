@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T22:19:38+09:00",
+  "updated_at": "2026-12-05T22:20:35+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -47,6 +47,33 @@
       "source_url": "https://lifefit.tech/store/asahikawaasahimachi/",
       "source_name": "LifeFit公式サイト",
       "approved_at": "2026-12-05T22:19:38+09:00"
+    },
+    {
+      "id": "yukinowa-christmas-20261219",
+      "kind": "event",
+      "title": "ユキノワクリスマス",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-19",
+      "end": "2026-12-20",
+      "date_label": "12/19（土）〜12/20（日）",
+      "meta": "16:30〜23:00（ユキノワアサヒカワ点灯時間内）｜旭川平和通買物公園・緑橋通・昭和通・7条緑道・常盤ロータリー｜観覧無料（光るわたあめ等キッチンカー商品は別途有料）",
+      "description": "ユキノワアサヒカワ期間中の週末限定クリスマス企画。新設の光のタワーを囲み、光るわたあめやキッチンカーでクリスマスマーケットのような雰囲気を楽しめる。",
+      "links": [
+        {
+          "label": "ユキノワ アサヒカワ公式サイト ↗",
+          "url": "https://machiakari.atca.jp/yukinowa"
+        },
+        {
+          "label": "プレスリリース（旭川街あかり実行委員会） ↗",
+          "url": "https://www.atpress.ne.jp/news/639208"
+        }
+      ],
+      "source_url": "https://www.atpress.ne.jp/news/639208",
+      "source_name": "旭川街あかり実行委員会プレスリリース（アットプレス）",
+      "approved_at": "2026-12-05T22:20:35+09:00"
     }
   ]
 }
