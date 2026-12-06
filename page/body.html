@@ -105,7 +105,8 @@ else if(view==='near'){b=t+29*day;label=md(today)+'〜'+md(iso(b))+'｜直近30�
 else{label=md(today)+'（'+'日月火水木金土'.charAt(dow)+'）の日程';}
 var start=iso(a),end=iso(b),counts={all:0,event:0,opening:0,family:0,music:0,art:0,crowd:0},n=0,o=0,c=0,g=0,u=0;
 function nextDate(e){var ds=e.getAttribute('data-dates');if(ds)return ds.split(',').filter(function(d){return d>=start;})[0]||'9999-12-31';var s=e.getAttribute('data-start')||today;return s<start?start:s;}
-rows.sort(function(x,y){var ox=x.getAttribute('data-open-date'),oy=y.getAttribute('data-open-date');if(ox&&oy&&ox<=today&&oy<=today)return oy.localeCompare(ox);return nextDate(x).localeCompare(nextDate(y));});
+function isRecent(e){var o=e.getAttribute('data-open-date');return !!o&&o<=today&&e.getAttribute('data-status')!=='開店予定';}
+rows.sort(function(x,y){var rx=isRecent(x)?1:0,ry=isRecent(y)?1:0;if(rx!==ry)return rx-ry;if(rx)return y.getAttribute('data-open-date').localeCompare(x.getAttribute('data-open-date'));return nextDate(x).localeCompare(nextDate(y));});
 function areaOk(e){return area==='all'||e.getAttribute('data-area')===area;}
 r.querySelectorAll('.keg-group').forEach(function(g){g.parentNode.removeChild(g);});
 rows.forEach(function(e){
