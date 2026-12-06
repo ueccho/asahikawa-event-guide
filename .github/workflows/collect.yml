@@ -2,7 +2,7 @@ name: 収集（観測先を見に行って候補を作る）
 
 on:
   schedule:
-    - cron: "0 21,9 * * *"   # 日本時間 6時・18時
+    - cron: "25 18 * * *"   # 日本時間 毎日3時25分ごろ（GitHub側で遅れることがある）
   workflow_dispatch:
     inputs:
       seed:
