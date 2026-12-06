@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T15:33:50+09:00",
+  "updated_at": "2026-12-06T15:34:58+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -190,6 +190,30 @@
       "source_url": "https://apopasahikawa.wixsite.com/index",
       "source_name": "A.POP.Square",
       "approved_at": "2026-12-05T23:07:02+09:00"
+    },
+    {
+      "id": "kballet-nutcracker-asahikawa-20261207",
+      "kind": "event",
+      "title": "熊川哲也 K-BALLET TOKYO Winter Tour 2026「くるみ割り人形」旭川公演",
+      "categories": [
+        "event",
+        "art",
+        "music"
+      ],
+      "start": "2026-12-07",
+      "end": "2026-12-07",
+      "date_label": "12/7（月）",
+      "meta": "開場17:30／開演18:30｜旭川市民文化会館 大ホール（旭川市7条通9丁目）｜S席16,000円・Kプラチナ席20,000円",
+      "description": "熊川哲也が率いるK-BALLET TOKYOによるバレエ「くるみ割り人形」の旭川公演。全席指定、5歳未満は入場不可。",
+      "links": [
+        {
+          "label": "公式サイト（K-BALLET TOKYO） ↗",
+          "url": "https://www.k-ballet.co.jp/performance/2026nutcracker.html"
+        }
+      ],
+      "source_url": "https://www.k-ballet.co.jp/performance/2026nutcracker.html",
+      "source_name": "K-BALLET TOKYO公式サイト",
+      "approved_at": "2026-12-06T15:34:58+09:00"
     },
     {
       "id": "asahiyama-zoo-tokoton-asahiyama-20261212",
