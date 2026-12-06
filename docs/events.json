@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T23:08:21+09:00",
+  "updated_at": "2026-12-06T15:27:28+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -22,6 +22,29 @@
       "source_url": "https://machiakari.atca.jp/yukinowa",
       "source_name": "ユキノワ アサヒカワ公式サイト",
       "approved_at": "2026-12-05T22:16:35+09:00"
+    },
+    {
+      "id": "central-library-yamamoto-mizuki-exhibit-20261128",
+      "kind": "event",
+      "title": "ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」",
+      "categories": [
+        "event",
+        "art"
+      ],
+      "start": "2026-11-28",
+      "end": "2027-01-28",
+      "date_label": "11/28（土）〜1/28（木）",
+      "meta": "火〜金9:30〜19:00・土日祝9:30〜18:00（月曜等休館）｜旭川市中央図書館2階ミニギャラリー（旭川市常磐公園内）｜無料",
+      "description": "航空機のイラストレーター、やまもとみずきさんの作品を集めたミニギャラリー展示。",
+      "links": [
+        {
+          "label": "公式案内（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html",
+      "source_name": "旭川市 イベントカレンダー",
+      "approved_at": "2026-12-06T15:27:28+09:00"
     },
     {
       "id": "lifefit-asahimachi-20261205",
