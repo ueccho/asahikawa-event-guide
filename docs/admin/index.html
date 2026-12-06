@@ -11,7 +11,9 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu G
 header{background:#1769c2;color:#fff;padding:14px 16px}
 header h1{margin:0;font-size:18px}
 header p{margin:4px 0 0;font-size:12px;opacity:.9}
-main{max-width:860px;margin:0 auto;padding:12px}
+main{max-width:none;margin:0 auto;padding:12px 16px}
+.tok,.sum,table,.msg,.err{max-width:900px;margin-left:auto;margin-right:auto}
+.tok,.sum,table{margin-left:0;margin-right:0}
 .tabs{display:flex;gap:8px;margin:4px 0 12px}
 .tabs button{flex:1;padding:10px;border:1px solid #1769c2;background:#fff;color:#1769c2;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer}
 .tabs button.on{background:#1769c2;color:#fff}
@@ -57,12 +59,12 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
 .fix textarea.ai{min-height:60px}
 .fix .save{background:#1769c2}
 /* 一覧（1件1行） */
-.lh{display:grid;grid-template-columns:96px 120px 1fr;gap:6px;padding:4px 10px;font-size:12px;color:#1769c2;font-weight:bold}
+.lh{display:grid;grid-template-columns:210px 260px 1fr;gap:10px;padding:4px 10px;font-size:12px;color:#1769c2;font-weight:bold}
 .lh span{cursor:pointer;user-select:none}
 .card.lr{padding:7px 10px;margin:0 0 4px}
-.lrow{display:grid;grid-template-columns:96px 120px 1fr auto;gap:6px;align-items:center}
-.c-d{font-size:12px;color:#555}.c-s{font-size:12px;color:#555;word-break:break-all}
-.c-t{font-size:14px;font-weight:bold;cursor:pointer;line-height:1.35}
+.lrow{display:grid;grid-template-columns:210px 260px 1fr auto;gap:10px;align-items:center}
+.c-d,.c-s{font-size:12px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-t{font-size:14px;font-weight:bold;cursor:pointer;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .c-a{white-space:nowrap}
 .c-a button{padding:6px 9px;font-size:13px;border:0;border-radius:6px;color:#fff;margin-left:4px;cursor:pointer;font-weight:bold}
 .c-a button:disabled{opacity:.5}
@@ -73,7 +75,13 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
 .card.edit .fix{display:block}
 .vw .m{font-size:13px;color:#444;margin-bottom:4px}
 .vw dl{margin:0 0 4px;font-size:13px}.vw dt{font-size:11px;color:#666;margin-top:6px}.vw dd{margin:0;white-space:pre-wrap;word-break:break-all}
+@media(max-width:1000px){
+  .lh{grid-template-columns:120px 140px 1fr}
+  .lrow{grid-template-columns:120px 140px 1fr auto}
+  .c-d,.c-s,.c-t{white-space:normal}
+}
 @media(max-width:640px){
+  .tabs{gap:4px}.tabs button{font-size:12px;padding:10px 2px}
   .lh{grid-template-columns:auto auto auto;justify-content:start;gap:14px}
   .lrow{grid-template-columns:1fr auto}
   .c-d{grid-column:1;grid-row:1}.c-s{grid-column:2;grid-row:1;text-align:right}
@@ -188,8 +196,8 @@ function sortRows(rows,tab,pin){
 }
 function rowHtml(o){
   return '<div class="card lr'+(o.dim?' dim':'')+'" '+o.attrs+'>'+
-    '<div class="lrow"><div class="c-d">'+o.date+'</div><div class="c-s">'+o.source+'</div>'+
-    '<div class="c-t" data-toggle="1">'+o.badge+o.title+'</div><div class="c-a">'+o.acts+'</div></div>'+
+    '<div class="lrow"><div class="c-d" title="'+o.date+'">'+o.date+'</div><div class="c-s" title="'+o.source+'">'+o.source+'</div>'+
+    '<div class="c-t" data-toggle="1" title="'+o.title+'">'+o.badge+o.title+'</div><div class="c-a">'+o.acts+'</div></div>'+
     '<div class="rowmsg"></div><div class="vw">'+o.view+'</div>'+o.fix+'</div>';
 }
 function renderPub(){
