@@ -26,6 +26,7 @@ def main():
     now = now_jst()
     ev["approved_at"] = now.isoformat(timespec="seconds")
     ev.pop("needs_check", None)
+    ev.pop("source_level", None)
     data = load(EVENTS, {"events": []})
     events = [e for e in data["events"] if e["id"] != ev["id"]] + [ev]
     events = prune(events, now)

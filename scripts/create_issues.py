@@ -1,5 +1,6 @@
 """candidates/new.json の候補を1件ずつGitHub Issueにする"""
 import json, subprocess, sys
+from urllib.parse import quote
 from common import *
 
 LABEL = "候補"
@@ -9,10 +10,31 @@ def gh(*args, input=None):
     return subprocess.run(["gh", *args], input=input, text=True, capture_output=True, check=True).stdout
 
 
+def search_url(q):
+    return "https://www.google.com/search?q=" + quote(q)
+
+
+def source_banner(ev):
+    """Issueの一番上に出す、出典の確かさの1行（載せたページには出ない）"""
+    lv = ev.get("source_level")
+    if lv == "official":
+        return "✅ 出典：公式サイト\n"
+    if lv == "sns":
+        return "✅ 出典：公式SNS\n"
+    if lv == "local_site" or ev.get("needs_check"):
+        name = ev.get("source_name") or "ローカル情報サイト"
+        t = ev.get("title", "")
+        return (f"> ⚠️ 公式は見つかりませんでした。出典は「{name}」の記事です。載せるなら、記事を見て確かめてから「完了」で閉じてください。\n>\n"
+                f"> 探す：[公式SNS]({search_url(t + ' 旭川 Instagram')}) ／ [公式サイト]({search_url(t + ' 旭川 公式')})\n>\n"
+                "> 見つけたら、コメントにURLを書いてから「完了」で閉じると、リンクに入ります。\n")
+    return ""
+
+
 def issue_body(ev):
     cats = " / ".join(CAT_NAMES.get(c, c) for c in ev.get("categories", []))
     links = "\n".join(f"- [{l['label']}]({l['url']})" for l in ev.get("links", []))
-    warn = "\n> ⚠️ 公式ページで確認できていません。出典を見てから判断してください。\n" if ev.get("needs_check") else ""
+    banner = source_banner(ev)
+    warn = f"\n{banner}\n" if banner else ""
     details = f"\n**補足**　{ev['details']}\n" if ev.get("details") else ""
     return f"""{warn}
 **日付**　{ev['date_label'].replace(chr(10), ' ')}

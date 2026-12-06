@@ -2,7 +2,7 @@
 # 追加・削除はこのファイルを編集するだけ。
 # type:
 #   official   … 主催者・自治体・会場など一次情報。出典リンクにそのまま使う
-#   aggregator … まとめサイト。ネタ探し用。掲載時は公式ページを探して出典にする
+#   aggregator … ローカル情報サイト・ポータル・検索結果など（asatan、ライナーなど）。ネタ探し用。掲載時は公式サイト→公式SNSの順に探して出典にする
 #   file       … 事前にダウンロードしておいたファイル（url はファイルの場所）
 # url が空のものはスキップされる
 
@@ -93,6 +93,16 @@ sources:
     type: official
     url: https://asahikawanishi-aeonmall.com/news
     note: イベントニュースのみ。セール・販売会（オンワード特別販売会など）は入れない
+
+  - name: イオンモール旭川西 新店オープン・リニューアル・閉店のお知らせ
+    type: official
+    url: https://asahikawanishi-aeonmall.com/features/opencloserenewal
+    note: 新店オープン（kind: opening）だけ拾う。リニューアル・閉店は入れない
+
+  - name: リアルエコノミー（北海道経済のニュースサイト）
+    type: aggregator
+    url: https://hre-net.com/
+    note: 北海道全体。対象地域（旭川市・近隣町）の新店オープンだけ拾う。閉店・札幌など対象外は入れない
 
 # 外したもの
 # - イベンティア：AIの読み取りでページが開けなかった
