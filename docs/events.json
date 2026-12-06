@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T01:07:03+09:00",
+  "updated_at": "2026-12-07T01:07:32+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -955,6 +955,30 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085160.html",
       "source_name": "旭川市 イベントカレンダー",
       "approved_at": "2026-12-06T15:38:03+09:00"
+    },
+    {
+      "id": "takasu-library-ohanashikai-20261220",
+      "kind": "event",
+      "title": "おはなし会",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "date_label": "12/20（日）",
+      "meta": "10:30〜11:00｜鷹栖町図書室｜料金要確認",
+      "description": "「としこし」をテーマにした読み聞かせと、牛乳パックの羽子板づくりを行う親子向けおはなし会。",
+      "links": [
+        {
+          "label": "公式案内（鷹栖町） ↗",
+          "url": "https://www.town.takasu.hokkaido.jp/site/library/3258.html"
+        }
+      ],
+      "source_url": "https://www.town.takasu.hokkaido.jp/site/library/3258.html",
+      "source_name": "鷹栖町 イベントカレンダー",
+      "area": "suburb",
+      "approved_at": "2026-12-07T01:07:32+09:00"
     },
     {
       "id": "cocode-kodomo-shokudo-20261226",
