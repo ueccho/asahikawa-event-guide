@@ -1,0 +1,51 @@
+name: 掲載内容を直す
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "直したいイベントの名前（一部でOK　例：K-BALLET）"
+        required: true
+      text:
+        description: "直す内容（普通の文章で　例：旭川経済新聞の記事 https://… をリンクに追加）"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guide-write
+  cancel-in-progress: false
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Claude Code を入れる
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: 指示どおりに直して反映する
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          EDIT_NAME: ${{ inputs.name }}
+          EDIT_TEXT: ${{ inputs.text }}
+        run: |
+          mkdir -p work
+          python3 scripts/edit_published.py
+
+      - name: 保存
+        run: |
+          git config user.name "event-guide-bot"
+          git config user.email "event-guide-bot@users.noreply.github.com"
+          git add docs/events.json
+          git commit -m "掲載内容を直す: ${EDIT_NAME}" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+        env:
+          EDIT_NAME: ${{ inputs.name }}
