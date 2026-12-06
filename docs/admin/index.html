@@ -82,7 +82,7 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
   .c-d,.c-s,.c-t{white-space:normal}
 }
 @media(max-width:640px){
-  .tabs{gap:4px}.tabs button{font-size:12px;padding:10px 2px}
+  .tabs{gap:4px;flex-wrap:wrap}.tabs button{flex:1 1 30%;font-size:12px;padding:10px 2px}
   .lh{grid-template-columns:auto auto auto;justify-content:start;gap:14px}
   .lh .sp{display:none}
   .lrow{grid-template-columns:auto 1fr}
@@ -112,6 +112,7 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
   <div class="tabs">
     <button id="tab-wait" class="on">判断待ち</button>
     <button id="tab-pub">掲載中</button>
+    <button id="tab-wd">取り下げ済み</button>
     <button id="tab-src">取得元ごと</button>
     <button id="tab-pat">巡回の状態</button>
   </div>
@@ -181,7 +182,7 @@ function saveDirect(id,card,tryNo){
   });
 }
 function today(){var d=new Date(Date.now()+9*3600000);return d.toISOString().slice(0,10);}
-var sortS={wait:{k:'date',d:1},pub:{k:'date',d:1}};
+var sortS={wait:{k:'date',d:1},pub:{k:'date',d:1},wd:{k:'date',d:1}};
 function headHtml(tab){
   var st=sortS[tab];
   function h(k,l){return '<span data-sort="'+k+'">'+l+(st.k===k?(st.d>0?' ▲':' ▼'):'')+'</span>'}
@@ -241,10 +242,39 @@ function renderPub(){
       view:view,fix:fix});
   }).join('');
 }
+var wd=null;
+function loadWd(){
+  fetch('https://raw.githubusercontent.com/'+REPO+'/main/data/withdrawn.json?t='+Math.floor(Date.now()/300000))
+    .then(function(r){if(r.status===404)return {events:[]};if(!r.ok)throw 0;return r.json()})
+    .then(function(d){wd=d.events||[];if(mode==='wd')show()})
+    .catch(function(){wd=false;if(mode==='wd')show()});
+}
+function renderWd(){
+  if(wd===null) return '<div class="msg">読み込み中…</div>';
+  if(wd===false) return '<div class="err">取り下げ済みの一覧を読めませんでした。</div>';
+  if(!wd.length) return '<div class="msg">取り下げ済みのイベントはありません</div>';
+  var rows=wd.map(function(e){return {e:e,k:{date:e.start||'',src:e.source_name||'',title:e.title||''}}});
+  rows=sortRows(rows,'wd');
+  return '<p class="note">取り下げたもの（終わってから60日たつと、一覧から消えます）。「戻す」で、掲載中に戻ります。</p>'+headHtml('wd')+rows.map(function(r){
+    var e=r.e, id=esc(e.id);
+    var view='<dl>'+
+      '<dt>取り下げた日時</dt><dd>'+esc((e.withdrawn_at||'').replace('T',' ').slice(0,16))+'</dd>'+
+      '<dt>時間・会場・料金</dt><dd>'+esc(e.meta)+'</dd>'+
+      '<dt>説明文</dt><dd>'+esc(e.description)+'</dd>'+
+      (e.details?'<dt>補足</dt><dd>'+esc(e.details)+'</dd>':'')+
+      '<dt>リンク</dt><dd>'+((e.links||[]).map(function(l){return esc(l.label)+'\n'+esc(l.url)}).join('\n\n')||'なし')+'</dd>'+
+    '</dl>';
+    return rowHtml({cls:'p',dim:false,attrs:'data-card="'+id+'"',
+      date:esc((e.date_label||'').replace(/\n/g,' ')),source:esc(e.source_name||''),badge:'',title:esc(e.title),
+      acts:'<button class="a-ok" data-id="'+id+'" data-k="restore">戻す</button>',
+      view:view,fix:''});
+  }).join('');
+}
 function pubAct(id,kind,card){
   if(!getTok()){showTok(true);window.scrollTo(0,0);return}
   var msg=card.querySelector('.rowmsg'), btns=card.querySelectorAll('button'), p;
   if(kind==='unpub'){ if(!confirm('これを取り下げます（ページから消えます）。よろしいですか？'))return; p=dispatch('unpublish.yml',{id:id}); }
+  else if(kind==='restore'){ if(!confirm('これを掲載中に戻します。よろしいですか？'))return; p=dispatch('restore.yml',{id:id}); }
   else if(kind==='psave'){
     if(!confirm('この内容で書き換えます。よろしいですか？'))return;
     btns.forEach(function(b){b.disabled=true}); msg.style.color='#555'; msg.textContent='保存中…';
@@ -412,11 +442,12 @@ function show(){
   document.getElementById('tab-src').className=mode==='src'?'on':'';
   document.getElementById('tab-pat').className=mode==='pat'?'on':'';
   document.getElementById('tab-pub').className=mode==='pub'?'on':'';
-  document.getElementById('view').innerHTML=mode==='wait'?renderWait():(mode==='src'?renderSrc():(mode==='pub'?renderPub():renderPat()));
+  document.getElementById('tab-wd').className=mode==='wd'?'on':'';
+  document.getElementById('view').innerHTML=mode==='wait'?renderWait():(mode==='src'?renderSrc():(mode==='pub'?renderPub():(mode==='wd'?renderWd():renderPat())));
 }
 document.getElementById('view').addEventListener('click',function(e){
   var sh=e.target.closest('[data-sort]');
-  if(sh&&(mode==='wait'||mode==='pub')){var st=sortS[mode],k0=sh.getAttribute('data-sort');
+  if(sh&&(mode==='wait'||mode==='pub'||mode==='wd')){var st=sortS[mode],k0=sh.getAttribute('data-sort');
     if(st.k===k0)st.d=-st.d;else{st.k=k0;st.d=1}show();return}
   var tg=e.target.closest('[data-toggle]');
   if(tg){var tc=tg.closest('.card');tc.classList.remove('edit');tc.classList.toggle('open');return}
@@ -434,7 +465,8 @@ document.getElementById('tab-wait').onclick=function(){mode='wait';show()};
 document.getElementById('tab-src').onclick=function(){mode='src';show()};
 document.getElementById('tab-pat').onclick=function(){mode='pat';show()};
 document.getElementById('tab-pub').onclick=function(){mode='pub';show()};
-loadPatrol();loadPub();
+document.getElementById('tab-wd').onclick=function(){mode='wd';show()};
+loadPatrol();loadPub();loadWd();
 
 loadAll().then(function(rows){
   items=rows.map(parse);
