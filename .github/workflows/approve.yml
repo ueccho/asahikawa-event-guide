@@ -3,6 +3,7 @@ name: 承認（閉じたIssueをページに反映）
 on:
   issues:
     types: [closed]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,7 +15,7 @@ concurrency:
 
 jobs:
   publish:
-    if: contains(github.event.issue.labels.*.name, '候補') && github.event.issue.state_reason == 'completed'
+    if: github.event_name == 'workflow_dispatch' || (contains(github.event.issue.labels.*.name, '候補') && github.event.issue.state_reason == 'completed')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
