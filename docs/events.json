@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T15:27:28+09:00",
+  "updated_at": "2026-12-06T15:28:36+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -121,6 +121,32 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d079724.html",
       "source_name": "旭山動物園",
       "approved_at": "2026-12-05T23:08:21+09:00"
+    },
+    {
+      "id": "cocode-reuse-ichi-20261212",
+      "kind": "event",
+      "title": "リユース市",
+      "categories": [
+        "event"
+      ],
+      "start": "2026-12-12",
+      "end": "2026-12-13",
+      "dates": [
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "date_label": "12/12（土）〜12/13（日）",
+      "meta": "時間 要確認｜旭川市市民活動交流センターCoCoDe（旭川市宮前1条3丁目3-30）｜要確認",
+      "description": "不要品を持ち寄り再利用につなげるリユース市。",
+      "links": [
+        {
+          "label": "公式サイト（CoCoDe） ↗",
+          "url": "https://cocode.jp"
+        }
+      ],
+      "source_url": "https://cocode.jp",
+      "source_name": "旭川市市民活動交流センター CoCoDe（Googleカレンダー）",
+      "approved_at": "2026-12-06T15:28:36+09:00"
     },
     {
       "id": "kodomo-opera-mittsu-no-kobuta-20261212",
