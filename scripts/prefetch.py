@@ -92,17 +92,28 @@ def expand(url):
 
 
 def main():
+    import json
+    from datetime import datetime, timedelta, timezone
     OUT.mkdir(parents=True, exist_ok=True)
+    checked = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
+    status = []
     for i, s in enumerate(read_sources(), 1):
         url = expand(s.get("url", ""))
         if s.get("type") not in ("official", "aggregator") or not url.startswith("http"):
             continue
+        row = {"no": i, "name": s["name"], "url": url}
         try:
             text = to_text(fetch(url), url)
             (OUT / f"{i:02d}.txt").write_text(f"観測先: {s['name']}\nURL: {url}\n\n{text}\n", encoding="utf-8")
             print(f"OK  {s['name']}（{len(text)}文字）")
+            row.update(ok=True, chars=len(text))
         except Exception as e:
             print(f"NG  {s['name']}: {e}", file=sys.stderr)
+            row.update(ok=False, chars=0, error=str(e)[:120])
+        status.append(row)
+    (ROOT / "data").mkdir(exist_ok=True)
+    (ROOT / "data" / "status.json").write_text(
+        json.dumps({"checked": checked, "sources": status}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

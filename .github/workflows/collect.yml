@@ -71,3 +71,12 @@ jobs:
           git add data/known.json data/seen
           git commit -m "候補の記録を更新" || exit 0
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+
+      - name: 巡回の結果（読めたサイト・読めなかったサイト）を保存
+        if: always()
+        run: |
+          git config user.name "event-guide-bot"
+          git config user.email "event-guide-bot@users.noreply.github.com"
+          git add data/status.json
+          git commit -m "巡回の状態を更新" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
