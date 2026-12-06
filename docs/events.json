@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T15:30:07+09:00",
+  "updated_at": "2026-12-06T15:31:12+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -97,6 +97,29 @@
       "source_url": "https://lifefit.tech/store/asahikawaasahimachi/",
       "source_name": "LifeFit公式サイト",
       "approved_at": "2026-12-05T22:19:38+09:00"
+    },
+    {
+      "id": "aeon-nishi-dai5kai-fuyu-no-sig-matsuri-20261206",
+      "kind": "event",
+      "title": "第5回冬のシグまつり",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "date_label": "12/6（日）",
+      "meta": "10:00〜17:00｜イオンモール旭川西 2階フードコート｜参加無料",
+      "description": "フードコート周辺で開催される冬の恒例まつり。",
+      "links": [
+        {
+          "label": "公式案内（イオンモール旭川西） ↗",
+          "url": "https://asahikawanishi-aeonmall.com/news/detail/3706"
+        }
+      ],
+      "source_url": "https://asahikawanishi-aeonmall.com/news/detail/3706",
+      "source_name": "イオンモール旭川西 イベント・お知らせ",
+      "approved_at": "2026-12-06T15:31:12+09:00"
     },
     {
       "id": "cocode-apop-square-9-20261206",
