@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T16:42:39+09:00",
+  "updated_at": "2026-12-06T18:22:00+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -393,11 +393,15 @@
         {
           "label": "公式サイト（K-BALLET TOKYO） ↗",
           "url": "https://www.k-ballet.co.jp/performance/2026nutcracker.html"
+        },
+        {
+          "label": "旭川経済新聞の記事 ↗",
+          "url": "https://asahikawa.keizai.biz/headline/482/"
         }
       ],
       "source_url": "https://www.k-ballet.co.jp/performance/2026nutcracker.html",
       "source_name": "K-BALLET TOKYO公式サイト",
-      "approved_at": "2026-12-06T15:34:58+09:00"
+      "approved_at": "2026-12-06T18:22:00+09:00"
     },
     {
       "id": "aeon-ekimae-karada-conditioning-marche-20261208",
