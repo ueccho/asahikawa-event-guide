@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T15:36:00+09:00",
+  "updated_at": "2026-12-06T15:36:58+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -366,6 +366,29 @@
       "source_url": "https://www.atpress.ne.jp/news/639208",
       "source_name": "旭川街あかり実行委員会プレスリリース（アットプレス）",
       "approved_at": "2026-12-05T22:20:35+09:00"
+    },
+    {
+      "id": "crystalhall-violin-concert-20261220",
+      "kind": "event",
+      "title": "バイオリンのコンサート",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "date_label": "12/20（日）",
+      "meta": "12:30〜16:30｜大雪クリスタルホール音楽堂 コンサート室｜無料",
+      "description": "バイオリン演奏を無料で楽しめるコンサート。",
+      "links": [
+        {
+          "label": "公式案内（大雪クリスタルホール） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-06T15:36:58+09:00"
     },
     {
       "id": "crystalhall-acapella-31-20270131",
