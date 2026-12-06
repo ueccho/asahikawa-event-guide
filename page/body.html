@@ -12,6 +12,8 @@
 
 <div aria-label="開催時期" class="keg-filters" role="group" hidden><button aria-pressed="false" data-view="today" type="button">今日</button><button aria-pressed="false" data-view="weekend" type="button">今週末</button><button aria-pressed="true" data-view="near" type="button">直近</button><button aria-pressed="false" data-view="all" type="button">今後すべて</button></div>
 
+<div aria-label="エリア" class="keg-filters keg-areas" role="group" hidden><button aria-pressed="true" data-area="all" type="button">すべてのエリア</button><button aria-pressed="false" data-area="city" type="button">旭川市内</button><button aria-pressed="false" data-area="suburb" type="button">近郊（美瑛・富良野など）</button></div>
+
 <p aria-live="polite" class="keg-range">読み込み中…</p>
 
 <div class="keg-events"></div>
@@ -63,7 +65,7 @@
 <script>
 (function(){
 var r=document.getElementById('asahikawa-event-guide');if(!r)return;
-var day=86400000,view='near',category='all',rows=[],programsCount=0,
+var day=86400000,view='near',category='all',area='all',rows=[],illumis=[],programsCount=0,NEW_FROM='2026-12-07',
 names={all:'すべて',event:'イベント',opening:'ニューオープン',family:'子育て・親子',music:'音楽イベント',art:'アート・展示',crowd:'クラファン'},
 events=r.querySelector('.keg-events'),recent=r.querySelector('.keg-openings-list'),upcoming=r.querySelector('.keg-upcoming-openings-list'),
 crowd=r.querySelector('.keg-crowd-list'),evergreen=r.querySelector('.keg-evergreen-list');
@@ -72,13 +74,14 @@ function iso(t){return new Date(t).toISOString().slice(0,10);}
 function md(s){return Number(s.slice(5,7))+'/'+Number(s.slice(8,10));}
 function cats(e){return(e.getAttribute('data-categories')||'event').split(/\s+/);}
 function linksHtml(ls,cls){return (ls||[]).filter(function(l){return /^https?:\/\//.test(l.url||'');}).map(function(l){return '<a'+(cls?' class="'+cls+'"':'')+' href="'+esc(l.url)+'" rel="noopener" target="_blank">'+esc(l.label)+'</a>';}).join(' ');}
+function newBadge(ev){var a=ev.approved_at;if(!a)return '';var ms=Date.parse(a);if(!isFinite(ms))return '';if(iso(ms+9*3600000)<NEW_FROM)return '';return (Date.now()-ms<3*day)?'<span class="keg-badge keg-badge-new">新着</span>':'';}
 function build(ev){
   var d=document.createElement('div');d.className='keg-row'+(ev.kind==='opening'?' keg-opening-row':'');
-  var at={'data-categories':(ev.categories||['event']).join(' '),'data-start':ev.start,'data-end':ev.end,'data-dates':(ev.dates||[]).join(','),'data-end-at':ev.end_at,'data-open-date':ev.open_date,'data-status':ev.status,'data-kind':(ev.kind==='event'?'':ev.kind),'data-event-id':ev.id,'data-source-url':ev.source_url};
+  var at={'data-categories':(ev.categories||['event']).join(' '),'data-start':ev.start,'data-end':ev.end,'data-dates':(ev.dates||[]).join(','),'data-end-at':ev.end_at,'data-open-date':ev.open_date,'data-status':ev.status,'data-kind':(ev.kind==='event'?'':ev.kind),'data-event-id':ev.id,'data-source-url':ev.source_url,'data-area':ev.area==='suburb'?'suburb':'city'};
   for(var k in at){if(at[k])d.setAttribute(k,at[k]);}
   d.id='ev-'+ev.id;
   d.innerHTML='<div class="keg-date">'+esc(ev.date_label).replace(/\n/g,'<br>')+'</div><div>'+
-    '<h3 class="keg-title">'+(ev.kind_label?'<span class="keg-kind">'+esc(ev.kind_label)+'</span> ':'')+esc(ev.title)+'</h3>'+
+    '<h3 class="keg-title">'+(ev.kind_label?'<span class="keg-kind">'+esc(ev.kind_label)+'</span> ':'')+esc(ev.title)+newBadge(ev)+'<span class="keg-badge keg-badge-end" hidden>もうすぐ終了</span></h3>'+
     '<p class="keg-category-tags">'+(ev.categories||[]).map(function(c){return '<span>'+esc(names[c]||c)+'</span>';}).join('')+'</p>'+
     '<p class="keg-meta">'+esc(ev.meta)+'</p>'+
     (ev.description?'<p class="keg-description">'+esc(ev.description)+'</p>':'')+
@@ -87,7 +90,7 @@ function build(ev){
   return d;
 }
 function buildDetails(ev){
-  var d=document.createElement('details');d.style.cssText='padding:8px 0;border-top:1px solid #d9d2ee';
+  var d=document.createElement('details');d.style.cssText='padding:8px 0;border-top:1px solid #d9d2ee';d.setAttribute('data-area',ev.area==='suburb'?'suburb':'city');
   d.innerHTML='<summary>'+esc(ev.title)+(ev.date_label?'｜'+esc(ev.date_label):'')+'</summary>'+
     (ev.description?'<p>'+esc(ev.description)+'</p>':'')+(ev.details?'<p>'+esc(ev.details)+'</p>':'')+'<p>'+linksHtml(ev.links)+'</p>';
   return d;
@@ -102,6 +105,8 @@ else{label=md(today)+'（'+'日月火水木金土'.charAt(dow)+'）の日程';}
 var start=iso(a),end=iso(b),counts={all:0,event:0,opening:0,family:0,music:0,art:0,crowd:0},n=0,o=0,c=0,g=0,u=0;
 function nextDate(e){var ds=e.getAttribute('data-dates');if(ds)return ds.split(',').filter(function(d){return d>=start;})[0]||'9999-12-31';var s=e.getAttribute('data-start')||today;return s<start?start:s;}
 rows.sort(function(x,y){var ox=x.getAttribute('data-open-date'),oy=y.getAttribute('data-open-date');if(ox&&oy&&ox<=today&&oy<=today)return oy.localeCompare(ox);return nextDate(x).localeCompare(nextDate(y));});
+function areaOk(e){return area==='all'||e.getAttribute('data-area')===area;}
+r.querySelectorAll('.keg-group').forEach(function(g){g.parentNode.removeChild(g);});
 rows.forEach(function(e){
 var opening=e.getAttribute('data-open-date'),kind=e.getAttribute('data-kind'),cs=cats(e),until=e.getAttribute('data-end-at'),
 expired=until&&isFinite(Date.parse(until))&&Date.parse(until)<=now,ok=false,bucket=events;
@@ -110,11 +115,16 @@ else if(kind==='evergreen'){ok=!expired;bucket=evergreen;}
 else if(kind==='crowdfunding'){ok=e.getAttribute('data-status')!=='終了'&&e.getAttribute('data-status')!=='停止'&&!expired&&(!e.getAttribute('data-start')||e.getAttribute('data-start')<=today)&&(!e.getAttribute('data-end')||e.getAttribute('data-end')>=today);bucket=crowd;}
 else{var ds=e.getAttribute('data-dates');ok=!expired&&(ds?ds.split(',').some(function(d){return d>=start&&d<=end;}):e.getAttribute('data-start')<=end&&e.getAttribute('data-end')>=start);}
 bucket.appendChild(e);
+ok=ok&&areaOk(e);
 if(ok){counts.all++;cs.forEach(function(k){if(k in counts)counts[k]++;});}
 var selected=ok&&(category==='all'||cs.indexOf(category)!==-1);e.hidden=!selected;
+var eb=e.querySelector('.keg-badge-end');if(eb){var s0=e.getAttribute('data-start'),e0=e.getAttribute('data-end'),left=e0?Math.round((Date.parse(e0+'T00:00:00Z')-t)/day):-1;eb.hidden=!(!opening&&s0&&e0&&s0<e0&&left>=0&&left<=3);}
 if(selected){if(bucket===recent)o++;else if(bucket===upcoming)u++;else if(bucket===crowd)c++;else if(bucket===evergreen)g++;else n++;}
 });
+if(view==='near'||view==='all'){var sun=t+((7-dow)%7)*day,lastG='';Array.prototype.forEach.call(events.querySelectorAll('.keg-row'),function(e){if(e.hidden)return;var d=nextDate(e),g=d<=today?'今日・開催中':d<=iso(sun)?'今週':d<=iso(sun+7*day)?'来週':'再来週以降';if(g!==lastG){var h=document.createElement('div');h.className='keg-group';h.textContent=g;events.insertBefore(h,e);lastG=g;}});}
+var iv=0;illumis.forEach(function(d){d.hidden=!areaOk(d);if(!d.hidden)iv++;});r.querySelector('.keg-illumi').hidden=iv===0;r.querySelector('.keg-illumi-jump').hidden=iv===0;
 r.querySelectorAll('button[data-view]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-view')===view));});
+r.querySelectorAll('button[data-area]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-area')===area));});
 r.querySelectorAll('button[data-category]').forEach(function(b){var k=b.getAttribute('data-category');b.setAttribute('aria-pressed',String(k===category));var count=b.querySelector('.keg-count');if(count)count.textContent=counts[k];else b.textContent=names[k]+' '+counts[k];});
 events.hidden=category==='opening'||category==='crowd';
 r.querySelector('.keg-openings').hidden=category!=='all'&&category!=='opening';
@@ -134,7 +144,7 @@ r.setAttribute('data-current-view',view);r.setAttribute('data-current-category',
 function init(data){
   var list=(data&&data.events)||[],today=iso(Date.now()+9*3600000),illumiN=0;
   list.forEach(function(ev){
-    if(ev.kind==='illumi'){if((ev.end||'9999')>=today){r.querySelector('.keg-illumi-list').appendChild(buildDetails(ev));illumiN++;}}
+    if(ev.kind==='illumi'){if((ev.end||'9999')>=today){var dd=buildDetails(ev);r.querySelector('.keg-illumi-list').appendChild(dd);illumis.push(dd);illumiN++;}}
     else if(ev.kind==='program'){r.querySelector('.keg-program-list').appendChild(buildDetails(ev));programsCount++;}
     else rows.push(build(ev));
   });
@@ -144,6 +154,8 @@ function init(data){
   else r.querySelector('.keg-updated').textContent='—';
   r.querySelectorAll('button[data-view]').forEach(function(b){b.addEventListener('click',function(){view=b.getAttribute('data-view');show();});});
   r.querySelectorAll('button[data-category]').forEach(function(b){b.addEventListener('click',function(){category=b.getAttribute('data-category');show();});});
+  r.querySelectorAll('button[data-area]').forEach(function(b){b.addEventListener('click',function(){area=b.getAttribute('data-area');show();});});
+  r.querySelector('.keg-areas').hidden=!list.some(function(ev){return ev.area==='suburb'&&(ev.end||'9999')>=today;});
   r.querySelector('.keg-filters').hidden=false;r.querySelector('.keg-categories').hidden=false;
   show();setInterval(show,60000);
 }

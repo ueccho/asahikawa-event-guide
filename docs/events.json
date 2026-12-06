@@ -211,7 +211,8 @@
       ],
       "source_url": "https://r.goope.jp/biei-blue/info/6556137",
       "source_name": "美瑛町商工会",
-      "approved_at": "2026-12-06T16:41:30+09:00"
+      "approved_at": "2026-12-06T16:41:30+09:00",
+      "area": "suburb"
     },
     {
       "id": "lifefit-asahimachi-20261205",
@@ -1072,7 +1073,8 @@
       ],
       "source_url": "https://sounkyo.net/hyoubaku/",
       "source_name": "層雲峡観光協会",
-      "approved_at": "2026-12-06T15:39:03+09:00"
+      "approved_at": "2026-12-06T15:39:03+09:00",
+      "area": "suburb"
     },
     {
       "id": "crystalhall-yamaha-piano-20270124",

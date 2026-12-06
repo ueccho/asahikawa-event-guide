@@ -49,6 +49,7 @@
   "source_url": "*確認に使ったページのURL",
   "source_name": "*観測先の名前",
   "source_level": "*official | sns | local_site（上の順番のどれで出典を決めたか）",
+  "area": "*旭川市外（美瑛・富良野・層雲峡・上川など近郊）なら suburb。旭川市内なら、この項目ごと書かない",
   "needs_check": false
 }
 ```
