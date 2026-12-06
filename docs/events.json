@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T15:31:12+09:00",
+  "updated_at": "2026-12-06T15:32:14+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -45,6 +45,29 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html",
       "source_name": "旭川市 イベントカレンダー",
       "approved_at": "2026-12-06T15:27:28+09:00"
+    },
+    {
+      "id": "kyoiku-iinkai-shozou-sakuhinten-fuyu-no-sugata-20261204",
+      "kind": "event",
+      "title": "旭川市教育委員会所蔵作品展 〜冬のすがた〜",
+      "categories": [
+        "event",
+        "art"
+      ],
+      "start": "2026-12-04",
+      "end": "2026-12-28",
+      "date_label": "12/4（金）〜12/28（月）",
+      "meta": "10:00〜17:00｜旭川市民ギャラリー（旭川市宮下通11丁目 上川倉庫蔵囲夢内）｜入場無料",
+      "description": "旭川市教育委員会が所蔵する美術作品の中から、冬をテーマにした作品を展示する企画展。",
+      "links": [
+        {
+          "label": "報道発表資料（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/700/723/729/d085159_d/fil/1204-01.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/700/723/729/d085159_d/fil/1204-01.pdf",
+      "source_name": "旭川市 報道発表（報道依頼文書）",
+      "approved_at": "2026-12-06T15:32:14+09:00"
     },
     {
       "id": "aeon-nishi-wakuwaku-taiken-fes-20261205",
