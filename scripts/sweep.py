@@ -63,7 +63,7 @@ def main():
             failed += 1
             continue
         gh("issue", "edit", str(n), "-R", REPO, "--add-label", LABEL, check=False)
-        comment(n, "掲載しました。5分ほどでページに反映されます。")
+        print(f"掲載 #{n} {title}")
         published.add(ev.get("id"))
     if failed:
         sys.exit(f"{failed}件失敗")
