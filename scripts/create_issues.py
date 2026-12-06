@@ -55,6 +55,24 @@ def similar(a, b):
     return len(bx & by) / len(bx | by) >= 0.6
 
 
+def existing_issue_events():
+    """GitHub上の候補Issueを、開いている・閉じた（完了/実施しない）を問わず全部読み、
+    data/known.json が空でも二重に作らないようにする。"""
+    try:
+        out = gh("issue", "list", "--state", "all", "--label", LABEL, "--limit", "1000", "--json", "body")
+        rows = json.loads(out)
+    except Exception as e:
+        print("既存Issueの取得に失敗（known.jsonだけで判定します）:", e)
+        return []
+    evs = []
+    for r in rows:
+        try:
+            evs.append(extract_json(r.get("body") or ""))
+        except Exception:
+            pass
+    return evs
+
+
 def main():
     cands = load(ROOT / "candidates" / "new.json", [])
     if not isinstance(cands, list) or not cands:
@@ -66,6 +84,12 @@ def main():
     urls = set(known["urls"])
     keys = set(known["keys"]) | {norm(e["title"]) + e["start"] for e in published}
     seen = [{"title": e["title"], "start": e["start"], "end": e["end"]} for e in published] + known.get("events", [])
+    for e in existing_issue_events():
+        ids.add(e.get("id"))
+        if e.get("title") and e.get("start"):
+            keys.add(norm(e["title"]) + e["start"])
+            seen.append({"title": e["title"], "start": e["start"], "end": e.get("end") or e["start"]})
+    today = now_jst().strftime("%Y-%m-%d")
 
     subprocess.run(["gh", "label", "create", LABEL, "--color", "1769c2", "--force"], capture_output=True)
     made = 0
@@ -73,6 +97,9 @@ def main():
         errs = validate(ev)
         if errs:
             print("スキップ（形式エラー）:", ev.get("title"), errs)
+            continue
+        if ev["end"] < today:
+            print("スキップ（終了済み）:", ev["title"])
             continue
         key = norm(ev["title"]) + ev["start"]
         if ev["id"] in ids or key in keys or any(similar(ev, o) for o in seen):

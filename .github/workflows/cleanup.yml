@@ -1,0 +1,28 @@
+name: 整理（重複・終了済みを「実施しない」に直す）
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true=何を直すか表示するだけ / false=実際に直す"
+        default: "true"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: guide-write
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 整理する
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python3 scripts/cleanup_backlog.py
