@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>イベントガイド 管理</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;background:#f4f5f7;color:#222;line-height:1.55}
+header{background:#1769c2;color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:18px}
+header p{margin:4px 0 0;font-size:12px;opacity:.9}
+main{max-width:860px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:8px;margin:4px 0 12px}
+.tabs button{flex:1;padding:10px;border:1px solid #1769c2;background:#fff;color:#1769c2;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer}
+.tabs button.on{background:#1769c2;color:#fff}
+h2{font-size:15px;margin:18px 0 6px;padding-left:8px;border-left:4px solid #1769c2}
+h2 small{font-weight:normal;color:#666}
+.card{background:#fff;border-radius:10px;padding:12px;margin:0 0 8px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.card .d{font-size:12px;color:#666}
+.card .t{font-size:16px;font-weight:bold;margin:2px 0}
+.card .m{font-size:13px;color:#444}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;margin-right:6px;font-weight:bold;vertical-align:middle}
+.b-ok{background:#e3f4e6;color:#1b6e2d}
+.b-warn{background:#fff1d6;color:#8a5a00}
+.links{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.links a{flex:1;min-width:120px;text-align:center;padding:9px 8px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:bold}
+.l-src{background:#eef2f7;color:#1769c2}
+.l-iss{background:#1769c2;color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:13px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #eee}
+th:first-child,td:first-child{text-align:left}
+th{background:#eef2f7;font-size:12px}
+.msg{padding:24px;text-align:center;color:#666}
+.err{background:#fde8e8;color:#8a1c1c;padding:12px;border-radius:8px}
+.note{font-size:12px;color:#666;margin:8px 2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>イベントガイド 管理</h1>
+  <p id="stat">読み込み中…</p>
+</header>
+<main>
+  <div class="tabs">
+    <button id="tab-wait" class="on">判断待ち</button>
+    <button id="tab-src">取得元ごと</button>
+  </div>
+  <div id="view"></div>
+  <p class="note">候補Issueを読んで表示しています（5分ごとに更新）。「Issueを開く」で、完了／対応しないで閉じると、掲載・見送りになります。</p>
+</main>
+<script>
+(function(){
+var REPO='ueccho/asahikawa-event-guide';
+var MS='<!-- event-json', ME='event-json -->';
+var items=[], mode='wait';
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+function safeUrl(u){return /^https?:\/\//.test(u||'')?u:'#';}
+
+function parse(issue){
+  var b=issue.body||'', i=b.indexOf(MS), j=b.indexOf(ME), ev={};
+  if(i>=0&&j>i){
+    var chunk=b.slice(i+MS.length,j).trim().replace(/^```json/,'').replace(/```$/,'').trim();
+    try{ev=JSON.parse(chunk)}catch(e){}
+  }
+  var st='wait';
+  if(issue.state==='closed') st=(issue.state_reason==='completed')?'ok':'skip';
+  return {ev:ev,url:issue.html_url,num:issue.number,title:issue.title,state:st,
+          source:(ev.source_name||'(出典名なし)')};
+}
+
+function getJson(url){
+  return fetch(url,{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){
+    if(!r.ok) throw new Error('GitHubから読めませんでした（'+r.status+'）');
+    return r.json();
+  });
+}
+
+function loadAll(){
+  var key='keg-admin-cache', now=Date.now();
+  try{
+    var c=JSON.parse(sessionStorage.getItem(key)||'null');
+    if(c&&now-c.t<300000) return Promise.resolve(c.d);
+  }catch(e){}
+  var all=[];
+  function page(n){
+    var u='https://api.github.com/repos/'+REPO+'/issues?labels='+encodeURIComponent('候補')+'&state=all&per_page=100&page='+n;
+    return getJson(u).then(function(rows){
+      all=all.concat(rows.filter(function(x){return !x.pull_request}));
+      if(rows.length===100&&n<10) return page(n+1);
+      return all;
+    });
+  }
+  return page(1).then(function(d){
+    try{sessionStorage.setItem(key,JSON.stringify({t:now,d:d}))}catch(e){}
+    return d;
+  });
+}
+
+function badge(ev){
+  var lv=ev.source_level;
+  if(lv==='official') return '<span class="badge b-ok">公式</span>';
+  if(lv==='sns') return '<span class="badge b-ok">公式SNS</span>';
+  if(lv==='local_site'||ev.needs_check) return '<span class="badge b-warn">要確認</span>';
+  return '';
+}
+
+function renderWait(){
+  var w=items.filter(function(x){return x.state==='wait'});
+  if(!w.length) return '<div class="msg">判断待ちの候補はありません</div>';
+  var by={};
+  w.forEach(function(x){(by[x.source]=by[x.source]||[]).push(x)});
+  var names=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length});
+  return names.map(function(n){
+    var rows=by[n].sort(function(a,b){return (a.ev.start||'')<(b.ev.start||'')?-1:1});
+    return '<h2>'+esc(n)+' <small>'+rows.length+'件</small></h2>'+rows.map(function(x){
+      var ev=x.ev;
+      return '<div class="card">'+
+        '<div class="d">'+badge(ev)+esc((ev.date_label||'').replace(/\n/g,' '))+'</div>'+
+        '<div class="t">'+esc(ev.title||x.title)+'</div>'+
+        '<div class="m">'+esc(ev.meta||'')+'</div>'+
+        '<div class="links">'+
+          (ev.source_url?'<a class="l-src" target="_blank" rel="noopener" href="'+esc(safeUrl(ev.source_url))+'">元の記事 ↗</a>':'')+
+          '<a class="l-iss" target="_blank" rel="noopener" href="'+esc(safeUrl(x.url))+'">Issueを開く →</a>'+
+        '</div></div>';
+    }).join('');
+  }).join('');
+}
+
+function renderSrc(){
+  var by={};
+  items.forEach(function(x){
+    var s=by[x.source]=by[x.source]||{n:0,ok:0,skip:0,wait:0};
+    s.n++; s[x.state]++;
+  });
+  var names=Object.keys(by).sort(function(a,b){return by[b].n-by[a].n});
+  if(!names.length) return '<div class="msg">まだ候補がありません</div>';
+  var h='<table><tr><th>取得元（出典名）</th><th>候補</th><th>掲載</th><th>見送り</th><th>待ち</th><th>掲載率</th></tr>';
+  names.forEach(function(n){
+    var s=by[n], done=s.ok+s.skip, rate=done?Math.round(s.ok*100/done)+'%':'-';
+    h+='<tr><td>'+esc(n)+'</td><td>'+s.n+'</td><td>'+s.ok+'</td><td>'+s.skip+'</td><td>'+s.wait+'</td><td>'+rate+'</td></tr>';
+  });
+  return h+'</table><p class="note">掲載率＝掲載 ÷（掲載＋見送り）。候補が出なかったサイトは、ここには出ません。</p>';
+}
+
+function show(){
+  document.getElementById('tab-wait').className=mode==='wait'?'on':'';
+  document.getElementById('tab-src').className=mode==='src'?'on':'';
+  document.getElementById('view').innerHTML=mode==='wait'?renderWait():renderSrc();
+}
+document.getElementById('tab-wait').onclick=function(){mode='wait';show()};
+document.getElementById('tab-src').onclick=function(){mode='src';show()};
+
+loadAll().then(function(rows){
+  items=rows.map(parse);
+  var c={wait:0,ok:0,skip:0};
+  items.forEach(function(x){c[x.state]++});
+  document.getElementById('stat').textContent='判断待ち '+c.wait+'件　／　掲載 '+c.ok+'件　／　見送り '+c.skip+'件';
+  show();
+}).catch(function(e){
+  document.getElementById('stat').textContent='読み込めませんでした';
+  document.getElementById('view').innerHTML='<div class="err">'+esc(e.message)+'<br>しばらくしてから開き直してください。</div>';
+});
+})();
+</script>
+</body>
+</html>
