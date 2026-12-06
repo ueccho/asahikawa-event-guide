@@ -1,0 +1,37 @@
+name: 掲載を取り下げる
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "取り下げるイベントのid（管理ページのボタンから実行されます）"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guide-write
+  cancel-in-progress: false
+
+jobs:
+  unpublish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 取り下げる
+        env:
+          UNPUBLISH_ID: ${{ inputs.id }}
+        run: python3 scripts/unpublish.py
+
+      - name: 保存
+        env:
+          UNPUBLISH_ID: ${{ inputs.id }}
+        run: |
+          git config user.name "event-guide-bot"
+          git config user.email "event-guide-bot@users.noreply.github.com"
+          git add docs/events.json
+          git commit -m "掲載を取り下げ: ${UNPUBLISH_ID}" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

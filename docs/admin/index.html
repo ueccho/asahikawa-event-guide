@@ -62,7 +62,7 @@ td.l{text-align:left}
   <div class="tok" id="tok">
     <b>合言葉（トークン）を、この端末に1回だけ保存します。</b><br>
     1. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ここ</a>で作ります。Repository access は「Only select repositories」で ueccho/asahikawa-event-guide だけを選びます。<br>
-    2. Permissions → Repository permissions → <b>Issues</b> を「Read and write」にして作成します。<br>
+    2. Permissions → Repository permissions で、<b>Issues</b> と <b>Actions</b> の両方を「Read and write」にして作成します（すでに作ってある場合は、そのトークンを編集して Actions を足します）。<br>
     3. 出てきた文字列を下に貼ります。この端末の中にだけ保存され、ページには入りません。
     <input id="tokin" type="password" placeholder="github_pat_…" autocomplete="off">
     <button id="toksave">保存</button><button id="tokdel" style="background:#8a8f98">消す</button>
@@ -71,6 +71,7 @@ td.l{text-align:left}
   <div class="tabs">
     <button id="tab-wait" class="on">判断待ち</button>
     <button id="tab-src">取得元ごと</button>
+    <button id="tab-pub">掲載中</button>
     <button id="tab-pat">巡回の状態</button>
   </div>
   <div id="view"></div>
@@ -87,13 +88,53 @@ function api(method,path,body){
   return fetch('https://api.github.com/repos/'+REPO+path,{method:method,
     headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+getTok(),'Content-Type':'application/json'},
     body:body?JSON.stringify(body):undefined}).then(function(r){
-      if(r.status===401||r.status===403) throw new Error('合言葉が使えません（'+r.status+'）。作り直して、貼り直してください。');
-      if(r.status===404) throw new Error('見つかりません（404）。合言葉に、このリポジトリのIssue権限があるか確認してください。');
+      if(r.status===401) throw new Error('合言葉が使えません（401）。作り直して、貼り直してください。');
+      if(r.status===403||r.status===404) throw new Error('権限が足りません（'+r.status+'）。合言葉に、このリポジトリの Issues と Actions の Read and write があるか確認してください。');
       if(!r.ok) throw new Error('失敗しました（'+r.status+'）');
-      return r.json();
+      return r.status===204?null:r.json();
     });
 }
 function closeIssue(n,reason){return api('PATCH','/issues/'+n,{state:'closed',state_reason:reason});}
+function dispatch(wf,inputs){return api('POST','/actions/workflows/'+wf+'/dispatches',{ref:'main',inputs:inputs});}
+var pub=null;
+function loadPub(){
+  fetch('https://raw.githubusercontent.com/'+REPO+'/main/docs/events.json?t='+Math.floor(Date.now()/300000))
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(d){pub=d.events||[];if(mode==='pub')show()})
+    .catch(function(){pub=false;if(mode==='pub')show()});
+}
+function today(){var d=new Date(Date.now()+9*3600000);return d.toISOString().slice(0,10);}
+function renderPub(){
+  if(pub===null) return '<div class="msg">読み込み中…</div>';
+  if(pub===false) return '<div class="err">掲載中の一覧を読めませんでした。</div>';
+  if(!pub.length) return '<div class="msg">掲載中のイベントはありません</div>';
+  var t=today();
+  var rows=pub.slice().sort(function(a,b){
+    var ea=(a.end||'')<t, eb=(b.end||'')<t;
+    if(ea!==eb) return ea?1:-1;
+    return (a.start||'')<(b.start||'')?-1:1;
+  });
+  return '<p class="note">いま載っているもの（終わったものは下に薄く出ます）。ボタンを押すと、1〜3分でページに反映されます。</p>'+rows.map(function(e){
+    var ended=(e.end||'')<t;
+    return '<div class="card" style="'+(ended?'opacity:.55':'')+'">'+
+      '<div class="d">'+(ended?'<span class="badge b-warn">終了</span>':'')+esc((e.date_label||'').replace(/\n/g,' '))+'　'+esc(e.source_name||'')+'</div>'+
+      '<div class="t">'+esc(e.title)+'</div>'+
+      '<div class="acts"><button class="a-fix" data-id="'+esc(e.id)+'" data-k="pfixopen">直す</button>'+
+      '<button class="a-skip" data-id="'+esc(e.id)+'" data-k="unpub">取り下げ</button></div>'+
+      '<div class="fix"><textarea placeholder="直す内容（例：会場を◯◯に直して）"></textarea>'+
+      '<button data-id="'+esc(e.id)+'" data-k="pfix">この指示で直して反映</button></div>'+
+      '<div class="rowmsg"></div></div>';
+  }).join('');
+}
+function pubAct(id,kind,card){
+  if(!getTok()){showTok(true);window.scrollTo(0,0);return}
+  var msg=card.querySelector('.rowmsg'), btns=card.querySelectorAll('button'), p;
+  if(kind==='unpub'){ if(!confirm('これを取り下げます（ページから消えます）。よろしいですか？'))return; p=dispatch('unpublish.yml',{id:id}); }
+  else { var t=card.querySelector('textarea').value.trim(); if(!t){msg.textContent='直す内容を書いてください';return}
+    if(!confirm('この指示で直します。よろしいですか？'))return; p=dispatch('edit.yml',{name:id,text:t}); }
+  btns.forEach(function(b){b.disabled=true}); msg.style.color='#1b6e2d'; msg.textContent='依頼しました。1〜3分でページに反映されます。';
+  p.catch(function(e){btns.forEach(function(b){b.disabled=false}); msg.style.color='#b3261e'; msg.textContent=e.message;});
+}
 function updateStat(){
   var c={wait:0,ok:0,skip:0};items.forEach(function(x){c[x.state]++});
   document.getElementById('stat').textContent='判断待ち '+c.wait+'件　／　掲載 '+c.ok+'件　／　見送り '+c.skip+'件';
@@ -249,18 +290,24 @@ function show(){
   document.getElementById('tab-wait').className=mode==='wait'?'on':'';
   document.getElementById('tab-src').className=mode==='src'?'on':'';
   document.getElementById('tab-pat').className=mode==='pat'?'on':'';
-  document.getElementById('view').innerHTML=mode==='wait'?renderWait():(mode==='src'?renderSrc():renderPat());
+  document.getElementById('tab-pub').className=mode==='pub'?'on':'';
+  document.getElementById('view').innerHTML=mode==='wait'?renderWait():(mode==='src'?renderSrc():(mode==='pub'?renderPub():renderPat()));
 }
 document.getElementById('view').addEventListener('click',function(e){
   var b=e.target.closest('button[data-k]'); if(!b) return;
   var card=b.closest('.card'), k=b.getAttribute('data-k'), n=parseInt(b.getAttribute('data-n'),10);
+  if(b.hasAttribute('data-id')){
+    if(k==='pfixopen'){var f2=card.querySelector('.fix');f2.style.display=f2.style.display==='block'?'none':'block';return}
+    pubAct(b.getAttribute('data-id'),k,card);return;
+  }
   if(k==='fixopen'){var f=card.querySelector('.fix');f.style.display=f.style.display==='block'?'none':'block';return}
   act(n,k,card);
 });
 document.getElementById('tab-wait').onclick=function(){mode='wait';show()};
 document.getElementById('tab-src').onclick=function(){mode='src';show()};
 document.getElementById('tab-pat').onclick=function(){mode='pat';show()};
-loadPatrol();
+document.getElementById('tab-pub').onclick=function(){mode='pub';show()};
+loadPatrol();loadPub();
 
 loadAll().then(function(rows){
   items=rows.map(parse);
