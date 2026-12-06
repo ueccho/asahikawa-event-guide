@@ -109,6 +109,31 @@ sources:
     url: https://aeonasahikawashunko.com/news
     note: イベントニュースのみ。ショップのセール・販売情報は入れない
 
+  - name: 東川町 トップページ（お知らせ・イベント）
+    type: official
+    url: https://higashikawa-town.jp/
+    note: 旭川市外なので area を suburb にする。イベント・催しの告知だけ拾う。行政のお知らせ・表彰・広報の訂正は入れない
+
+  - name: 鷹栖町 イベントカレンダー
+    type: official
+    url: https://www.town.takasu.hokkaido.jp/calendar/
+    note: 旭川市外なので area を suburb にする。住民が参加できる催しだけ拾う。議会・説明会・健診などの行政の予定は入れない
+
+  - name: 東神楽町 イベント・催し
+    type: official
+    url: https://www.town.higashikagura.lg.jp/c3_kanko/event/
+    note: 旭川市外なので area を suburb にする。日付がない項目は、リンク先で確かめてから。確認できなければ入れない
+
+  - name: 上川町 新着情報
+    type: official
+    url: https://www.town.hokkaido-kamikawa.lg.jp/news.html
+    note: 旭川市外なので area を suburb にする。イベントの告知だけ拾う。募集・休館・行政のお知らせは入れない
+
+  - name: 上川総合振興局 イベント・行事
+    type: official
+    url: https://www.kamikawa.pref.hokkaido.lg.jp/category/d005/c013/
+    note: 旭川市と上川管内で開かれるものだけ拾う。旭川市外は area を suburb にする。札幌など管外のものは入れない
+
 # 外したもの
 # - イベンティア：AIの読み取りでページが開けなかった
 # - イベントバンク：一般公開の一覧ページがなく、データ提供は「イベント情報API配信」（要問い合わせ）
