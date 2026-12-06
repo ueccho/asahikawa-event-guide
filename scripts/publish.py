@@ -1,6 +1,7 @@
 """承認されたイベント（work/event.json）を docs/events.json に反映する"""
 import sys
 from common import *
+import news_card
 
 
 def prune(events, today):
@@ -27,6 +28,7 @@ def main():
     ev["approved_at"] = now.isoformat(timespec="seconds")
     ev.pop("needs_check", None)
     ev.pop("source_level", None)
+    news_card.enrich(ev)
     data = load(EVENTS, {"events": []})
     events = [e for e in data["events"] if e["id"] != ev["id"]] + [ev]
     events = prune(events, now)

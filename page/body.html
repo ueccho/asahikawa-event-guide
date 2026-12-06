@@ -73,7 +73,8 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function iso(t){return new Date(t).toISOString().slice(0,10);}
 function md(s){return Number(s.slice(5,7))+'/'+Number(s.slice(8,10));}
 function cats(e){return(e.getAttribute('data-categories')||'event').split(/\s+/);}
-function linksHtml(ls,cls){return (ls||[]).filter(function(l){return /^https?:\/\//.test(l.url||'');}).map(function(l){return '<a'+(cls?' class="'+cls+'"':'')+' href="'+esc(l.url)+'" rel="noopener" target="_blank">'+esc(l.label)+'</a>';}).join(' ');}
+function linksHtml(ls,cls,skip){var isN=function(l){return /^https?:\/\/asahikawa\.keizai\.biz\//.test(l.url||'');};var a=(ls||[]).filter(function(l){return /^https?:\/\//.test(l.url||'')&&l.url!==skip;});a=a.filter(isN).concat(a.filter(function(l){return !isN(l);}));return a.map(function(l){var n=isN(l),c=[cls||'',n?'keg-news':''].join(' ').trim(),lb=n?String(l.label||'').replace(/\s*[↗↑]\s*$/,'')+' →':l.label;return '<a'+(c?' class="'+c+'"':'')+' href="'+esc(l.url)+'" rel="noopener" target="_blank">'+esc(lb)+'</a>';}).join(' ');}
+function newsCard(ev){var c=ev.news_card;if(!c||!/^https:\/\/asahikawa\.keizai\.biz\//.test(c.url||'')||!c.title||!/^https:\/\/images\.keizai\.biz\//.test(c.image||''))return '';return '<a class="keg-newscard" href="'+esc(c.url)+'" rel="noopener" target="_blank"><img alt="" loading="lazy" src="'+esc(c.image)+'"><span class="keg-newscard-body"><span class="keg-newscard-label">旭川経済新聞</span><span class="keg-newscard-title">'+esc(c.title)+'</span><span class="keg-newscard-btn">記事を読む →</span></span></a>';}
 function newBadge(ev){var a=ev.approved_at;if(!a)return '';var ms=Date.parse(a);if(!isFinite(ms))return '';if(iso(ms+9*3600000)<NEW_FROM)return '';return (Date.now()-ms<3*day)?'<span class="keg-badge keg-badge-new">新着</span>':'';}
 function build(ev){
   var d=document.createElement('div');d.className='keg-row'+(ev.kind==='opening'?' keg-opening-row':'');
@@ -85,7 +86,7 @@ function build(ev){
     '<p class="keg-category-tags">'+(ev.categories||[]).map(function(c){return '<span>'+esc(names[c]||c)+'</span>';}).join('')+'</p>'+
     '<p class="keg-meta">'+esc(ev.meta)+'</p>'+
     (ev.description?'<p class="keg-description">'+esc(ev.description)+'</p>':'')+
-    '<div class="keg-actions">'+linksHtml(ev.links)+'</div>'+
+    newsCard(ev)+'<div class="keg-actions">'+linksHtml(ev.links,'',newsCard(ev)?ev.news_card.url:'')+'</div>'+
     (ev.details?'<details><summary>内容・参加条件</summary><p>'+esc(ev.details)+'</p></details>':'')+'</div>';
   return d;
 }

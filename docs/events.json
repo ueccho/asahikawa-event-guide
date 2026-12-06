@@ -402,7 +402,12 @@
       ],
       "source_url": "https://www.k-ballet.co.jp/performance/2026nutcracker.html",
       "source_name": "K-BALLET TOKYO公式サイト",
-      "approved_at": "2026-12-06T18:22:00+09:00"
+      "approved_at": "2026-12-06T18:22:00+09:00",
+      "news_card": {
+        "url": "https://asahikawa.keizai.biz/headline/482/",
+        "title": "旭川出身・熊川哲也さん総監督Kバレエの「くるみ割り人形」　旭川で凱旋公演",
+        "image": "https://images.keizai.biz/asahikawa_keizai/headline/1796444151_photo.jpg"
+      }
     },
     {
       "id": "aeon-ekimae-karada-conditioning-marche-20261208",
