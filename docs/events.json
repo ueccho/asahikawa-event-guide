@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T18:22:00+09:00",
+  "updated_at": "2026-12-07T01:03:43+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -718,6 +718,30 @@
       "approved_at": "2026-12-06T16:42:39+09:00"
     },
     {
+      "id": "takasu-chiiki-brand-kakuritsu-seminar-20261216",
+      "kind": "event",
+      "title": "地域ブランド確立セミナー",
+      "categories": [
+        "event"
+      ],
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "date_label": "12/16（水）",
+      "meta": "18:30〜20:00｜鷹栖地区住民センターふらっと ホール（鷹栖町）｜要確認",
+      "description": "セコマ会長・丸谷智保氏による「地域の深耕によるブランド化と価値創造」をテーマにした講演会。",
+      "details": "事前申込制。申込締切は12月14日（月）。",
+      "links": [
+        {
+          "label": "公式案内（鷹栖町） ↗",
+          "url": "https://www.town.takasu.hokkaido.jp/page/9168.html"
+        }
+      ],
+      "source_url": "https://www.town.takasu.hokkaido.jp/page/9168.html",
+      "source_name": "鷹栖町 イベントカレンダー",
+      "area": "suburb",
+      "approved_at": "2026-12-07T01:03:43+09:00"
+    },
+    {
       "id": "cocode-everzone-hiroki-live-20261219",
       "kind": "event",
       "title": "EverZOne HIROKI 旭川ライブ",
@@ -957,6 +981,31 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-03/d085199.html",
       "source_name": "旭川市 イベントカレンダー（翌月分）",
       "approved_at": "2026-12-06T16:41:48+09:00"
+    },
+    {
+      "id": "higashikawa-asada-masashi-eigakai-20270109",
+      "kind": "event",
+      "title": "浅田政志さん映画上映会「大雪な人と残す『今』」",
+      "categories": [
+        "event",
+        "art"
+      ],
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "date_label": "1/9（土）",
+      "meta": "午前9時〜｜せんとぴゅあⅠ講堂（東川町東町1丁目16番1号）｜無料・申込不要",
+      "description": "写真家・浅田政志さんによる映画上映会。同時間に行われる公開撮影会は東川町民限定の事前応募制。",
+      "details": "同時開催の公開撮影会（みずにわテラス）は東川町民限定・先着6組程度・12月18日応募締切。映画上映会自体は申込不要。",
+      "links": [
+        {
+          "label": "公式案内（東川町） ↗",
+          "url": "https://higashikawa-town.jp/portal/top/information/1911"
+        }
+      ],
+      "source_url": "https://higashikawa-town.jp/portal/top/information/1911",
+      "source_name": "東川町 トップページ（お知らせ・イベント）",
+      "area": "suburb",
+      "approved_at": "2026-12-07T01:03:41+09:00"
     },
     {
       "id": "sled-dog-race-asahikawa-20270110",
