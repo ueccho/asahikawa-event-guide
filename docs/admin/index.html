@@ -34,6 +34,9 @@ th:first-child,td:first-child{text-align:left}
 th{background:#eef2f7;font-size:12px}
 .msg{padding:24px;text-align:center;color:#666}
 .err{background:#fde8e8;color:#8a1c1c;padding:12px;border-radius:8px}
+.ok{color:#1b6e2d;font-weight:bold}.ng{color:#b3261e;font-weight:bold}.few{color:#8a5a00;font-weight:bold}
+.sum{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;font-size:14px}
+td.l{text-align:left}
 .note{font-size:12px;color:#666;margin:8px 2px}
 </style>
 </head>
@@ -46,6 +49,7 @@ th{background:#eef2f7;font-size:12px}
   <div class="tabs">
     <button id="tab-wait" class="on">判断待ち</button>
     <button id="tab-src">取得元ごと</button>
+    <button id="tab-pat">巡回の状態</button>
   </div>
   <div id="view"></div>
   <p class="note">候補Issueを読んで表示しています（5分ごとに更新）。「Issueを開く」で、完了／対応しないで閉じると、掲載・見送りになります。</p>
@@ -145,13 +149,36 @@ function renderSrc(){
   return h+'</table><p class="note">掲載率＝掲載 ÷（掲載＋見送り）。候補が出なかったサイトは、ここには出ません。</p>';
 }
 
+var patrol=null;
+function renderPat(){
+  if(patrol===null) return '<div class="msg">読み込み中…</div>';
+  if(patrol===false) return '<div class="msg">巡回の記録がまだありません。<br>次の巡回（毎朝3時台）のあとに表示されます。</div>';
+  var src=patrol.sources||[], ng=src.filter(function(x){return !x.ok}), few=src.filter(function(x){return x.ok&&x.chars<300});
+  var h='<div class="sum">最終巡回：'+esc(patrol.checked)+'<br>'+src.length+'か所のうち、読めた '+(src.length-ng.length-few.length)+'　／　読めたが中身が少ない '+few.length+'　／　読めなかった '+ng.length+'</div>';
+  var order=ng.concat(few,src.filter(function(x){return x.ok&&x.chars>=300}));
+  h+='<table><tr><th>巡回先</th><th>状態</th><th>文字数</th></tr>';
+  order.forEach(function(x){
+    var st=!x.ok?'<span class="ng">読めない</span>':(x.chars<300?'<span class="few">少ない</span>':'<span class="ok">OK</span>');
+    h+='<tr><td class="l"><a href="'+esc(safeUrl(x.url))+'" target="_blank" rel="noopener">'+esc(x.name)+'</a>'+(x.error?'<br><small>'+esc(x.error)+'</small>':'')+'</td><td>'+st+'</td><td>'+x.chars+'</td></tr>';
+  });
+  return h+'</table><p class="note">「OK」は、ページを読み込めたという意味です。イベントがあったかどうかは別です。「少ない」は、読めたのに文字が300未満のページ（中身が表示されていない可能性）です。</p>';
+}
+function loadPatrol(){
+  fetch('https://raw.githubusercontent.com/'+REPO+'/main/data/status.json?t='+Math.floor(Date.now()/300000))
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(d){patrol=d;if(mode==='pat')show()})
+    .catch(function(){patrol=false;if(mode==='pat')show()});
+}
 function show(){
   document.getElementById('tab-wait').className=mode==='wait'?'on':'';
   document.getElementById('tab-src').className=mode==='src'?'on':'';
-  document.getElementById('view').innerHTML=mode==='wait'?renderWait():renderSrc();
+  document.getElementById('tab-pat').className=mode==='pat'?'on':'';
+  document.getElementById('view').innerHTML=mode==='wait'?renderWait():(mode==='src'?renderSrc():renderPat());
 }
 document.getElementById('tab-wait').onclick=function(){mode='wait';show()};
 document.getElementById('tab-src').onclick=function(){mode='src';show()};
+document.getElementById('tab-pat').onclick=function(){mode='pat';show()};
+loadPatrol();
 
 loadAll().then(function(rows){
   items=rows.map(parse);
