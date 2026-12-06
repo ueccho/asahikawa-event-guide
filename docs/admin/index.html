@@ -65,7 +65,8 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
 .card.lr{padding:7px 10px;margin:0 0 4px}
 .lrow{display:grid;grid-template-columns:var(--ab) 210px 260px 1fr;gap:10px;align-items:center}
 .c-d,.c-s{font-size:12px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.c-t{font-size:14px;font-weight:bold;cursor:pointer;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow{cursor:pointer}
+.c-t{font-size:14px;font-weight:bold;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .c-a{white-space:nowrap}
 .c-a button{padding:6px 9px;font-size:13px;border:0;border-radius:6px;color:#fff;margin-right:4px;cursor:pointer;font-weight:bold}
 .c-a button:disabled{opacity:.5}
@@ -449,8 +450,8 @@ document.getElementById('view').addEventListener('click',function(e){
   var sh=e.target.closest('[data-sort]');
   if(sh&&(mode==='wait'||mode==='pub'||mode==='wd')){var st=sortS[mode],k0=sh.getAttribute('data-sort');
     if(st.k===k0)st.d=-st.d;else{st.k=k0;st.d=1}show();return}
-  var tg=e.target.closest('[data-toggle]');
-  if(tg){var tc=tg.closest('.card');tc.classList.remove('edit');tc.classList.toggle('open');return}
+  var tg=e.target.closest('.lrow');
+  if(tg&&!e.target.closest('button,a')){var tc=tg.closest('.card');tc.classList.remove('edit');tc.classList.toggle('open');return}
   var b=e.target.closest('button[data-k]'); if(!b) return;
   var card=b.closest('.card'), k=b.getAttribute('data-k'), n=parseInt(b.getAttribute('data-n'),10);
   if(k==='fixopen'||k==='pfixopen'){
