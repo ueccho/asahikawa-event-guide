@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T01:07:32+09:00",
+  "updated_at": "2026-12-07T01:09:18+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -22,30 +22,6 @@
       "source_url": "https://machiakari.atca.jp/yukinowa",
       "source_name": "ユキノワ アサヒカワ公式サイト",
       "approved_at": "2026-12-05T22:16:35+09:00"
-    },
-    {
-      "id": "marugen-ramen-nagayama-20261031",
-      "kind": "opening",
-      "title": "丸源ラーメン 旭川永山店",
-      "kind_label": "開店",
-      "categories": [
-        "opening"
-      ],
-      "start": "2026-10-31",
-      "end": "2026-10-31",
-      "open_date": "2026-10-31",
-      "date_label": "10/31（土）",
-      "meta": "営業時間 要確認｜旭川市永山3条10丁目2-2｜熟成醤油油そば930円・セット1,110円",
-      "description": "国道39号沿いに全国チェーン「丸源ラーメン」が旭川永山店としてオープン。熟成醤油油そばが看板メニュー。",
-      "links": [
-        {
-          "label": "関連記事（asatan） ↗",
-          "url": "https://asatan.com/articles/11637"
-        }
-      ],
-      "source_url": "https://asatan.com/articles/11637",
-      "source_name": "asatan 新店",
-      "approved_at": "2026-12-06T15:39:52+09:00"
     },
     {
       "id": "luck-rack-aeonwest-20261106",
