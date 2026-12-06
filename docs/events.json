@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T15:28:36+09:00",
+  "updated_at": "2026-12-06T15:30:07+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -45,6 +45,33 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html",
       "source_name": "旭川市 イベントカレンダー",
       "approved_at": "2026-12-06T15:27:28+09:00"
+    },
+    {
+      "id": "aeon-nishi-wakuwaku-taiken-fes-20261205",
+      "kind": "event",
+      "title": "わくわく体験フェス in イオンモール旭川西",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-05",
+      "end": "2026-12-06",
+      "dates": [
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "date_label": "12/5（土）〜12/6（日）",
+      "meta": "12/5 10:00〜13:00・12/6 14:00〜17:00｜イオンモール旭川西 1階グリーンコート｜入場無料",
+      "description": "親子で楽しめる体験型コーナーが並ぶイベント。",
+      "links": [
+        {
+          "label": "公式案内（イオンモール旭川西） ↗",
+          "url": "https://asahikawanishi-aeonmall.com/news/detail/3699"
+        }
+      ],
+      "source_url": "https://asahikawanishi-aeonmall.com/news/detail/3699",
+      "source_name": "イオンモール旭川西 イベント・お知らせ",
+      "approved_at": "2026-12-06T15:30:07+09:00"
     },
     {
       "id": "lifefit-asahimachi-20261205",
