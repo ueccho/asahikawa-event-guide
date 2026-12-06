@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T15:42:40+09:00",
+  "updated_at": "2026-12-06T16:42:39+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -119,6 +119,29 @@
       "approved_at": "2026-12-06T15:33:50+09:00"
     },
     {
+      "id": "aeon-ekimae-pokemon-shinka-rally-20261204",
+      "kind": "event",
+      "title": "ポケモンしんかラリー",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-04",
+      "end": "2026-12-25",
+      "date_label": "12/4（金）〜12/25（金）",
+      "meta": "営業時間中｜イオンモール旭川駅前 1階インフォメーション付近｜参加無料",
+      "description": "モール内の店舗を巡ってポケモンの「しんか」を探すスタンプラリー。",
+      "links": [
+        {
+          "label": "公式案内（イオンモール旭川駅前） ↗",
+          "url": "https://asahikawaekimae.aeonmall.jp/event/0c1f703b-cb93-4737-83f0-ac92515d89bf"
+        }
+      ],
+      "source_url": "https://asahikawaekimae.aeonmall.jp/event/0c1f703b-cb93-4737-83f0-ac92515d89bf",
+      "source_name": "イオンモール旭川駅前 イベント",
+      "approved_at": "2026-12-06T16:42:14+09:00"
+    },
+    {
       "id": "kyoiku-iinkai-shozou-sakuhinten-fuyu-no-sugata-20261204",
       "kind": "event",
       "title": "旭川市教育委員会所蔵作品展 〜冬のすがた〜",
@@ -167,6 +190,28 @@
       "source_url": "https://asahikawanishi-aeonmall.com/news/detail/3699",
       "source_name": "イオンモール旭川西 イベント・お知らせ",
       "approved_at": "2026-12-06T15:30:07+09:00"
+    },
+    {
+      "id": "biei-ekimae-illumination-20261205",
+      "kind": "illumi",
+      "title": "JR美瑛駅前イルミネーション",
+      "categories": [
+        "event"
+      ],
+      "start": "2026-12-05",
+      "end": "2027-03-06",
+      "date_label": "12/5（土）〜3/6（土）",
+      "meta": "点灯時間 要確認｜JR美瑛駅前（上川郡美瑛町本町1丁目）｜料金 要確認",
+      "description": "JR美瑛駅前を彩る冬のイルミネーション。美瑛町商工会が毎年実施している恒例企画。",
+      "links": [
+        {
+          "label": "公式告知（美瑛町商工会） ↗",
+          "url": "https://r.goope.jp/biei-blue/info/6556137"
+        }
+      ],
+      "source_url": "https://r.goope.jp/biei-blue/info/6556137",
+      "source_name": "美瑛町商工会",
+      "approved_at": "2026-12-06T16:41:30+09:00"
     },
     {
       "id": "lifefit-asahimachi-20261205",
@@ -240,6 +285,97 @@
       "approved_at": "2026-12-05T23:07:02+09:00"
     },
     {
+      "id": "crystalhall-jinzou-byou-kouza-20261206",
+      "kind": "event",
+      "title": "慢性腎臓病とともに生きるための市民公開講座",
+      "categories": [
+        "event"
+      ],
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "date_label": "12/6（日）",
+      "meta": "13:00〜14:30｜大雪クリスタルホール国際会議場 レセプション室（旭川市神楽3条7丁目）｜無料",
+      "description": "旭川医科大学循環器・腎臓内科学分野による、慢性腎臓病と向き合うための市民向け公開講座。",
+      "links": [
+        {
+          "label": "公式案内（大雪クリスタルホール） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-06T16:41:40+09:00"
+    },
+    {
+      "id": "crystalhall-kanda-shomaru-koudankai-20261206",
+      "kind": "event",
+      "title": "神田松麻呂 日本縦断講談会 〜赤穂義士伝編〜",
+      "categories": [
+        "event",
+        "art"
+      ],
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "date_label": "12/6（日）",
+      "meta": "13:30〜15:30｜大雪クリスタルホール国際会議場 大会議室（旭川市神楽3条7丁目）｜前売2,500円・当日2,800円",
+      "description": "講談師・神田松麻呂による赤穂義士伝を聞く講談会。全席自由、当日券あり。",
+      "links": [
+        {
+          "label": "公式案内（大雪クリスタルホール） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-06T16:41:37+09:00"
+    },
+    {
+      "id": "shougaisha-shukan-kinen-jigyou-20261206",
+      "kind": "event",
+      "title": "令和8年度「障害者週間」記念事業",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "date_label": "12/6（日）",
+      "meta": "記念イベント12:30〜15:30（講演13:30〜）｜旭川市障害者福祉センターおぴった（旭川市宮前1条3丁目）｜入場無料",
+      "description": "障害者週間に合わせた記念イベント。講演や就労継続支援事業所の作品展示・販売も行われる。",
+      "links": [
+        {
+          "label": "報道発表資料（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/700/723/729/d085159_d/fil/1202-02.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/700/723/729/d085159_d/fil/1202-02.pdf",
+      "source_name": "旭川市 報道発表（報道依頼文書）",
+      "approved_at": "2026-12-06T16:42:06+09:00"
+    },
+    {
+      "id": "asahiyama-zoo-dokusho-kansoubun-27-20261207",
+      "kind": "event",
+      "title": "第27回旭山動物園動物読書感想文コンクール",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-07",
+      "end": "2027-01-25",
+      "date_label": "12/7（月）〜1/25（月）",
+      "meta": "時間 要確認（郵送・持参受付）｜旭山動物園（旭川市東旭川町倉沼）｜応募無料",
+      "description": "動物に関する本を読んで書いた感想文を募集するコンクール。主に小学生対象だが応募は誰でも可能。",
+      "links": [
+        {
+          "label": "公式案内（旭山動物園） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d085063.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d085063.html",
+      "source_name": "旭山動物園 イベント一覧",
+      "approved_at": "2026-12-06T16:42:01+09:00"
+    },
+    {
       "id": "kballet-nutcracker-asahikawa-20261207",
       "kind": "event",
       "title": "熊川哲也 K-BALLET TOKYO Winter Tour 2026「くるみ割り人形」旭川公演",
@@ -262,6 +398,96 @@
       "source_url": "https://www.k-ballet.co.jp/performance/2026nutcracker.html",
       "source_name": "K-BALLET TOKYO公式サイト",
       "approved_at": "2026-12-06T15:34:58+09:00"
+    },
+    {
+      "id": "aeon-ekimae-karada-conditioning-marche-20261208",
+      "kind": "event",
+      "title": "からだコンディショニングマルシェ",
+      "categories": [
+        "event"
+      ],
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "date_label": "12/8（火）",
+      "meta": "10:00〜13:00・14:00〜16:00｜イオンモール旭川駅前 4階イオンホール｜500円（税込）",
+      "description": "からだの状態を手軽にチェックできる体験型マルシェ。",
+      "links": [
+        {
+          "label": "公式案内（イオンモール旭川駅前） ↗",
+          "url": "https://asahikawaekimae.aeonmall.jp/event/170b22f1-eede-4d63-ba90-7e8cf6c6e44a"
+        }
+      ],
+      "source_url": "https://asahikawaekimae.aeonmall.jp/event/170b22f1-eede-4d63-ba90-7e8cf6c6e44a",
+      "source_name": "イオンモール旭川駅前 イベント",
+      "approved_at": "2026-12-06T16:42:16+09:00"
+    },
+    {
+      "id": "toko-kominkan-suimin-kenkou-kouza-20261209",
+      "kind": "event",
+      "title": "「睡眠と健康の知恵袋」〜最適な「睡眠」を考える〜",
+      "categories": [
+        "event"
+      ],
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "date_label": "12/9（水）",
+      "meta": "10:00〜11:30｜東光公民館（旭川市東光10条3丁目）｜無料",
+      "description": "質の良い睡眠について学ぶ健康講座。",
+      "links": [
+        {
+          "label": "公式案内（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-05/d084832.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-05/d084832.html",
+      "source_name": "旭川市 イベントカレンダー",
+      "approved_at": "2026-12-06T16:42:36+09:00"
+    },
+    {
+      "id": "aeon-ekimae-tsunagaru-space-20261211",
+      "kind": "event",
+      "title": "みんなの居場所「つながるスペース」",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-11",
+      "end": "2026-12-11",
+      "date_label": "12/11（金）",
+      "meta": "15:00〜20:00｜イオンモール旭川駅前 4階イオンホール｜参加無料",
+      "description": "誰でも立ち寄れる交流の場。旭川市女性・若者応援課が運営する居場所づくり事業。",
+      "links": [
+        {
+          "label": "公式案内（イオンモール旭川駅前） ↗",
+          "url": "https://asahikawaekimae.aeonmall.jp/event/94fe9f16-e4e8-4fe7-93cb-2ec0e177ab99"
+        }
+      ],
+      "source_url": "https://asahikawaekimae.aeonmall.jp/event/94fe9f16-e4e8-4fe7-93cb-2ec0e177ab99",
+      "source_name": "イオンモール旭川駅前 イベント",
+      "approved_at": "2026-12-06T16:42:20+09:00"
+    },
+    {
+      "id": "asahikawa-art-museum-yakimono-kinoshigoto-20261212",
+      "kind": "event",
+      "title": "旭川のやきもの／技が光る 木の手しごと",
+      "categories": [
+        "event",
+        "art"
+      ],
+      "start": "2026-12-12",
+      "end": "2027-03-07",
+      "date_label": "12/12（土）〜3/7（日）",
+      "meta": "開館時間 要確認｜北海道立旭川美術館（旭川市常磐公園内）｜入館料 要確認",
+      "description": "旭川ゆかりの陶芸家12名の作品を集めた「旭川のやきもの」と、木工芸の名品を紹介する企画展を同時開催。",
+      "links": [
+        {
+          "label": "公式サイト（北海道立旭川美術館） ↗",
+          "url": "https://artmuseum.pref.hokkaido.lg.jp/abj/exhibition/program"
+        }
+      ],
+      "source_url": "https://artmuseum.pref.hokkaido.lg.jp/abj/exhibition/program",
+      "source_name": "北海道立旭川美術館",
+      "approved_at": "2026-12-06T16:41:27+09:00"
     },
     {
       "id": "asahiyama-zoo-tokoton-asahiyama-20261212",
@@ -318,6 +544,29 @@
       "approved_at": "2026-12-06T15:28:36+09:00"
     },
     {
+      "id": "inoue-yasushi-essay-contest-yuushuu-sakuhinten-kao-20261212",
+      "kind": "event",
+      "title": "第15回井上靖記念館エッセーコンクール 優秀作品展「顔」",
+      "categories": [
+        "event",
+        "art"
+      ],
+      "start": "2026-12-12",
+      "end": "2027-01-24",
+      "date_label": "12/12（土）〜1/24（日）",
+      "meta": "9:00〜17:00（月曜休館、12/30〜1/4休館）｜井上靖記念館 企画展示スペース（旭川市春光5条7丁目）｜一般450円・高校生220円・中学生以下無料",
+      "description": "井上靖記念館エッセーコンクールの優秀作品を紹介する展示会。テーマは「顔」。",
+      "links": [
+        {
+          "label": "報道発表資料（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/700/723/729/d085015_d/fil/1127-02.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/700/723/729/d085015_d/fil/1127-02.pdf",
+      "source_name": "旭川市 報道発表（報道依頼文書）",
+      "approved_at": "2026-12-06T16:42:11+09:00"
+    },
+    {
       "id": "kodomo-opera-mittsu-no-kobuta-20261212",
       "kind": "event",
       "title": "こどもオペラ「3匹のこぶた」",
@@ -365,6 +614,173 @@
       "approved_at": "2026-12-05T23:06:29+09:00"
     },
     {
+      "id": "shiraishi-kazuya-eigasai-20261212",
+      "kind": "event",
+      "title": "白石和彌監督映画祭2026（旭川会場）",
+      "categories": [
+        "event",
+        "art"
+      ],
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "date_label": "12/12（土）",
+      "meta": "開場13:30／上映14:00「孤狼の血」(R15+)／16:10〜監督トークショー｜イオンシネマ旭川駅前（旭川市宮下通7丁目2-5）｜2,000円",
+      "description": "映画「BYE BYE LOVE 探偵はBARにいる」公開を記念し、旭川出身の白石和彌監督が代表作を上映しトークショーを行う。",
+      "details": "R15+指定のため15歳未満は保護者同伴でも入場不可。",
+      "links": [
+        {
+          "label": "関連記事（旭川観光コンベンション協会） ↗",
+          "url": "https://www.atca.jp/%e3%80%8cbye-bye-love-%e6%8e%a2%e5%81%b5%e3%81%afbar%e3%81%ab%e3%81%84%e3%82%8b%e3%80%8d%e5%8a%87%e5%a0%b4%e5%85%ac%e9%96%8b%e8%a8%98%e5%bf%b5%e3%80%80%e7%99%bd%e7%9f%b3%e5%92%8c%e5%bd%8c%e7%9b%a3/"
+        }
+      ],
+      "source_url": "https://www.atca.jp/%e3%80%8cbye-bye-love-%e6%8e%a2%e5%81%b5%e3%81%afbar%e3%81%ab%e3%81%84%e3%82%8b%e3%80%8d%e5%8a%87%e5%a0%b4%e5%85%ac%e9%96%8b%e8%a8%98%e5%bf%b5%e3%80%80%e7%99%bd%e7%9f%b3%e5%92%8c%e5%bd%8c%e7%9b%a3/",
+      "source_name": "旭川観光コンベンション協会",
+      "approved_at": "2026-12-06T16:41:22+09:00"
+    },
+    {
+      "id": "cocode-jimbe-club-first-live-20261213",
+      "kind": "event",
+      "title": "ジンベクラブ旭川初ライヴ「アフリカと出会った、あの日。」",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "date_label": "12/13（日）",
+      "meta": "時間 要確認｜旭川市市民活動交流センターCoCoDe（旭川市宮前1条3丁目3-30）｜要確認",
+      "description": "アフリカの太鼓ジンベを演奏するサークル「ジンベクラブ旭川」の初ライブ。",
+      "links": [
+        {
+          "label": "公式サイト（CoCoDe） ↗",
+          "url": "https://cocode.jp"
+        }
+      ],
+      "source_url": "https://cocode.jp",
+      "source_name": "旭川市市民活動交流センター CoCoDe（Googleカレンダー）",
+      "approved_at": "2026-12-06T16:42:30+09:00"
+    },
+    {
+      "id": "crystalhall-school-chorus-festival-44-20261213",
+      "kind": "event",
+      "title": "第44回 スクールコーラスフェスティバル",
+      "categories": [
+        "event",
+        "music",
+        "family"
+      ],
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "date_label": "12/13（日）",
+      "meta": "13:45〜16:00｜大雪クリスタルホール音楽堂 コンサート室（旭川市神楽3条7丁目）｜500円",
+      "description": "市内の小中学生による合唱の発表会。",
+      "links": [
+        {
+          "label": "公式案内（大雪クリスタルホール） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-06T16:41:43+09:00"
+    },
+    {
+      "id": "toko-library-fuyu-no-ohanashikai-20261213",
+      "kind": "event",
+      "title": "ふゆのおはなし会",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "date_label": "12/13（日）",
+      "meta": "11:00〜11:45｜東光図書館 視聴室（旭川市東光6条4丁目）｜無料",
+      "description": "冬にまつわる絵本や物語を読み聞かせる、申し込み不要の親子向けおはなし会。",
+      "links": [
+        {
+          "label": "公式案内（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d080795.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d080795.html",
+      "source_name": "旭川市 イベントカレンダー",
+      "approved_at": "2026-12-06T16:42:39+09:00"
+    },
+    {
+      "id": "cocode-everzone-hiroki-live-20261219",
+      "kind": "event",
+      "title": "EverZOne HIROKI 旭川ライブ",
+      "categories": [
+        "event",
+        "family",
+        "music"
+      ],
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "date_label": "12/19（土）",
+      "meta": "開場12:30／開演13:00｜CoCoDeホール（旭川市宮前1条3丁目3-30）｜一般2,000円・プレミアム10,000円・未就学児無料",
+      "description": "ファミリー向けエンターテイナーによる歌とダンスの参加型ライブ。事前予約制。",
+      "links": [
+        {
+          "label": "公式サイト（EverZOne HIROKI） ↗",
+          "url": "https://www.everzone.jp/schedule/2235/"
+        }
+      ],
+      "source_url": "https://www.everzone.jp/schedule/2235/",
+      "source_name": "EverZOne HIROKI",
+      "approved_at": "2026-12-06T16:41:16+09:00"
+    },
+    {
+      "id": "crystalhall-asahikawa-kougyou-suisougaku-20-20261219",
+      "kind": "event",
+      "title": "旭川工業高等学校吹奏楽部 第20回定期演奏会",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "date_label": "12/19（土）",
+      "meta": "17:30〜19:30｜大雪クリスタルホール音楽堂 コンサート室｜一般500円・高校生300円・中学生以下無料",
+      "description": "旭川工業高校吹奏楽部による定期演奏会。",
+      "links": [
+        {
+          "label": "公式案内（大雪クリスタルホール） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-06T16:41:45+09:00"
+    },
+    {
+      "id": "voreas-hokkaido-yellowstars-20261219",
+      "kind": "event",
+      "title": "ヴォレアス北海道 vs 北海道イエロースターズ",
+      "categories": [
+        "event"
+      ],
+      "start": "2026-12-19",
+      "end": "2026-12-20",
+      "dates": [
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "date_label": "12/19（土）・12/20（日）",
+      "meta": "12/19 13:35開始・12/20 13:05開始｜リクルートスタッフィング リック&スー旭川体育館（旭川市）｜料金 要確認",
+      "description": "プロバレーボールSVリーグ、ヴォレアス北海道の旭川ホームゲーム2連戦。",
+      "links": [
+        {
+          "label": "公式サイト（ヴォレアス北海道） ↗",
+          "url": "https://voreas.co.jp/games/"
+        }
+      ],
+      "source_url": "https://voreas.co.jp/games/",
+      "source_name": "ヴォレアス北海道",
+      "approved_at": "2026-12-06T16:41:35+09:00"
+    },
+    {
       "id": "yukinowa-christmas-20261219",
       "kind": "event",
       "title": "ユキノワクリスマス",
@@ -390,6 +806,30 @@
       "source_url": "https://www.atpress.ne.jp/news/639208",
       "source_name": "旭川街あかり実行委員会プレスリリース（アットプレス）",
       "approved_at": "2026-12-05T22:20:35+09:00"
+    },
+    {
+      "id": "aeon-nishi-ayumi-youchien-xmas-concert-20261220",
+      "kind": "event",
+      "title": "旭川あゆみ幼稚園 Xmasミニコンサート",
+      "categories": [
+        "event",
+        "family",
+        "music"
+      ],
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "date_label": "12/20（日）",
+      "meta": "時間 要確認｜イオンモール旭川西（会場詳細 要確認）｜入場無料",
+      "description": "旭川あゆみ幼稚園の園児によるクリスマスミニコンサート。",
+      "links": [
+        {
+          "label": "公式案内（イオンモール旭川西） ↗",
+          "url": "https://asahikawanishi-aeonmall.com/news/detail/3687"
+        }
+      ],
+      "source_url": "https://asahikawanishi-aeonmall.com/news/detail/3687",
+      "source_name": "イオンモール旭川西 イベント・お知らせ",
+      "approved_at": "2026-12-06T16:42:25+09:00"
     },
     {
       "id": "crystalhall-violin-concert-20261220",
@@ -438,6 +878,100 @@
       "approved_at": "2026-12-06T15:38:03+09:00"
     },
     {
+      "id": "cocode-kodomo-shokudo-20261226",
+      "kind": "event",
+      "title": "子ども食堂",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "date_label": "12/26（土）",
+      "meta": "時間 要確認｜旭川市市民活動交流センターCoCoDe（旭川市宮前1条3丁目3-30）｜要確認",
+      "description": "地域の子どもたちに無料または低額で食事を提供する子ども食堂。",
+      "links": [
+        {
+          "label": "公式サイト（CoCoDe） ↗",
+          "url": "https://cocode.jp"
+        }
+      ],
+      "source_url": "https://cocode.jp",
+      "source_name": "旭川市市民活動交流センター CoCoDe（Googleカレンダー）",
+      "approved_at": "2026-12-06T16:42:32+09:00"
+    },
+    {
+      "id": "asahiyama-zoo-fuyuyasumi-workshop-kodomo-bokujo-20261227",
+      "kind": "event",
+      "title": "冬休みワークショップinこども牧場「くらしを支える動物たち」",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "date_label": "12/27（日）",
+      "meta": "13:00〜14:45（約90分）｜旭山動物園 第一こども牧場（旭川市東旭川町倉沼）｜参加無料（保護者は入園料別途）",
+      "description": "小学4〜6年生を対象に、暮らしを支える動物たちについて学ぶ体験ワークショップ。電話予約制・先着5名。",
+      "details": "予約受付は12/7(月)9時より電話0166-36-1104で開始。",
+      "links": [
+        {
+          "label": "公式案内（旭山動物園） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d082977.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d082977.html",
+      "source_name": "旭山動物園 イベント一覧",
+      "approved_at": "2026-12-06T16:42:04+09:00"
+    },
+    {
+      "id": "crystalhall-kanpangakki-daishuugo-20270109",
+      "kind": "event",
+      "title": "冬休みこども音楽講座「金管楽器大集合！」",
+      "categories": [
+        "event",
+        "family",
+        "music"
+      ],
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "date_label": "1/9（土）",
+      "meta": "13:30〜16:00（ミニコンサート15:20〜15:50は入退場自由・無料）｜大雪クリスタルホール音楽堂｜参加無料",
+      "description": "金管楽器に親子で触れて学べる冬休み恒例のこども向け音楽講座。ミニコンサートのみの見学も可能。",
+      "links": [
+        {
+          "label": "公式案内（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-03/d085199.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-03/d085199.html",
+      "source_name": "旭川市 イベントカレンダー（翌月分）",
+      "approved_at": "2026-12-06T16:41:48+09:00"
+    },
+    {
+      "id": "sled-dog-race-asahikawa-20270110",
+      "kind": "event",
+      "title": "スレッドドッグレース イン旭川",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-10",
+      "end": "2027-01-11",
+      "date_label": "1/10（日）〜1/11（月）",
+      "meta": "9:00〜14:00｜旭川市科学館サイパル横（旭川市宮前1条3丁目3-32）｜観戦無料（出走は参加料あり）",
+      "description": "犬たちが雪上を駆けるスレッドドッグレースを科学館サイパル横で観戦できる、冬恒例のレースイベント。",
+      "links": [
+        {
+          "label": "まとめ記事（HOKKAIDO LOVE!） ↗",
+          "url": "https://www.visit-hokkaido.jp/event/detail_11043.html"
+        }
+      ],
+      "source_url": "https://www.visit-hokkaido.jp/event/detail_11043.html",
+      "source_name": "HOKKAIDO LOVE!（北海道公式観光サイト）旭川・層雲峡エリア",
+      "approved_at": "2026-12-06T16:41:32+09:00"
+    },
+    {
       "id": "saipal-taiken-labo-3dprinter-20270116",
       "kind": "event",
       "title": "たいけんラボ「3Dプリンターでネームタグ作り」",
@@ -461,6 +995,59 @@
       "approved_at": "2026-12-06T15:42:40+09:00"
     },
     {
+      "id": "crystalhall-rav-vast-sayo-20270117",
+      "kind": "event",
+      "title": "郷土の風景を共創して届けたい「大雪に奏でる」〜RAV Vast SAYO〜",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2027-01-17",
+      "end": "2027-01-17",
+      "date_label": "1/17（日）",
+      "meta": "14:30〜17:00｜大雪クリスタルホール音楽堂 コンサート室｜前売一般3,500円・ペア6,000円・学生2,000円・当日4,000円",
+      "description": "旭川の風景をテーマにした音楽作品を届けるコンサート「大雪に奏でる」。",
+      "links": [
+        {
+          "label": "公式案内（大雪クリスタルホール） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-06T16:41:52+09:00"
+    },
+    {
+      "id": "saipal-club-rika-touki-20270123",
+      "kind": "program",
+      "title": "科学館クラブ（理科クラブ）冬期",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-23",
+      "end": "2027-03-06",
+      "dates": [
+        "2027-01-23",
+        "2027-02-06",
+        "2027-02-20",
+        "2027-03-06"
+      ],
+      "date_label": "1/23（土）〜3/6（土）",
+      "meta": "10:00〜11:30｜旭川市科学館サイパル（旭川市宮前1条3丁目3番32号）｜2,000円（全4回分）",
+      "description": "小学3・4年生を対象に、全4回を通して理科実験や観察に取り組む継続講座。",
+      "details": "対象は小学3・4年生、定員16名。申込期間は要確認。",
+      "links": [
+        {
+          "label": "公式案内（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-07/d065155.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-07/d065155.html",
+      "source_name": "旭川市科学館サイパル",
+      "approved_at": "2026-12-06T16:41:08+09:00"
+    },
+    {
       "id": "sounkyo-hyoubaku-matsuri-20270123",
       "kind": "event",
       "title": "第52回層雲峡温泉氷瀑まつり",
@@ -482,6 +1069,107 @@
       "source_url": "https://sounkyo.net/hyoubaku/",
       "source_name": "層雲峡観光協会",
       "approved_at": "2026-12-06T15:39:03+09:00"
+    },
+    {
+      "id": "crystalhall-yamaha-piano-20270124",
+      "kind": "event",
+      "title": "ヤマハジュニアピアノコンクール旭川大会／ピアノ個人発表会",
+      "categories": [
+        "event",
+        "music",
+        "family"
+      ],
+      "start": "2027-01-24",
+      "end": "2027-01-24",
+      "date_label": "1/24（日）",
+      "meta": "11:30〜13:00・14:00〜16:00・17:30〜19:30｜大雪クリスタルホール音楽堂 コンサート室｜入場無料（招待券制）",
+      "description": "ヤマハ音楽教室の生徒によるピアノコンクールと発表会。",
+      "details": "入場には招待券が必要。ヤマハ旭川ミュージックセンターで配布（数に限りあり）。",
+      "links": [
+        {
+          "label": "公式案内（大雪クリスタルホール） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-06T16:41:58+09:00"
+    },
+    {
+      "id": "saipal-ki-no-asobidougu-20270124",
+      "kind": "event",
+      "title": "木のあそび道具をつくろう",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-24",
+      "end": "2027-01-24",
+      "date_label": "1/24（日）",
+      "meta": "10:00〜12:00｜旭川市科学館サイパル 2階木工模型工作室（旭川市宮前1条3丁目3番32号）｜1,500円",
+      "description": "磁石を使ってリンゴや葉の中に隠れたイモムシを捕まえる、木のおもちゃを作る工作体験。",
+      "details": "定員8名。申込は12/1〜1/14。",
+      "links": [
+        {
+          "label": "公式案内（旭川市科学館サイパル） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/science/20/d084343.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/science/20/d084343.html",
+      "source_name": "旭川市科学館サイパル",
+      "approved_at": "2026-12-06T16:41:06+09:00"
+    },
+    {
+      "id": "crystalhall-brioso-brass-21-20270130",
+      "kind": "event",
+      "title": "The Brioso Brass 21st Concert 2027",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2027-01-30",
+      "end": "2027-01-30",
+      "date_label": "1/30（土）",
+      "meta": "18:00〜20:00｜大雪クリスタルホール音楽堂 コンサート室｜一般1,000円（未就学児無料）",
+      "description": "金管アンサンブル「The Brioso Brass」による定期コンサート。",
+      "links": [
+        {
+          "label": "公式案内（大雪クリスタルホール） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-06T16:41:55+09:00"
+    },
+    {
+      "id": "saipal-club-jikken-touki-20270130",
+      "kind": "program",
+      "title": "科学館クラブ（実験クラブ）冬期",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-30",
+      "end": "2027-03-13",
+      "dates": [
+        "2027-01-30",
+        "2027-02-13",
+        "2027-03-13"
+      ],
+      "date_label": "1/30（土）〜3/13（土）",
+      "meta": "10:00〜11:30｜旭川市科学館サイパル（旭川市宮前1条3丁目3番32号）｜2,000円（全4回分）",
+      "description": "小学5・6年生を対象に、全4回を通して実験に取り組む継続講座。",
+      "details": "対象は小学5・6年生、定員16名。公式ページの日程は全4回だが3回目の表記（2/12）が曜日パターンと合わず要確認。申込期間も要確認。",
+      "links": [
+        {
+          "label": "公式案内（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-07/d065155.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-07/d065155.html",
+      "source_name": "旭川市科学館サイパル",
+      "approved_at": "2026-12-06T16:41:10+09:00"
     },
     {
       "id": "crystalhall-acapella-31-20270131",
