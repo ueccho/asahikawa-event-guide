@@ -49,6 +49,13 @@ td.l{text-align:left}
 .tok input{width:100%;padding:9px;font-size:14px;margin:6px 0;border:1px solid #bbb;border-radius:8px}
 .tok button{padding:9px 14px;border:0;border-radius:8px;background:#1769c2;color:#fff;font-weight:bold;font-size:14px;margin-right:6px}
 .tlink{background:none;border:0;color:#fff;text-decoration:underline;font-size:12px;padding:0;margin-top:4px;cursor:pointer}
+details.view{margin-top:8px;font-size:13px;background:#f7f8fa;border-radius:8px;padding:6px 10px}
+details.view summary{cursor:pointer;color:#1769c2;font-weight:bold}
+details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margin-top:6px}details.view dd{margin:0;white-space:pre-wrap;word-break:break-all}
+.sub{font-weight:bold;font-size:13px;margin:10px 0 4px;color:#444}
+.fix label{display:block;font-size:11px;color:#666;margin-top:6px}
+.fix textarea.ai{min-height:60px}
+.fix .save{background:#1769c2}
 .note{font-size:12px;color:#666;margin:8px 2px}
 </style>
 </head>
@@ -62,7 +69,7 @@ td.l{text-align:left}
   <div class="tok" id="tok">
     <b>合言葉（トークン）を、この端末に1回だけ保存します。</b><br>
     1. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ここ</a>で作ります。Repository access は「Only select repositories」で ueccho/asahikawa-event-guide だけを選びます。<br>
-    2. Permissions → Repository permissions で、<b>Issues</b> と <b>Actions</b> の両方を「Read and write」にして作成します（すでに作ってある場合は、そのトークンを編集して Actions を足します）。<br>
+    2. Permissions → Repository permissions で、<b>Issues</b>・<b>Actions</b>・<b>Contents</b> の3つを「Read and write」にして作成します（すでに作ってある場合は、そのトークンを編集して足します）。<br>
     3. 出てきた文字列を下に貼ります。この端末の中にだけ保存され、ページには入りません。
     <input id="tokin" type="password" placeholder="github_pat_…" autocomplete="off">
     <button id="toksave">保存</button><button id="tokdel" style="background:#8a8f98">消す</button>
@@ -88,9 +95,11 @@ function api(method,path,body){
   return fetch('https://api.github.com/repos/'+REPO+path,{method:method,
     headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+getTok(),'Content-Type':'application/json'},
     body:body?JSON.stringify(body):undefined}).then(function(r){
-      if(r.status===401) throw new Error('合言葉が使えません（401）。作り直して、貼り直してください。');
-      if(r.status===403||r.status===404) throw new Error('権限が足りません（'+r.status+'）。合言葉に、このリポジトリの Issues と Actions の Read and write があるか確認してください。');
-      if(!r.ok) throw new Error('失敗しました（'+r.status+'）');
+      var bad=null;
+      if(r.status===401) bad='合言葉が使えません（401）。作り直して、貼り直してください。';
+      else if(r.status===403||r.status===404) bad='権限が足りません（'+r.status+'）。合言葉に、このリポジトリの Issues・Actions・Contents の Read and write があるか確認してください。';
+      else if(!r.ok) bad='失敗しました（'+r.status+'）';
+      if(bad){var er=new Error(bad);er.status=r.status;throw er;}
       return r.status===204?null:r.json();
     });
 }
@@ -102,6 +111,40 @@ function loadPub(){
     .then(function(r){if(!r.ok)throw 0;return r.json()})
     .then(function(d){pub=d.events||[];if(mode==='pub')show()})
     .catch(function(){pub=false;if(mode==='pub')show()});
+}
+function b64enc(str){var by=new TextEncoder().encode(str),bin='';for(var i=0;i<by.length;i+=8192)bin+=String.fromCharCode.apply(null,by.subarray(i,i+8192));return btoa(bin);}
+function b64dec(b){var bin=atob(b.replace(/\n/g,'')),by=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);return new TextDecoder().decode(by);}
+function jstNow(){var d=new Date(Date.now()+9*3600000);return d.toISOString().slice(0,19)+'+09:00';}
+function parseLinks(txt){
+  var out=[],bad=null;
+  txt.split('\n').forEach(function(l){
+    l=l.trim(); if(!l) return;
+    var i=l.lastIndexOf('|'); if(i<0){bad='リンクは「ラベル | URL」の形で、1行に1つ書いてください。';return}
+    var lab=l.slice(0,i).trim(),u=l.slice(i+1).trim();
+    if(!lab||!/^https?:\/\//.test(u)){bad='リンクは「ラベル | https://…」の形で書いてください。';return}
+    out.push({label:lab,url:u});
+  });
+  return bad?{error:bad}:{links:out};
+}
+function saveDirect(id,card,tryNo){
+  var msg=card.querySelector('.rowmsg'), q=function(n){return card.querySelector('[data-f='+n+']').value};
+  var f={title:q('title').trim(),date_label:q('date_label').trim(),meta:q('meta').trim(),description:q('description').trim(),details:q('details').trim()};
+  var pl=parseLinks(q('links'));
+  if(pl.error){msg.style.color='#b3261e';msg.textContent=pl.error;return}
+  if(!f.title||!f.date_label||!f.meta||!f.description){msg.style.color='#b3261e';msg.textContent='タイトル・日付・時間会場料金・説明文は空にできません。';return}
+  return api('GET','/contents/docs/events.json?ref=main').then(function(file){
+    var data=JSON.parse(b64dec(file.content)), ev=data.events.filter(function(e){return e.id===id})[0];
+    if(!ev) throw new Error('そのイベントは、すでに掲載中にありません。');
+    ev.title=f.title;ev.date_label=f.date_label;ev.meta=f.meta;ev.description=f.description;ev.links=pl.links;
+    if(f.details) ev.details=f.details; else delete ev.details;
+    if(ev.news_card&&!pl.links.some(function(l){return l.url===ev.news_card.url})) delete ev.news_card;
+    data.updated_at=jstNow();
+    return api('PUT','/contents/docs/events.json',{message:'掲載内容を直す（管理ページ）: '+f.title,content:b64enc(JSON.stringify(data,null,2)+'\n'),sha:file.sha,branch:'main'}).then(function(){return ev});
+  }).then(function(ev){
+    var i=pub.findIndex(function(e){return e.id===id}); if(i>=0)pub[i]=ev;
+    show();
+    var c=document.querySelector('[data-card="'+id+'"] .rowmsg'); if(c){c.style.color='#1b6e2d';c.textContent='保存しました。ページには数分で反映されます。'}
+  });
 }
 function today(){var d=new Date(Date.now()+9*3600000);return d.toISOString().slice(0,10);}
 function renderPub(){
@@ -116,13 +159,32 @@ function renderPub(){
   });
   return '<p class="note">いま載っているもの（終わったものは下に薄く出ます）。ボタンを押すと、1〜3分でページに反映されます。</p>'+rows.map(function(e){
     var ended=(e.end||'')<t;
-    return '<div class="card" style="'+(ended?'opacity:.55':'')+'">'+
+    return '<div class="card" data-card="'+esc(e.id)+'" style="'+(ended?'opacity:.55':'')+'">'+
       '<div class="d">'+(ended?'<span class="badge b-warn">終了</span>':'')+esc((e.date_label||'').replace(/\n/g,' '))+'　'+esc(e.source_name||'')+'</div>'+
       '<div class="t">'+esc(e.title)+'</div>'+
+      '<details class="view"><summary>中身を見る</summary><dl>'+
+        '<dt>時間・会場・料金</dt><dd>'+esc(e.meta)+'</dd>'+
+        '<dt>説明文</dt><dd>'+esc(e.description)+'</dd>'+
+        (e.details?'<dt>補足</dt><dd>'+esc(e.details)+'</dd>':'')+
+        '<dt>リンク</dt><dd>'+((e.links||[]).map(function(l){return esc(l.label)+'\n'+esc(l.url)}).join('\n\n')||'なし')+'</dd>'+
+        (e.news_card?'<dt>旭川経済新聞の記事カード</dt><dd>'+esc(e.news_card.title)+'</dd>':'')+
+      '</dl></details>'+
       '<div class="acts"><button class="a-fix" data-id="'+esc(e.id)+'" data-k="pfixopen">直す</button>'+
       '<button class="a-skip" data-id="'+esc(e.id)+'" data-k="unpub">取り下げ</button></div>'+
-      '<div class="fix"><textarea placeholder="直す内容（例：会場を◯◯に直して）"></textarea>'+
-      '<button data-id="'+esc(e.id)+'" data-k="pfix">この指示で直して反映</button></div>'+
+      '<div class="fix">'+
+        '<div class="sub">① 文章を直接書き換える（すぐ反映）</div>'+
+        '<label>タイトル</label><textarea rows="2" data-f="title">'+esc(e.title)+'</textarea>'+
+        '<label>日付の表示</label><textarea rows="1" data-f="date_label">'+esc((e.date_label||'').replace(/\n/g,' '))+'</textarea>'+
+        '<label>時間・会場・料金</label><textarea rows="3" data-f="meta">'+esc(e.meta)+'</textarea>'+
+        '<label>説明文</label><textarea rows="4" data-f="description">'+esc(e.description)+'</textarea>'+
+        '<label>補足（なければ空）</label><textarea rows="2" data-f="details">'+esc(e.details||'')+'</textarea>'+
+        '<label>リンク（1行に1つ：ラベル | URL）</label><textarea rows="3" data-f="links">'+esc((e.links||[]).map(function(l){return l.label+' | '+l.url}).join('\n'))+'</textarea>'+
+        '<button class="save" data-id="'+esc(e.id)+'" data-k="psave">この内容で保存</button>'+
+        '<div class="note">開催日そのもの（開始日・終了日）を変えるときは、下の②で頼んでください。</div>'+
+        '<div class="sub">② AIに頼んで直す（調べものや、日付の変更向き）</div>'+
+        '<textarea class="ai" placeholder="直す内容（例：旭川経済新聞の記事 https://… をリンクに追加）"></textarea>'+
+        '<button data-id="'+esc(e.id)+'" data-k="pfix">この指示でAIに直してもらう</button>'+
+      '</div>'+
       '<div class="rowmsg"></div></div>';
   }).join('');
 }
@@ -130,8 +192,19 @@ function pubAct(id,kind,card){
   if(!getTok()){showTok(true);window.scrollTo(0,0);return}
   var msg=card.querySelector('.rowmsg'), btns=card.querySelectorAll('button'), p;
   if(kind==='unpub'){ if(!confirm('これを取り下げます（ページから消えます）。よろしいですか？'))return; p=dispatch('unpublish.yml',{id:id}); }
-  else { var t=card.querySelector('textarea').value.trim(); if(!t){msg.textContent='直す内容を書いてください';return}
-    if(!confirm('この指示で直します。よろしいですか？'))return; p=dispatch('edit.yml',{name:id,text:t}); }
+  else if(kind==='psave'){
+    if(!confirm('この内容で書き換えます。よろしいですか？'))return;
+    btns.forEach(function(b){b.disabled=true}); msg.style.color='#555'; msg.textContent='保存中…';
+    var sp=saveDirect(id,card); if(!sp){btns.forEach(function(b){b.disabled=false});return}
+    sp.catch(function(e){
+      if(e.status===409||e.status===422){ msg.textContent='ほかの更新と重なりました。もう一度押してください。' }
+      else msg.textContent=e.message;
+      msg.style.color='#b3261e';btns.forEach(function(b){b.disabled=false});
+    });
+    return;
+  }
+  else { var t=card.querySelector('textarea.ai').value.trim(); if(!t){msg.textContent='直す内容を書いてください';return}
+    if(!confirm('この指示でAIに直してもらいます。よろしいですか？'))return; p=dispatch('edit.yml',{name:id,text:t}); }
   btns.forEach(function(b){b.disabled=true}); msg.style.color='#1b6e2d'; msg.textContent='依頼しました。1〜3分でページに反映されます。';
   p.catch(function(e){btns.forEach(function(b){b.disabled=false}); msg.style.color='#b3261e'; msg.textContent=e.message;});
 }
