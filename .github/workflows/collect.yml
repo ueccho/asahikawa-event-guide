@@ -70,7 +70,12 @@ jobs:
           python3 scripts/diff_pages.py --save
           git add data/known.json data/seen
           git commit -m "候補の記録を更新" || exit 0
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          ok=0
+          for i in 1 2 3; do
+            if git pull --rebase --autostash && git push; then ok=1; break; fi
+            sleep 5
+          done
+          [ "$ok" = 1 ] || { echo "保存（push）に失敗しました"; exit 1; }
 
       - name: 巡回の結果（読めたサイト・読めなかったサイト）を保存
         if: always()
@@ -79,4 +84,9 @@ jobs:
           git config user.email "event-guide-bot@users.noreply.github.com"
           git add data/status.json
           git commit -m "巡回の状態を更新" || exit 0
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          ok=0
+          for i in 1 2 3; do
+            if git pull --rebase --autostash && git push; then ok=1; break; fi
+            sleep 5
+          done
+          [ "$ok" = 1 ] || { echo "保存（push）に失敗しました"; exit 1; }
