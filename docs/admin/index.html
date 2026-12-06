@@ -37,6 +37,18 @@ th{background:#eef2f7;font-size:12px}
 .ok{color:#1b6e2d;font-weight:bold}.ng{color:#b3261e;font-weight:bold}.few{color:#8a5a00;font-weight:bold}
 .sum{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;font-size:14px}
 td.l{text-align:left}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts button{flex:1;padding:11px 6px;border:0;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;color:#fff}
+.a-ok{background:#1b8a3a}.a-skip{background:#8a8f98}.a-fix{background:#c77700}
+.acts button:disabled{opacity:.5}
+.fix{display:none;margin-top:8px}
+.fix textarea{width:100%;min-height:70px;padding:8px;font-size:15px;border:1px solid #bbb;border-radius:8px;font-family:inherit}
+.fix button{margin-top:6px;width:100%;padding:10px;border:0;border-radius:8px;background:#c77700;color:#fff;font-size:15px;font-weight:bold}
+.rowmsg{font-size:13px;color:#b3261e;margin-top:6px}
+.tok{background:#fff8e1;border:1px solid #f0d27a;border-radius:10px;padding:12px;margin-bottom:10px;font-size:13px;display:none}
+.tok input{width:100%;padding:9px;font-size:14px;margin:6px 0;border:1px solid #bbb;border-radius:8px}
+.tok button{padding:9px 14px;border:0;border-radius:8px;background:#1769c2;color:#fff;font-weight:bold;font-size:14px;margin-right:6px}
+.tlink{background:none;border:0;color:#fff;text-decoration:underline;font-size:12px;padding:0;margin-top:4px;cursor:pointer}
 .note{font-size:12px;color:#666;margin:8px 2px}
 </style>
 </head>
@@ -44,21 +56,79 @@ td.l{text-align:left}
 <header>
   <h1>イベントガイド 管理</h1>
   <p id="stat">読み込み中…</p>
+  <button class="tlink" id="tokbtn">ボタン操作の合言葉</button>
 </header>
 <main>
+  <div class="tok" id="tok">
+    <b>合言葉（トークン）を、この端末に1回だけ保存します。</b><br>
+    1. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ここ</a>で作ります。Repository access は「Only select repositories」で ueccho/asahikawa-event-guide だけを選びます。<br>
+    2. Permissions → Repository permissions → <b>Issues</b> を「Read and write」にして作成します。<br>
+    3. 出てきた文字列を下に貼ります。この端末の中にだけ保存され、ページには入りません。
+    <input id="tokin" type="password" placeholder="github_pat_…" autocomplete="off">
+    <button id="toksave">保存</button><button id="tokdel" style="background:#8a8f98">消す</button>
+    <span id="tokmsg"></span>
+  </div>
   <div class="tabs">
     <button id="tab-wait" class="on">判断待ち</button>
     <button id="tab-src">取得元ごと</button>
     <button id="tab-pat">巡回の状態</button>
   </div>
   <div id="view"></div>
-  <p class="note">候補Issueを読んで表示しています（5分ごとに更新）。「Issueを開く」で、完了／対応しないで閉じると、掲載・見送りになります。</p>
+  <p class="note">候補Issueを読んで表示しています（5分ごとに更新）。ボタンを押すと、すぐにIssueが閉じられ、掲載は自動でページに反映されます。</p>
 </main>
 <script>
 (function(){
 var REPO='ueccho/asahikawa-event-guide';
 var MS='<!-- event-json', ME='event-json -->';
 var items=[], mode='wait';
+function getTok(){try{return localStorage.getItem('keg-admin-token')||''}catch(e){return ''}}
+function setTok(v){try{if(v)localStorage.setItem('keg-admin-token',v);else localStorage.removeItem('keg-admin-token');return true}catch(e){return false}}
+function api(method,path,body){
+  return fetch('https://api.github.com/repos/'+REPO+path,{method:method,
+    headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+getTok(),'Content-Type':'application/json'},
+    body:body?JSON.stringify(body):undefined}).then(function(r){
+      if(r.status===401||r.status===403) throw new Error('合言葉が使えません（'+r.status+'）。作り直して、貼り直してください。');
+      if(r.status===404) throw new Error('見つかりません（404）。合言葉に、このリポジトリのIssue権限があるか確認してください。');
+      if(!r.ok) throw new Error('失敗しました（'+r.status+'）');
+      return r.json();
+    });
+}
+function closeIssue(n,reason){return api('PATCH','/issues/'+n,{state:'closed',state_reason:reason});}
+function updateStat(){
+  var c={wait:0,ok:0,skip:0};items.forEach(function(x){c[x.state]++});
+  document.getElementById('stat').textContent='判断待ち '+c.wait+'件　／　掲載 '+c.ok+'件　／　見送り '+c.skip+'件';
+}
+function showTok(on){document.getElementById('tok').style.display=on?'block':'none';}
+document.getElementById('tokbtn').onclick=function(){showTok(document.getElementById('tok').style.display!=='block')};
+document.getElementById('toksave').onclick=function(){
+  var v=document.getElementById('tokin').value.trim(), m=document.getElementById('tokmsg');
+  if(!v){m.textContent=' 貼ってください';return}
+  m.textContent=' 確認中…';
+  fetch('https://api.github.com/repos/'+REPO,{headers:{'Authorization':'Bearer '+v}}).then(function(r){
+    if(!r.ok) throw 0;
+    if(!setTok(v)) {m.textContent=' この端末では保存できませんでした';return}
+    document.getElementById('tokin').value='';m.textContent=' 保存しました';setTimeout(function(){showTok(false);m.textContent=''},1000);
+  }).catch(function(){m.textContent=' その合言葉は使えませんでした'});
+};
+document.getElementById('tokdel').onclick=function(){setTok('');document.getElementById('tokmsg').textContent=' 消しました';};
+function act(num,kind,card){
+  if(!getTok()){showTok(true);window.scrollTo(0,0);return}
+  var msg=card.querySelector('.rowmsg'), btns=card.querySelectorAll('button');
+  var it=items.filter(function(x){return x.num===num})[0];
+  var p;
+  if(kind==='ok'){ if(!confirm('これを「掲載」します（自動でページに載ります）。よろしいですか？'))return; p=closeIssue(num,'completed'); }
+  else if(kind==='skip'){ if(!confirm('これを「見送り」にします。よろしいですか？'))return; p=closeIssue(num,'not_planned'); }
+  else { var t=card.querySelector('textarea').value.trim(); if(!t){msg.textContent='直す内容を書いてください';return}
+    if(!confirm('この指示で直して、「掲載」します。よろしいですか？'))return;
+    p=api('POST','/issues/'+num+'/comments',{body:t}).then(function(){return closeIssue(num,'completed')}); }
+  btns.forEach(function(b){b.disabled=true}); msg.textContent='送信中…';
+  p.then(function(){
+    it.state=(kind==='skip')?'skip':'ok';
+    try{sessionStorage.removeItem('keg-admin-cache')}catch(e){}
+    card.remove(); updateStat();
+    if(!items.some(function(x){return x.state==='wait'})) show();
+  }).catch(function(e){btns.forEach(function(b){b.disabled=false}); msg.textContent=e.message;});
+}
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
 function safeUrl(u){return /^https?:\/\//.test(u||'')?u:'#';}
@@ -127,8 +197,14 @@ function renderWait(){
         '<div class="m">'+esc(ev.meta||'')+'</div>'+
         '<div class="links">'+
           (ev.source_url?'<a class="l-src" target="_blank" rel="noopener" href="'+esc(safeUrl(ev.source_url))+'">元の記事 ↗</a>':'')+
-          '<a class="l-iss" target="_blank" rel="noopener" href="'+esc(safeUrl(x.url))+'">Issueを開く →</a>'+
-        '</div></div>';
+          '<a class="l-src" target="_blank" rel="noopener" href="'+esc(safeUrl(x.url))+'">Issue →</a>'+
+        '</div>'+
+        '<div class="acts"><button class="a-ok" data-n="'+x.num+'" data-k="ok">掲載</button>'+
+        '<button class="a-fix" data-n="'+x.num+'" data-k="fixopen">直す</button>'+
+        '<button class="a-skip" data-n="'+x.num+'" data-k="skip">見送り</button></div>'+
+        '<div class="fix"><textarea placeholder="直す内容（例：時間を19時開始にして）"></textarea>'+
+        '<button data-n="'+x.num+'" data-k="fix">この指示で直して掲載</button></div>'+
+        '<div class="rowmsg"></div></div>';
     }).join('');
   }).join('');
 }
@@ -175,6 +251,12 @@ function show(){
   document.getElementById('tab-pat').className=mode==='pat'?'on':'';
   document.getElementById('view').innerHTML=mode==='wait'?renderWait():(mode==='src'?renderSrc():renderPat());
 }
+document.getElementById('view').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-k]'); if(!b) return;
+  var card=b.closest('.card'), k=b.getAttribute('data-k'), n=parseInt(b.getAttribute('data-n'),10);
+  if(k==='fixopen'){var f=card.querySelector('.fix');f.style.display=f.style.display==='block'?'none':'block';return}
+  act(n,k,card);
+});
 document.getElementById('tab-wait').onclick=function(){mode='wait';show()};
 document.getElementById('tab-src').onclick=function(){mode='src';show()};
 document.getElementById('tab-pat').onclick=function(){mode='pat';show()};
@@ -182,9 +264,7 @@ loadPatrol();
 
 loadAll().then(function(rows){
   items=rows.map(parse);
-  var c={wait:0,ok:0,skip:0};
-  items.forEach(function(x){c[x.state]++});
-  document.getElementById('stat').textContent='判断待ち '+c.wait+'件　／　掲載 '+c.ok+'件　／　見送り '+c.skip+'件';
+  updateStat();
   show();
 }).catch(function(e){
   document.getElementById('stat').textContent='読み込めませんでした';
