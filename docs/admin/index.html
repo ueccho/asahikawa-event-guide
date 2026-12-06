@@ -59,14 +59,15 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
 .fix textarea.ai{min-height:60px}
 .fix .save{background:#1769c2}
 /* 一覧（1件1行） */
-.lh{display:grid;grid-template-columns:210px 260px 1fr;gap:10px;padding:4px 10px;font-size:12px;color:#1769c2;font-weight:bold}
+.lh.w,.card.w{--ab:178px}.lh.p,.card.p{--ab:126px}
+.lh{display:grid;grid-template-columns:var(--ab) 210px 260px 1fr;gap:10px;padding:4px 10px;font-size:12px;color:#1769c2;font-weight:bold}
 .lh span{cursor:pointer;user-select:none}
 .card.lr{padding:7px 10px;margin:0 0 4px}
-.lrow{display:grid;grid-template-columns:210px 260px 1fr auto;gap:10px;align-items:center}
+.lrow{display:grid;grid-template-columns:var(--ab) 210px 260px 1fr;gap:10px;align-items:center}
 .c-d,.c-s{font-size:12px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .c-t{font-size:14px;font-weight:bold;cursor:pointer;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .c-a{white-space:nowrap}
-.c-a button{padding:6px 9px;font-size:13px;border:0;border-radius:6px;color:#fff;margin-left:4px;cursor:pointer;font-weight:bold}
+.c-a button{padding:6px 9px;font-size:13px;border:0;border-radius:6px;color:#fff;margin-right:4px;cursor:pointer;font-weight:bold}
 .c-a button:disabled{opacity:.5}
 .card.dim{opacity:.55}
 .vw{display:none;margin-top:8px;border-top:1px solid #eee;padding-top:6px}
@@ -76,16 +77,17 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
 .vw .m{font-size:13px;color:#444;margin-bottom:4px}
 .vw dl{margin:0 0 4px;font-size:13px}.vw dt{font-size:11px;color:#666;margin-top:6px}.vw dd{margin:0;white-space:pre-wrap;word-break:break-all}
 @media(max-width:1000px){
-  .lh{grid-template-columns:120px 140px 1fr}
-  .lrow{grid-template-columns:120px 140px 1fr auto}
+  .lh{grid-template-columns:var(--ab) 120px 140px 1fr}
+  .lrow{grid-template-columns:var(--ab) 120px 140px 1fr}
   .c-d,.c-s,.c-t{white-space:normal}
 }
 @media(max-width:640px){
   .tabs{gap:4px}.tabs button{font-size:12px;padding:10px 2px}
   .lh{grid-template-columns:auto auto auto;justify-content:start;gap:14px}
-  .lrow{grid-template-columns:1fr auto}
+  .lh .sp{display:none}
+  .lrow{grid-template-columns:auto 1fr}
   .c-d{grid-column:1;grid-row:1}.c-s{grid-column:2;grid-row:1;text-align:right}
-  .c-t{grid-column:1;grid-row:2}.c-a{grid-column:2;grid-row:2}
+  .c-a{grid-column:1;grid-row:2}.c-t{grid-column:2;grid-row:2}
   .c-a button{min-height:34px}
 }
 .note{font-size:12px;color:#666;margin:8px 2px}
@@ -183,7 +185,7 @@ var sortS={wait:{k:'date',d:1},pub:{k:'date',d:1}};
 function headHtml(tab){
   var st=sortS[tab];
   function h(k,l){return '<span data-sort="'+k+'">'+l+(st.k===k?(st.d>0?' ▲':' ▼'):'')+'</span>'}
-  return '<div class="lh">'+h('date','日付')+h('src','取得元')+h('title','タイトル')+'</div>';
+  return '<div class="lh '+(tab==='wait'?'w':'p')+'"><span class="sp"></span>'+h('date','日付')+h('src','取得元')+h('title','タイトル')+'</div>';
 }
 function sortRows(rows,tab,pin){
   var st=sortS[tab];
@@ -195,9 +197,9 @@ function sortRows(rows,tab,pin){
   });
 }
 function rowHtml(o){
-  return '<div class="card lr'+(o.dim?' dim':'')+'" '+o.attrs+'>'+
-    '<div class="lrow"><div class="c-d" title="'+o.date+'">'+o.date+'</div><div class="c-s" title="'+o.source+'">'+o.source+'</div>'+
-    '<div class="c-t" data-toggle="1" title="'+o.title+'">'+o.badge+o.title+'</div><div class="c-a">'+o.acts+'</div></div>'+
+  return '<div class="card lr '+o.cls+(o.dim?' dim':'')+'" '+o.attrs+'>'+
+    '<div class="lrow"><div class="c-a">'+o.acts+'</div><div class="c-d" title="'+o.date+'">'+o.date+'</div><div class="c-s" title="'+o.source+'">'+o.source+'</div>'+
+    '<div class="c-t" data-toggle="1" title="'+o.title+'">'+o.badge+o.title+'</div></div>'+
     '<div class="rowmsg"></div><div class="vw">'+o.view+'</div>'+o.fix+'</div>';
 }
 function renderPub(){
@@ -232,7 +234,7 @@ function renderPub(){
         '<textarea class="ai" placeholder="直す内容（例：旭川経済新聞の記事 https://… をリンクに追加）"></textarea>'+
         '<button data-id="'+id+'" data-k="pfix">この指示でAIに直してもらう</button>'+
       '</div>';
-    return rowHtml({dim:ended,attrs:'data-card="'+id+'"',
+    return rowHtml({cls:'p',dim:ended,attrs:'data-card="'+id+'"',
       date:esc((e.date_label||'').replace(/\n/g,' ')),source:esc(e.source_name||''),
       badge:ended?'<span class="badge b-warn">終了</span>':'',title:esc(e.title),
       acts:'<button class="a-fix" data-id="'+id+'" data-k="pfixopen">直す</button><button class="a-skip" data-id="'+id+'" data-k="unpub">取り下げ</button>',
@@ -363,7 +365,7 @@ function renderWait(){
     var fix=
       '<div class="fix"><textarea placeholder="直す内容（例：時間を19時開始にして）"></textarea>'+
       '<button data-n="'+x.num+'" data-k="fix">この指示で直して掲載</button></div>';
-    return rowHtml({attrs:'',date:esc((ev.date_label||'').replace(/\n/g,' ')),source:esc(x.source),
+    return rowHtml({cls:'w',attrs:'',date:esc((ev.date_label||'').replace(/\n/g,' ')),source:esc(x.source),
       badge:badge(ev),title:esc(ev.title||x.title),
       acts:'<button class="a-ok" data-n="'+x.num+'" data-k="ok">掲載</button><button class="a-fix" data-n="'+x.num+'" data-k="fixopen">直す</button><button class="a-skip" data-n="'+x.num+'" data-k="skip">見送り</button>',
       view:view,fix:fix});
