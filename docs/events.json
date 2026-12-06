@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T15:34:58+09:00",
+  "updated_at": "2026-12-06T15:36:00+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -22,6 +22,30 @@
       "source_url": "https://machiakari.atca.jp/yukinowa",
       "source_name": "ユキノワ アサヒカワ公式サイト",
       "approved_at": "2026-12-05T22:16:35+09:00"
+    },
+    {
+      "id": "luck-rack-aeonwest-20261106",
+      "kind": "opening",
+      "title": "Luck Rack（イオンモール旭川西店）",
+      "kind_label": "開店",
+      "categories": [
+        "opening"
+      ],
+      "start": "2026-11-06",
+      "end": "2026-11-06",
+      "open_date": "2026-11-06",
+      "date_label": "11/6（金）",
+      "meta": "営業時間 要確認｜イオンモール旭川西 3階（旭川市永山3条）｜ブランド衣料30〜90%オフ",
+      "description": "ブランド衣料のアウトレット販売店がイオンモール旭川西3階にオープン。",
+      "links": [
+        {
+          "label": "関連記事（asatan） ↗",
+          "url": "https://asatan.com/articles/11599"
+        }
+      ],
+      "source_url": "https://asatan.com/articles/11599",
+      "source_name": "asatan 新店",
+      "approved_at": "2026-12-06T15:36:00+09:00"
     },
     {
       "id": "central-library-yamamoto-mizuki-exhibit-20261128",
