@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T15:36:58+09:00",
+  "updated_at": "2026-12-06T15:38:03+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -389,6 +389,29 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf",
       "source_name": "大雪クリスタルホール",
       "approved_at": "2026-12-06T15:36:58+09:00"
+    },
+    {
+      "id": "suehiro-library-christmas-kai-20261220",
+      "kind": "event",
+      "title": "クリスマス会",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "date_label": "12/20（日）",
+      "meta": "10:30〜11:15｜末広図書館 2階視聴覚室（旭川市末広3条2丁目）｜無料",
+      "description": "ボランティアサークル「赤い手袋」によるクリスマスにちなんだ読み聞かせ会。申し込み不要。",
+      "links": [
+        {
+          "label": "公式案内（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085160.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085160.html",
+      "source_name": "旭川市 イベントカレンダー",
+      "approved_at": "2026-12-06T15:38:03+09:00"
     },
     {
       "id": "crystalhall-acapella-31-20270131",
