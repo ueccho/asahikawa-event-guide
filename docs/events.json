@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T01:06:32+09:00",
+  "updated_at": "2026-12-07T01:07:03+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -739,6 +739,28 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d080795.html",
       "source_name": "旭川市 イベントカレンダー",
       "approved_at": "2026-12-06T16:42:39+09:00"
+    },
+    {
+      "id": "aeon-ekimae-insyu-unten-konzetsu-symposium-20261216",
+      "kind": "event",
+      "title": "飲酒運転根絶シンポジウム",
+      "categories": [
+        "event"
+      ],
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "date_label": "12/16（水）",
+      "meta": "時間要確認｜イオンモール旭川駅前｜料金要確認",
+      "description": "飲酒運転の根絶を呼びかける公開シンポジウム。",
+      "links": [
+        {
+          "label": "公式案内（イオンモール旭川駅前） ↗",
+          "url": "https://asahikawaekimae.aeonmall.jp/event"
+        }
+      ],
+      "source_url": "https://asahikawaekimae.aeonmall.jp/event",
+      "source_name": "イオンモール旭川駅前 イベント",
+      "approved_at": "2026-12-07T01:07:03+09:00"
     },
     {
       "id": "takasu-chiiki-brand-kakuritsu-seminar-20261216",
