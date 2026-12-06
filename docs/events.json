@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T15:33:16+09:00",
+  "updated_at": "2026-12-06T15:33:50+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -45,6 +45,30 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html",
       "source_name": "旭川市 イベントカレンダー",
       "approved_at": "2026-12-06T15:27:28+09:00"
+    },
+    {
+      "id": "hakkadou-asahikawa-toyooka-20261201",
+      "kind": "opening",
+      "title": "薄荷堂 旭川店",
+      "kind_label": "開店",
+      "categories": [
+        "opening"
+      ],
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "open_date": "2026-12-01",
+      "date_label": "12/1（火）",
+      "meta": "営業時間 要確認｜旭川市豊岡14条8丁目3-13｜ミントソフト480円・アイスミントティー300円",
+      "description": "北見薄荷通商が手がけるミント専門店が豊岡に3店舗目をオープン。ミント尽くしのメニューが特徴。",
+      "links": [
+        {
+          "label": "関連記事（asatan） ↗",
+          "url": "https://asatan.com/articles/11653"
+        }
+      ],
+      "source_url": "https://asatan.com/articles/11653",
+      "source_name": "asatan 新店",
+      "approved_at": "2026-12-06T15:33:50+09:00"
     },
     {
       "id": "kyoiku-iinkai-shozou-sakuhinten-fuyu-no-sugata-20261204",
