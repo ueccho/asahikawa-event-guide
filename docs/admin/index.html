@@ -50,6 +50,8 @@ td.l{text-align:left}
 .tok{background:#fff8e1;border:1px solid #f0d27a;border-radius:10px;padding:12px;margin-bottom:10px;font-size:13px;display:none}
 .tok input{width:100%;padding:9px;font-size:14px;margin:6px 0;border:1px solid #bbb;border-radius:8px}
 .tok button{padding:9px 14px;border:0;border-radius:8px;background:#1769c2;color:#fff;font-weight:bold;font-size:14px;margin-right:6px}
+.rbtn{background:#fff;color:#1769c2;border:0;border-radius:6px;padding:4px 12px;font-size:13px;font-weight:bold;margin-left:12px;cursor:pointer}
+.upd{font-size:11px;opacity:.85;margin-left:6px}
 .tlink{background:none;border:0;color:#fff;text-decoration:underline;font-size:12px;padding:0;margin-top:4px;cursor:pointer}
 details.view{margin-top:8px;font-size:13px;background:#f7f8fa;border-radius:8px;padding:6px 10px}
 details.view summary{cursor:pointer;color:#1769c2;font-weight:bold}
@@ -99,6 +101,7 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
   <h1>イベントガイド 管理</h1>
   <p id="stat">読み込み中…</p>
   <button class="tlink" id="tokbtn">ボタン操作の合言葉</button>
+  <button class="rbtn" id="refbtn">更新</button> <span class="upd" id="upd"></span>
 </header>
 <main>
   <div class="tok" id="tok">
@@ -124,7 +127,8 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
 (function(){
 var REPO='ueccho/asahikawa-event-guide';
 var MS='<!-- event-json', ME='event-json -->';
-var items=[], mode='wait';
+var items=[], mode='wait', fresh=0;
+function tb(){return fresh||Math.floor(Date.now()/60000)}
 function getTok(){try{return localStorage.getItem('keg-admin-token')||''}catch(e){return ''}}
 function setTok(v){try{if(v)localStorage.setItem('keg-admin-token',v);else localStorage.removeItem('keg-admin-token');return true}catch(e){return false}}
 function api(method,path,body){
@@ -143,7 +147,7 @@ function closeIssue(n,reason){return api('PATCH','/issues/'+n,{state:'closed',st
 function dispatch(wf,inputs){return api('POST','/actions/workflows/'+wf+'/dispatches',{ref:'main',inputs:inputs});}
 var pub=null;
 function loadPub(){
-  fetch('https://raw.githubusercontent.com/'+REPO+'/main/docs/events.json?t='+Math.floor(Date.now()/300000))
+  fetch('https://raw.githubusercontent.com/'+REPO+'/main/docs/events.json?t='+tb())
     .then(function(r){if(!r.ok)throw 0;return r.json()})
     .then(function(d){pub=d.events||[];if(mode==='pub')show()})
     .catch(function(){pub=false;if(mode==='pub')show()});
@@ -245,7 +249,7 @@ function renderPub(){
 }
 var wd=null;
 function loadWd(){
-  fetch('https://raw.githubusercontent.com/'+REPO+'/main/data/withdrawn.json?t='+Math.floor(Date.now()/300000))
+  fetch('https://raw.githubusercontent.com/'+REPO+'/main/data/withdrawn.json?t='+tb())
     .then(function(r){if(r.status===404)return {events:[]};if(!r.ok)throw 0;return r.json()})
     .then(function(d){wd=d.events||[];if(mode==='wd')show()})
     .catch(function(){wd=false;if(mode==='wd')show()});
@@ -343,23 +347,25 @@ function parse(issue){
           source:(ev.source_name||'(出典名なし)')};
 }
 
-function getJson(url){
-  return fetch(url,{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){
+function getJson(url,force){
+  return fetch(url,{headers:{'Accept':'application/vnd.github+json'},cache:force?'reload':'default'}).then(function(r){
     if(!r.ok) throw new Error('GitHubから読めませんでした（'+r.status+'）');
     return r.json();
   });
 }
 
-function loadAll(){
+function loadAll(force){
   var key='keg-admin-cache', now=Date.now();
-  try{
-    var c=JSON.parse(sessionStorage.getItem(key)||'null');
-    if(c&&now-c.t<300000) return Promise.resolve(c.d);
-  }catch(e){}
+  if(!force){
+    try{
+      var c=JSON.parse(sessionStorage.getItem(key)||'null');
+      if(c&&now-c.t<60000) return Promise.resolve(c.d);
+    }catch(e){}
+  }
   var all=[];
   function page(n){
     var u='https://api.github.com/repos/'+REPO+'/issues?labels='+encodeURIComponent('候補')+'&state=all&per_page=100&page='+n;
-    return getJson(u).then(function(rows){
+    return getJson(u,force).then(function(rows){
       all=all.concat(rows.filter(function(x){return !x.pull_request}));
       if(rows.length===100&&n<10) return page(n+1);
       return all;
@@ -433,7 +439,7 @@ function renderPat(){
   return h+'</table><p class="note">「OK」は、ページを読み込めたという意味です。イベントがあったかどうかは別です。「少ない」は、読めたのに文字が300未満のページ（中身が表示されていない可能性）です。</p>';
 }
 function loadPatrol(){
-  fetch('https://raw.githubusercontent.com/'+REPO+'/main/data/status.json?t='+Math.floor(Date.now()/300000))
+  fetch('https://raw.githubusercontent.com/'+REPO+'/main/data/status.json?t='+tb())
     .then(function(r){if(!r.ok)throw 0;return r.json()})
     .then(function(d){patrol=d;if(mode==='pat')show()})
     .catch(function(){patrol=false;if(mode==='pat')show()});
@@ -467,16 +473,26 @@ document.getElementById('tab-src').onclick=function(){mode='src';show()};
 document.getElementById('tab-pat').onclick=function(){mode='pat';show()};
 document.getElementById('tab-pub').onclick=function(){mode='pub';show()};
 document.getElementById('tab-wd').onclick=function(){mode='wd';show()};
-loadPatrol();loadPub();loadWd();
-
-loadAll().then(function(rows){
-  items=rows.map(parse);
-  updateStat();
-  show();
-}).catch(function(e){
-  document.getElementById('stat').textContent='読み込めませんでした';
-  document.getElementById('view').innerHTML='<div class="err">'+esc(e.message)+'<br>しばらくしてから開き直してください。</div>';
-});
+function hhmm(){var d=new Date(Date.now()+9*3600000);return d.toISOString().slice(11,16)}
+function loadEverything(force){
+  fresh=force?Date.now():0;
+  loadPatrol();loadPub();loadWd();
+  fresh=0;
+  return loadAll(force).then(function(rows){
+    items=rows.map(parse);
+    updateStat();
+    document.getElementById('upd').textContent=hhmm()+' に読み込み';
+    show();
+  }).catch(function(e){
+    document.getElementById('stat').textContent='読み込めませんでした';
+    document.getElementById('view').innerHTML='<div class="err">'+esc(e.message)+'<br>しばらくしてから「更新」を押してください。</div>';
+  });
+}
+document.getElementById('refbtn').onclick=function(){
+  var b=this;b.disabled=true;b.textContent='更新中…';
+  loadEverything(true).then(function(){b.disabled=false;b.textContent='更新'});
+};
+loadEverything(false);
 })();
 </script>
 </body>
