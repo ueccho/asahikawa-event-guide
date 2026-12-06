@@ -56,6 +56,29 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
 .fix label{display:block;font-size:11px;color:#666;margin-top:6px}
 .fix textarea.ai{min-height:60px}
 .fix .save{background:#1769c2}
+/* 一覧（1件1行） */
+.lh{display:grid;grid-template-columns:96px 120px 1fr;gap:6px;padding:4px 10px;font-size:12px;color:#1769c2;font-weight:bold}
+.lh span{cursor:pointer;user-select:none}
+.card.lr{padding:7px 10px;margin:0 0 4px}
+.lrow{display:grid;grid-template-columns:96px 120px 1fr auto;gap:6px;align-items:center}
+.c-d{font-size:12px;color:#555}.c-s{font-size:12px;color:#555;word-break:break-all}
+.c-t{font-size:14px;font-weight:bold;cursor:pointer;line-height:1.35}
+.c-a{white-space:nowrap}
+.c-a button{padding:6px 9px;font-size:13px;border:0;border-radius:6px;color:#fff;margin-left:4px;cursor:pointer;font-weight:bold}
+.c-a button:disabled{opacity:.5}
+.card.dim{opacity:.55}
+.detail{display:none;margin-top:8px;border-top:1px solid #eee;padding-top:6px}
+.card.open .detail{display:block}
+.detail .fix{display:block;margin-top:8px}
+.detail .m{font-size:13px;color:#444;margin-bottom:4px}
+.detail dl{margin:0 0 4px;font-size:13px}.detail dt{font-size:11px;color:#666;margin-top:6px}.detail dd{margin:0;white-space:pre-wrap;word-break:break-all}
+@media(max-width:640px){
+  .lh{grid-template-columns:auto auto auto;justify-content:start;gap:14px}
+  .lrow{grid-template-columns:1fr auto}
+  .c-d{grid-column:1;grid-row:1}.c-s{grid-column:2;grid-row:1;text-align:right}
+  .c-t{grid-column:1;grid-row:2}.c-a{grid-column:2;grid-row:2}
+  .c-a button{min-height:34px}
+}
 .note{font-size:12px;color:#666;margin:8px 2px}
 </style>
 </head>
@@ -147,30 +170,44 @@ function saveDirect(id,card,tryNo){
   });
 }
 function today(){var d=new Date(Date.now()+9*3600000);return d.toISOString().slice(0,10);}
+var sortS={wait:{k:'date',d:1},pub:{k:'date',d:1}};
+function headHtml(tab){
+  var st=sortS[tab];
+  function h(k,l){return '<span data-sort="'+k+'">'+l+(st.k===k?(st.d>0?' ▲':' ▼'):'')+'</span>'}
+  return '<div class="lh">'+h('date','日付')+h('src','取得元')+h('title','タイトル')+'</div>';
+}
+function sortRows(rows,tab,pin){
+  var st=sortS[tab];
+  return rows.slice().sort(function(a,b){
+    if(pin){var pa=pin(a),pb=pin(b);if(pa!==pb)return pa?1:-1}
+    var x=a.k[st.k],y=b.k[st.k],c=(x<y?-1:(x>y?1:0))*st.d;
+    if(c) return c;
+    return (a.k.date<b.k.date?-1:(a.k.date>b.k.date?1:0))||(a.k.title<b.k.title?-1:1);
+  });
+}
+function rowHtml(o){
+  return '<div class="card lr'+(o.dim?' dim':'')+'" '+o.attrs+'>'+
+    '<div class="lrow"><div class="c-d">'+o.date+'</div><div class="c-s">'+o.source+'</div>'+
+    '<div class="c-t" data-toggle="1">'+o.badge+o.title+'</div><div class="c-a">'+o.acts+'</div></div>'+
+    '<div class="rowmsg"></div><div class="detail">'+o.detail+'</div></div>';
+}
 function renderPub(){
   if(pub===null) return '<div class="msg">読み込み中…</div>';
   if(pub===false) return '<div class="err">掲載中の一覧を読めませんでした。</div>';
   if(!pub.length) return '<div class="msg">掲載中のイベントはありません</div>';
   var t=today();
-  var rows=pub.slice().sort(function(a,b){
-    var ea=(a.end||'')<t, eb=(b.end||'')<t;
-    if(ea!==eb) return ea?1:-1;
-    return (a.start||'')<(b.start||'')?-1:1;
-  });
-  return '<p class="note">いま載っているもの（終わったものは下に薄く出ます）。ボタンを押すと、1〜3分でページに反映されます。</p>'+rows.map(function(e){
-    var ended=(e.end||'')<t;
-    return '<div class="card" data-card="'+esc(e.id)+'" style="'+(ended?'opacity:.55':'')+'">'+
-      '<div class="d">'+(ended?'<span class="badge b-warn">終了</span>':'')+esc((e.date_label||'').replace(/\n/g,' '))+'　'+esc(e.source_name||'')+'</div>'+
-      '<div class="t">'+esc(e.title)+'</div>'+
-      '<details class="view"><summary>中身を見る</summary><dl>'+
+  var rows=pub.map(function(e){return {e:e,k:{date:e.start||'',src:e.source_name||'',title:e.title||''}}});
+  rows=sortRows(rows,'pub',function(r){return (r.e.end||'')<t});
+  return '<p class="note">いま載っているもの（終わったものは下に薄く出ます）。タイトルを押すと中身が開きます。</p>'+headHtml('pub')+rows.map(function(r){
+    var e=r.e, ended=(e.end||'')<t, id=esc(e.id);
+    var detail=
+      '<dl>'+
         '<dt>時間・会場・料金</dt><dd>'+esc(e.meta)+'</dd>'+
         '<dt>説明文</dt><dd>'+esc(e.description)+'</dd>'+
         (e.details?'<dt>補足</dt><dd>'+esc(e.details)+'</dd>':'')+
         '<dt>リンク</dt><dd>'+((e.links||[]).map(function(l){return esc(l.label)+'\n'+esc(l.url)}).join('\n\n')||'なし')+'</dd>'+
         (e.news_card?'<dt>旭川経済新聞の記事カード</dt><dd>'+esc(e.news_card.title)+'</dd>':'')+
-      '</dl></details>'+
-      '<div class="acts"><button class="a-fix" data-id="'+esc(e.id)+'" data-k="pfixopen">直す</button>'+
-      '<button class="a-skip" data-id="'+esc(e.id)+'" data-k="unpub">取り下げ</button></div>'+
+      '</dl>'+
       '<div class="fix">'+
         '<div class="sub">① 文章を直接書き換える（すぐ反映）</div>'+
         '<label>タイトル</label><textarea rows="2" data-f="title">'+esc(e.title)+'</textarea>'+
@@ -179,13 +216,17 @@ function renderPub(){
         '<label>説明文</label><textarea rows="4" data-f="description">'+esc(e.description)+'</textarea>'+
         '<label>補足（なければ空）</label><textarea rows="2" data-f="details">'+esc(e.details||'')+'</textarea>'+
         '<label>リンク（1行に1つ：ラベル | URL）</label><textarea rows="3" data-f="links">'+esc((e.links||[]).map(function(l){return l.label+' | '+l.url}).join('\n'))+'</textarea>'+
-        '<button class="save" data-id="'+esc(e.id)+'" data-k="psave">この内容で保存</button>'+
+        '<button class="save" data-id="'+id+'" data-k="psave">この内容で保存</button>'+
         '<div class="note">開催日そのもの（開始日・終了日）を変えるときは、下の②で頼んでください。</div>'+
         '<div class="sub">② AIに頼んで直す（調べものや、日付の変更向き）</div>'+
         '<textarea class="ai" placeholder="直す内容（例：旭川経済新聞の記事 https://… をリンクに追加）"></textarea>'+
-        '<button data-id="'+esc(e.id)+'" data-k="pfix">この指示でAIに直してもらう</button>'+
-      '</div>'+
-      '<div class="rowmsg"></div></div>';
+        '<button data-id="'+id+'" data-k="pfix">この指示でAIに直してもらう</button>'+
+      '</div>';
+    return rowHtml({dim:ended,attrs:'data-card="'+id+'"',
+      date:esc((e.date_label||'').replace(/\n/g,' ')),source:esc(e.source_name||''),
+      badge:ended?'<span class="badge b-warn">終了</span>':'',title:esc(e.title),
+      acts:'<button class="a-fix" data-id="'+id+'" data-k="pfixopen">直す</button><button class="a-skip" data-id="'+id+'" data-k="unpub">取り下げ</button>',
+      detail:detail});
   }).join('');
 }
 function pubAct(id,kind,card){
@@ -298,31 +339,25 @@ function badge(ev){
 function renderWait(){
   var w=items.filter(function(x){return x.state==='wait'});
   if(!w.length) return '<div class="msg">判断待ちの候補はありません</div>';
-  var by={};
-  w.forEach(function(x){(by[x.source]=by[x.source]||[]).push(x)});
-  var names=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length});
-  return names.map(function(n){
-    var rows=by[n].sort(function(a,b){return (a.ev.start||'')<(b.ev.start||'')?-1:1});
-    return '<h2>'+esc(n)+' <small>'+rows.length+'件</small></h2>'+rows.map(function(x){
-      var ev=x.ev;
-      return '<div class="card">'+
-        '<div class="d">'+badge(ev)+esc((ev.date_label||'').replace(/\n/g,' '))+'</div>'+
-        '<div class="t">'+esc(ev.title||x.title)+'</div>'+
-        '<div class="m">'+esc(ev.meta||'')+'</div>'+
-        '<div class="links">'+
-          (ev.source_url?'<a class="l-src" target="_blank" rel="noopener" href="'+esc(safeUrl(ev.source_url))+'">元の記事 ↗</a>':'')+
-          '<a class="l-src" target="_blank" rel="noopener" href="'+esc(safeUrl(x.url))+'">Issue →</a>'+
-        '</div>'+
-        '<div class="acts"><button class="a-ok" data-n="'+x.num+'" data-k="ok">掲載</button>'+
-        '<button class="a-fix" data-n="'+x.num+'" data-k="fixopen">直す</button>'+
-        '<button class="a-skip" data-n="'+x.num+'" data-k="skip">見送り</button></div>'+
-        '<div class="fix"><textarea placeholder="直す内容（例：時間を19時開始にして）"></textarea>'+
-        '<button data-n="'+x.num+'" data-k="fix">この指示で直して掲載</button></div>'+
-        '<div class="rowmsg"></div></div>';
-    }).join('');
+  var rows=w.map(function(x){return {x:x,k:{date:x.ev.start||'9999',src:x.source,title:x.ev.title||x.title}}});
+  rows=sortRows(rows,'wait');
+  return headHtml('wait')+rows.map(function(r){
+    var x=r.x, ev=x.ev;
+    var detail=
+      '<div class="m">'+esc(ev.meta||'')+'</div>'+
+      '<div class="m">'+esc(ev.description||'')+'</div>'+
+      '<div class="links">'+
+        (ev.source_url?'<a class="l-src" target="_blank" rel="noopener" href="'+esc(safeUrl(ev.source_url))+'">元の記事 ↗</a>':'')+
+        '<a class="l-src" target="_blank" rel="noopener" href="'+esc(safeUrl(x.url))+'">Issue →</a>'+
+      '</div>'+
+      '<div class="fix"><textarea placeholder="直す内容（例：時間を19時開始にして）"></textarea>'+
+      '<button data-n="'+x.num+'" data-k="fix">この指示で直して掲載</button></div>';
+    return rowHtml({attrs:'',date:esc((ev.date_label||'').replace(/\n/g,' ')),source:esc(x.source),
+      badge:badge(ev),title:esc(ev.title||x.title),
+      acts:'<button class="a-ok" data-n="'+x.num+'" data-k="ok">掲載</button><button class="a-fix" data-n="'+x.num+'" data-k="fixopen">直す</button><button class="a-skip" data-n="'+x.num+'" data-k="skip">見送り</button>',
+      detail:detail});
   }).join('');
 }
-
 function renderSrc(){
   var by={};
   items.forEach(function(x){
@@ -367,13 +402,15 @@ function show(){
   document.getElementById('view').innerHTML=mode==='wait'?renderWait():(mode==='src'?renderSrc():(mode==='pub'?renderPub():renderPat()));
 }
 document.getElementById('view').addEventListener('click',function(e){
+  var sh=e.target.closest('[data-sort]');
+  if(sh&&(mode==='wait'||mode==='pub')){var st=sortS[mode],k0=sh.getAttribute('data-sort');
+    if(st.k===k0)st.d=-st.d;else{st.k=k0;st.d=1}show();return}
+  var tg=e.target.closest('[data-toggle]');
+  if(tg){tg.closest('.card').classList.toggle('open');return}
   var b=e.target.closest('button[data-k]'); if(!b) return;
   var card=b.closest('.card'), k=b.getAttribute('data-k'), n=parseInt(b.getAttribute('data-n'),10);
-  if(b.hasAttribute('data-id')){
-    if(k==='pfixopen'){var f2=card.querySelector('.fix');f2.style.display=f2.style.display==='block'?'none':'block';return}
-    pubAct(b.getAttribute('data-id'),k,card);return;
-  }
-  if(k==='fixopen'){var f=card.querySelector('.fix');f.style.display=f.style.display==='block'?'none':'block';return}
+  if(k==='fixopen'||k==='pfixopen'){card.classList.add('open');var ta=card.querySelector('.fix textarea');if(ta)ta.focus();return}
+  if(b.hasAttribute('data-id')){pubAct(b.getAttribute('data-id'),k,card);return}
   act(n,k,card);
 });
 document.getElementById('tab-wait').onclick=function(){mode='wait';show()};
