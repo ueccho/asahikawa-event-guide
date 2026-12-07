@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T01:09:18+09:00",
+  "updated_at": "2026-12-07T10:52:31+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -763,6 +763,30 @@
       "approved_at": "2026-12-07T01:03:43+09:00"
     },
     {
+      "id": "higashikagura-hananowa-garden-supporter-xmas-candle-20261217",
+      "kind": "event",
+      "title": "はなのわガーデンサポーター「クリスマスキャンドルホルダーづくり」",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-17",
+      "end": "2026-12-17",
+      "date_label": "12/17（木）",
+      "meta": "9:00〜｜東神楽町複合施設はなのわ 花の駅（東神楽町南1条西1丁目3番2号）｜キャンドルホルダーづくり1,000円",
+      "description": "花のまちづくりの取り組みの一環で、写真を使った勉強会とクリスマスキャンドルホルダーづくりを行う。申込不要で誰でも参加できる。",
+      "links": [
+        {
+          "label": "公式案内（東神楽町） ↗",
+          "url": "https://www.town.higashikagura.lg.jp/docs/13913.html"
+        }
+      ],
+      "source_url": "https://www.town.higashikagura.lg.jp/docs/13913.html",
+      "source_name": "東神楽町 イベント・催し",
+      "area": "suburb",
+      "approved_at": "2026-12-07T10:52:31+09:00"
+    },
+    {
       "id": "cocode-everzone-hiroki-live-20261219",
       "kind": "event",
       "title": "EverZOne HIROKI 旭川ライブ",
@@ -808,6 +832,32 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf",
       "source_name": "大雪クリスタルホール",
       "approved_at": "2026-12-06T16:41:45+09:00"
+    },
+    {
+      "id": "higashikagura-oshogatsu-kazari-workshop-20261219",
+      "kind": "event",
+      "title": "お正月飾りを作るワークショップ",
+      "categories": [
+        "event",
+        "family",
+        "art"
+      ],
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "date_label": "12/19（土）",
+      "meta": "10:00〜｜東神楽町複合施設はなのわ（東神楽町南1条西1丁目3番2号）｜1,000円（先着15名）",
+      "description": "町内産の松やオーナメントガラスを使い、オリジナルのお正月飾りを手作りするワークショップ。",
+      "details": "申込は12/7（月）〜12/11（金）8:30〜17:15に電話（建設水道課花のまちづくり推進室 0166-83-5412）またはオンラインフォームで受付。園芸用ハサミ等持参。",
+      "links": [
+        {
+          "label": "公式案内（東神楽町） ↗",
+          "url": "https://www.town.higashikagura.lg.jp/docs/15898.html"
+        }
+      ],
+      "source_url": "https://www.town.higashikagura.lg.jp/docs/15898.html",
+      "source_name": "東神楽町 イベント・催し",
+      "area": "suburb",
+      "approved_at": "2026-12-07T10:52:29+09:00"
     },
     {
       "id": "voreas-hokkaido-yellowstars-20261219",
