@@ -1,0 +1,187 @@
+{
+ "checked": "2026-12-07 09:24",
+ "sources": [
+  {
+   "no": 1,
+   "name": "旭川市 イベントカレンダー",
+   "url": "https://www.city.asahikawa.hokkaido.jp/event/event.html",
+   "ok": true,
+   "chars": 41522
+  },
+  {
+   "no": 2,
+   "name": "旭川市 イベントカレンダー（翌月分）",
+   "url": "https://www.city.asahikawa.hokkaido.jp/event/event202701.html",
+   "ok": true,
+   "chars": 34566
+  },
+  {
+   "no": 3,
+   "name": "旭川市 祭り・催し",
+   "url": "https://www.city.asahikawa.hokkaido.jp/event/category-01/event.html",
+   "ok": true,
+   "chars": 10511
+  },
+  {
+   "no": 4,
+   "name": "旭川観光コンベンション協会",
+   "url": "https://www.atca.jp/",
+   "ok": true,
+   "chars": 8208
+  },
+  {
+   "no": 5,
+   "name": "旭川平和通商店街振興組合（買物公園）イベントカレンダー",
+   "url": "https://www.kaimonokouen.com/event_calendar",
+   "ok": true,
+   "chars": 3482
+  },
+  {
+   "no": 7,
+   "name": "旭山動物園 イベント一覧",
+   "url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event.html",
+   "ok": true,
+   "chars": 7734
+  },
+  {
+   "no": 8,
+   "name": "旭川市科学館サイパル イベント一覧",
+   "url": "https://www.city.asahikawa.hokkaido.jp/science/20/d072584.html",
+   "ok": true,
+   "chars": 10283
+  },
+  {
+   "no": 9,
+   "name": "大雪クリスタルホール",
+   "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/",
+   "ok": true,
+   "chars": 6467
+  },
+  {
+   "no": 10,
+   "name": "旭川経済新聞 ヘッドライン（自社記事）",
+   "url": "https://asahikawa.keizai.biz/headline/archives/1/",
+   "ok": true,
+   "chars": 14737
+  },
+  {
+   "no": 11,
+   "name": "asatan 新店",
+   "url": "https://asatan.com/keyword/247",
+   "ok": true,
+   "chars": 11632
+  },
+  {
+   "no": 12,
+   "name": "asatan イベント",
+   "url": "https://asatan.com/event",
+   "ok": true,
+   "chars": 12009
+  },
+  {
+   "no": 13,
+   "name": "ライナーウェブ イベント",
+   "url": "https://liner.jp/event",
+   "ok": true,
+   "chars": 2547
+  },
+  {
+   "no": 14,
+   "name": "PR TIMES「旭川」検索",
+   "url": "https://prtimes.jp/main/action.php?run=html&page=searchkey&search_word=%E6%97%AD%E5%B7%9D",
+   "ok": true,
+   "chars": 10309
+  },
+  {
+   "no": 15,
+   "name": "HOKKAIDO LOVE!（北海道公式観光サイト）旭川・層雲峡エリア",
+   "url": "https://www.visit-hokkaido.jp/event/index_1_2_11.html",
+   "ok": true,
+   "chars": 9904
+  },
+  {
+   "no": 16,
+   "name": "ぐうたび北海道 イベントカレンダー",
+   "url": "https://www.gutabi.jp/event/",
+   "ok": true,
+   "chars": 16365
+  },
+  {
+   "no": 17,
+   "name": "旭川市 報道発表（報道依頼文書）",
+   "url": "https://www.city.asahikawa.hokkaido.jp/700/723/729/index.html",
+   "ok": true,
+   "chars": 3855
+  },
+  {
+   "no": 18,
+   "name": "イオンモール旭川駅前 イベント",
+   "url": "https://asahikawaekimae.aeonmall.jp/event",
+   "ok": true,
+   "chars": 3435
+  },
+  {
+   "no": 19,
+   "name": "イオンモール旭川西 イベント・お知らせ",
+   "url": "https://asahikawanishi-aeonmall.com/news",
+   "ok": true,
+   "chars": 14809
+  },
+  {
+   "no": 20,
+   "name": "イオンモール旭川西 新店オープン・リニューアル・閉店のお知らせ",
+   "url": "https://asahikawanishi-aeonmall.com/features/opencloserenewal",
+   "ok": true,
+   "chars": 8734
+  },
+  {
+   "no": 21,
+   "name": "リアルエコノミー（北海道経済のニュースサイト）",
+   "url": "https://hre-net.com/",
+   "ok": true,
+   "chars": 10734
+  },
+  {
+   "no": 22,
+   "name": "イオン旭川春光 ニュース＆イベント",
+   "url": "https://aeonasahikawashunko.com/news",
+   "ok": true,
+   "chars": 4462
+  },
+  {
+   "no": 23,
+   "name": "東川町 トップページ（お知らせ・イベント）",
+   "url": "https://higashikawa-town.jp/",
+   "ok": true,
+   "chars": 7821
+  },
+  {
+   "no": 24,
+   "name": "鷹栖町 イベントカレンダー",
+   "url": "https://www.town.takasu.hokkaido.jp/calendar/",
+   "ok": true,
+   "chars": 3992
+  },
+  {
+   "no": 25,
+   "name": "東神楽町 イベント・催し",
+   "url": "https://www.town.higashikagura.lg.jp/c3_kanko/event/",
+   "ok": true,
+   "chars": 2877
+  },
+  {
+   "no": 26,
+   "name": "上川町 新着情報",
+   "url": "https://www.town.hokkaido-kamikawa.lg.jp/news.html",
+   "ok": true,
+   "chars": 14165
+  },
+  {
+   "no": 27,
+   "name": "上川総合振興局 イベント・行事",
+   "url": "https://www.kamikawa.pref.hokkaido.lg.jp/category/d005/c013/",
+   "ok": true,
+   "chars": 9115
+  }
+ ]
+}
