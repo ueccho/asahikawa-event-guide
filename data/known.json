@@ -1,7 +1,11 @@
 {
   "ids": [
+    "a-flats-bigband-christmas-lunch-party-20261219",
+    "aeon-ekimae-christmas-ichi-20261219",
+    "aeon-ekimae-christmas-live-citizens-20261220",
     "aeon-ekimae-insyu-unten-konzetsu-symposium-20261216",
     "aeon-ekimae-karada-conditioning-marche-20261208",
+    "aeon-ekimae-liveproduce-christmas-live-20261219",
     "aeon-ekimae-pokemon-shinka-rally-20261204",
     "aeon-ekimae-tsunagaru-space-20261211",
     "aeon-nishi-ayumi-youchien-xmas-concert-20261220",
@@ -13,8 +17,10 @@
     "asahiyama-zoo-dokusho-kansoubun-27-20261207",
     "asahiyama-zoo-fuyuyasumi-workshop-kodomo-bokujo-20261227",
     "asahiyama-zoo-tokoton-asahiyama-20261212",
+    "asahiyama-zoo-yachou-kansatsukai-20261227",
     "biei-ekimae-illumination-20261205",
     "central-library-yamamoto-mizuki-exhibit-20261128",
+    "chuo-library-oyako-toshokan-tanken-20270108",
     "cocode-apop-square-9-20261206",
     "cocode-everzone-hiroki-live-20261219",
     "cocode-jimbe-club-first-live-20261213",
@@ -38,14 +44,18 @@
     "cypal-koukou-nyuushi-tenmon-20261225",
     "cypal-microbit-20270110",
     "cypal-tentai-wo-miru-kai-20261219",
+    "daisetsuzan-experience-feather-snow-snowshoe-20261101",
     "hakkadou-asahikawa-toyooka-20261201",
     "hapipiland-taisetsudori-20261128",
+    "higashikagura-esashi-ajiwai-matsuri-20261213",
     "higashikagura-hananowa-garden-supporter-xmas-candle-20261217",
     "higashikagura-oshogatsu-kazari-workshop-20261219",
     "higashikagura-upas-forest-open-20270111",
     "higashikawa-asada-masashi-eigakai-20270109",
+    "higashikawa-shinro-career-koenkai-20261212",
     "inoue-yasushi-essay-contest-yuushuu-sakuhinten-kao-20261212",
     "jazzbar-satindoll-sanroku-20261107",
+    "kagura-library-fuyuyasumi-otanoshimikai-20270109",
     "kballet-nutcracker-asahikawa-20261207",
     "kodomo-opera-mittsu-no-kobuta-20261212",
     "kurosaki-takumi-piano-recital-20261212",
@@ -53,6 +63,7 @@
     "lifefit-asahimachi-20261205",
     "luck-rack-aeonwest-20261106",
     "marugen-ramen-nagayama-20261031",
+    "nagayama-library-fuyuyasumi-kousakukai-20261227",
     "ouchi-izakaya-hataya-kamui-20261111",
     "saipal-chigaku-taiken-tanjouseki-20261227",
     "saipal-club-jikken-touki-20270130",
@@ -64,6 +75,9 @@
     "saipal-microbit-nyumon-20270110",
     "saipal-taiken-labo-3dprinter-20270116",
     "saipal-tentai-wo-miru-kai-20261219",
+    "sankei-studio-palette-furisode-tenjikai-20261212",
+    "shin-asahikawa-kominkan-onaka-genki-kyoshitsu-20261228",
+    "shin-asahikawa-kominkan-oyako-muffin-20270108",
     "shiraishi-kazuya-eigasai-20261212",
     "shougaisha-shukan-kinen-jigyou-20261206",
     "sled-dog-race-asahikawa-20270110",
@@ -77,13 +91,31 @@
     "test-admin-0001",
     "toko-kominkan-suimin-kenkou-kouza-20261209",
     "toko-library-fuyu-no-ohanashikai-20261213",
+    "toko-library-keito-misanga-20270108",
     "voreas-hokkaido-yellowstars-20261219",
     "wakkaya-bagel-kitamoncho-20261023",
     "workman-colors-aeonwest-20261106",
     "yukinowa-asahikawa-20261030",
-    "yukinowa-christmas-20261219"
+    "yukinowa-christmas-20261219",
+    "zenkoku-inuneko-kainushi-wo-sagasukai-yawaragi-20261212"
   ],
   "urls": [
+    "https://a-flats.net/info.html",
+    "https://asahikawaekimae.aeonmall.jp/event/0358ef7c-5e4e-4122-82e0-635c538794db",
+    "https://asahikawaekimae.aeonmall.jp/event/4c9ee6d9-40b0-4e81-ada4-2fd82c7fc5b9",
+    "https://asahikawaekimae.aeonmall.jp/event/dd893c95-b1ee-4466-a191-025ae8873486",
+    "https://esashi-kankou.com/event/event-2811/",
+    "https://higashikawa-town.jp/portal/top/information/1915",
+    "https://prtimes.jp/main/html/rd/p/000000003.000192819.html",
+    "https://prtimes.jp/main/html/rd/p/000001704.000041720.html",
+    "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d085203.html",
+    "https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html",
+    "https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html",
+    "https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html",
+    "https://www.city.asahikawa.hokkaido.jp/event/category-06/d080800.html",
+    "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html",
+    "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085098.html",
+    "https://www.instagram.com/dogrescue_sapporo/",
     "https://www.town.higashikagura.lg.jp/docs/13913.html",
     "https://www.town.higashikagura.lg.jp/docs/15898.html",
     "https://www.town.higashikagura.lg.jp/docs/upasforest.html",
@@ -99,7 +131,9 @@
     "luckrackイオンモル旭川西店2026-11-06",
     "thebriosobrass21stconcert20272027-01-30",
     "workmancolorsイオンモル旭川西店2026-11-06",
+    "“羽毛雪”スノシュツア初冬限定2026-11-01",
     "おうち居酒屋はた家2026-11-11",
+    "おなか元気教室ヤクルト出前講座2026-12-28",
     "おはなし会2026-12-20",
     "お正月飾りを作るワクショップ2026-12-19",
     "からだコンディショニングマルシェ2026-12-08",
@@ -107,10 +141,14 @@
     "たいけんラボ3dプリンタでネムタグ作り2027-01-16",
     "はなのわガデンサポタクリスマスキャンドルホルダづくり2026-12-17",
     "ふゆのおはなし会2026-12-13",
+    "ふゆやすみおたのしみ会2027-01-09",
     "みんなの居場所つながるスペス2026-12-11",
     "むかしあそびとアナログゲムであそぼう♪2026-12-08",
     "わくわく体験フェスinイオンモル旭川西2026-12-05",
+    "アフラッツbigbandchristmaslunchparty2026-12-19",
+    "クリスマスライブ旭川市民出演2026-12-20",
     "クリスマス会2026-12-20",
+    "クリスマス市inイオンモル旭川駅前2026-12-19",
     "サロマから届くクリスマスほたてキャンドルとクリスマスカドづくり2026-12-13",
     "ジンベクラブ旭川初ライヴアフリカと出会ったあの日2026-12-13",
     "スマホ教室aiを使った毎日の学び2026-12-23",
@@ -124,27 +162,35 @@
     "ヤマハジュニアピアノコンクル旭川大会/ピアノ個人発表会2027-01-24",
     "ユキノワアサヒカワ雪と光がつなぐ街2026-10-30",
     "ユキノワクリスマス2026-12-19",
+    "ライブプロクリスマスライブ2026-12-19",
     "リユス市2026-12-12",
     "ワッカヤベグル北門町店2026-10-23",
     "ヴォレアス北海道vs北海道イエロスタズ2026-12-19",
     "丸源ラメン旭川永山店2026-10-31",
     "事前予約制園内イベントとことん旭山2026-12-12",
     "令和8年度障害者週間記念事業2026-12-06",
+    "全国犬猫飼い主を探す会やわらぎ斎場旭川2026-12-12",
+    "写真工房ぱれっと×三景スタジオ旭川エリア合同振袖展示会2026-12-12",
+    "冬のおたのしみ会親子で図書館探検2027-01-08",
     "冬休みこども音楽講座金管楽器大集合2027-01-09",
     "冬休みワクショップinこども牧場くらしを支える動物たち2026-12-27",
     "冬休み天文教室天体望遠鏡の製作2026-12-26",
+    "冬休み工作会2026-12-27",
     "地域ブランド確立セミナ2026-12-16",
     "地学体験学習誕生石の標本づくりと鉱物の色2026-12-27",
     "天体を見る会秋冬の星と土星天王星海王星月の観測2026-12-19",
     "子ども食堂2026-12-26",
     "層雲峡温泉氷瀑まつり第52回2027-01-23",
     "慢性腎臓病とともに生きるための市民公開講座2026-12-06",
+    "新旭川公民館こども公民館冬親子でたのしくマフィンづくり2027-01-08",
     "旭川あゆみ幼稚園xmasミニコンサト2026-12-20",
     "旭川のやきもの/技が光る木の手しごと2026-12-12",
     "旭川工業高等学校吹奏楽部第20回定期演奏会2026-12-19",
     "旭川市教育委員会所蔵作品展冬のすがた2026-12-04",
     "星の教室21年ぶりの超新星発見2026-12-06",
     "木のあそび道具をつくろう2027-01-24",
+    "東神楽オホツクえさし味覚まつり2026-12-13",
+    "毛糸でミサンガを編もう2027-01-08",
     "浅田政志さん映画上映会大雪な人と残す今2027-01-09",
     "熊川哲也kballettokyowintertour2026くるみ割り人形旭川公演2026-12-07",
     "白石和彌監督映画祭2026旭川会場2026-12-12",
@@ -160,7 +206,9 @@
     "第52回層雲峡温泉氷瀑まつり2027-01-23",
     "第5回冬のシグまつり2026-12-06",
     "第9回a.pop.square2026-12-06",
+    "自然観察会園内で野鳥観察2026-12-27",
     "薄荷堂旭川店2026-12-01",
+    "進路キャリア教育講演会2026-12-12",
     "郷土の風景を共創して届けたい大雪に奏でるravvastsayo2027-01-17",
     "雪のあそび場ウパシの森オプン2027-01-11",
     "飲酒運転根絶シンポジウム2026-12-16",
@@ -288,24 +336,214 @@
       "end": "2027-03-07"
     },
     {
-      "title": "お正月飾りを作るワークショップ",
-      "start": "2026-12-19",
-      "end": "2026-12-19"
-    },
-    {
-      "title": "はなのわガーデンサポーター「クリスマスキャンドルホルダーづくり」",
-      "start": "2026-12-17",
-      "end": "2026-12-17"
-    },
-    {
-      "title": "雪のあそび場ウパシの森 オープン",
-      "start": "2027-01-11",
-      "end": "2027-02-23"
+      "title": "スマホ教室「AIを使った毎日の学び」",
+      "start": "2026-12-23",
+      "end": "2027-01-27"
     },
     {
       "title": "スマホ教室「AIを使った毎日の学び」",
       "start": "2026-12-23",
       "end": "2027-01-27"
+    },
+    {
+      "title": "CoCoDeトークサロン むうむう武田さん",
+      "start": "2026-12-11",
+      "end": "2026-12-11"
+    },
+    {
+      "title": "むかしあそびとアナログゲームであそぼう♪",
+      "start": "2026-12-08",
+      "end": "2026-12-22"
+    },
+    {
+      "title": "【テスト】管理ページの動作確認",
+      "start": "2027-01-01",
+      "end": "2027-01-01"
+    },
+    {
+      "title": "「マイクロビットってどんなもの？」",
+      "start": "2027-01-10",
+      "end": "2027-01-10"
+    },
+    {
+      "title": "地学体験学習「誕生石の標本づくりと鉱物の『色』」",
+      "start": "2026-12-27",
+      "end": "2026-12-27"
+    },
+    {
+      "title": "冬休み天文教室「天体望遠鏡の製作」",
+      "start": "2026-12-26",
+      "end": "2026-12-26"
+    },
+    {
+      "title": "直前対策・高校入試に出る天文",
+      "start": "2026-12-25",
+      "end": "2026-12-25"
+    },
+    {
+      "title": "天体を見る会「秋・冬の星と土星・天王星・海王星・月の観測」",
+      "start": "2026-12-19",
+      "end": "2026-12-19"
+    },
+    {
+      "title": "星の教室「21年ぶりの超新星発見」",
+      "start": "2026-12-06",
+      "end": "2026-12-06"
+    },
+    {
+      "title": "第52回 層雲峡温泉氷瀑まつり",
+      "start": "2027-01-23",
+      "end": "2027-03-07"
+    },
+    {
+      "title": "ハピピランド旭川大雪通店",
+      "start": "2026-11-28",
+      "end": "2026-11-28"
+    },
+    {
+      "title": "おうち居酒屋 はた家",
+      "start": "2026-11-11",
+      "end": "2026-11-11"
+    },
+    {
+      "title": "Jazz Bar Satin Doll",
+      "start": "2026-11-07",
+      "end": "2026-11-07"
+    },
+    {
+      "title": "Workman Colors イオンモール旭川西店",
+      "start": "2026-11-06",
+      "end": "2026-11-06"
+    },
+    {
+      "title": "COOZY JUICE STAND コージーマチナカ店",
+      "start": "2026-11-01",
+      "end": "2026-11-01"
+    },
+    {
+      "title": "丸源ラーメン 旭川永山店",
+      "start": "2026-10-31",
+      "end": "2026-10-31"
+    },
+    {
+      "title": "ワッカヤベーグル（北門町店）",
+      "start": "2026-10-23",
+      "end": "2026-10-23"
+    },
+    {
+      "title": "マイクロビットってどんなもの？",
+      "start": "2027-01-10",
+      "end": "2027-01-10"
+    },
+    {
+      "title": "地学体験学習「誕生石の標本づくりと鉱物の『色』」",
+      "start": "2026-12-27",
+      "end": "2026-12-27"
+    },
+    {
+      "title": "冬休み天文教室「天体望遠鏡の製作」",
+      "start": "2026-12-26",
+      "end": "2026-12-26"
+    },
+    {
+      "title": "直前対策・高校入試に出る天文",
+      "start": "2026-12-25",
+      "end": "2026-12-25"
+    },
+    {
+      "title": "天体を見る会「秋・冬の星と土星・天王星・海王星・月の観測」",
+      "start": "2026-12-19",
+      "end": "2026-12-19"
+    },
+    {
+      "title": "星の教室「21年ぶりの超新星発見」",
+      "start": "2026-12-06",
+      "end": "2026-12-06"
+    },
+    {
+      "title": "層雲峡温泉氷瀑まつり（第52回）",
+      "start": "2027-01-23",
+      "end": "2027-03-07"
+    },
+    {
+      "title": "冬のおたのしみ会「親子で図書館探検」",
+      "start": "2027-01-08",
+      "end": "2027-01-08"
+    },
+    {
+      "title": "ふゆやすみおたのしみ会",
+      "start": "2027-01-09",
+      "end": "2027-01-09"
+    },
+    {
+      "title": "冬休み工作会",
+      "start": "2026-12-27",
+      "end": "2026-12-27"
+    },
+    {
+      "title": "毛糸でミサンガを編もう！",
+      "start": "2027-01-08",
+      "end": "2027-01-08"
+    },
+    {
+      "title": "「おなか元気教室」（ヤクルト出前講座）",
+      "start": "2026-12-28",
+      "end": "2026-12-28"
+    },
+    {
+      "title": "新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」",
+      "start": "2027-01-08",
+      "end": "2027-01-08"
+    },
+    {
+      "title": "自然観察会「園内で野鳥観察！」",
+      "start": "2026-12-27",
+      "end": "2026-12-27"
+    },
+    {
+      "title": "クリスマス市 in イオンモール旭川駅前",
+      "start": "2026-12-19",
+      "end": "2026-12-20"
+    },
+    {
+      "title": "ライブプロ クリスマスライブ",
+      "start": "2026-12-19",
+      "end": "2026-12-19"
+    },
+    {
+      "title": "クリスマスライブ（旭川市民出演）",
+      "start": "2026-12-20",
+      "end": "2026-12-20"
+    },
+    {
+      "title": "“羽毛雪”スノーシューツアー（初冬限定）",
+      "start": "2026-11-01",
+      "end": "2026-12-30"
+    },
+    {
+      "title": "写真工房ぱれっと×三景スタジオ 旭川エリア合同振袖展示会",
+      "start": "2026-12-12",
+      "end": "2026-12-13"
+    },
+    {
+      "title": "東神楽 オホーツクえさし味覚まつり",
+      "start": "2026-12-13",
+      "end": "2026-12-13"
+    },
+    {
+      "title": "全国犬猫飼い主を探す会（やわらぎ斎場旭川）",
+      "start": "2026-12-12",
+      "end": "2026-12-13"
+    },
+    {
+      "title": "アーフラッツ Bigband Christmas Lunch Party",
+      "start": "2026-12-19",
+      "end": "2026-12-19"
+    },
+    {
+      "title": "進路・キャリア教育講演会",
+      "start": "2026-12-12",
+      "end": "2026-12-12"
     }
   ]
 }

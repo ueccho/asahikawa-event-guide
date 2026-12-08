@@ -39,13 +39,13 @@ English <https://www.city.asahikawa.hokkaido.jp/foreign/d059268.html> ｜
 イベントのトップ <https://www.city.asahikawa.hokkaido.jp/event/event.html>
 次の月 » <https://www.city.asahikawa.hokkaido.jp/event/event202701.html>
 2026年12月1日(火曜日)
-ミニテニス開放事業（春光台公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d083679.html> ／ 公民館
-囲碁・将棋開放事業（愛宕公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d081919.html> ／ 公民館
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
 「東光公民館芸術作品展示会」（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084814.html> ／ 公民館
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
+ミニテニス開放事業（春光台公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d083679.html> ／ 公民館
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 クリスマス工作会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082469.html> ／ 図書館
+囲碁・将棋開放事業（愛宕公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d081919.html> ／ 公民館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
 2026年12月2日(水曜日)
@@ -70,14 +70,15 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 子育てサロン（東旭川公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-02/d083906.html> ／ 子供・子育て
 卓球開放事業（末広公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084989.html> ／ 公民館
 室内ウォーキング・ポールウォーキング開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d080621.html> ／ 公民館
+卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 「東光公民館芸術作品展示会」（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084814.html> ／ 公民館
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 クリスマス工作会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082469.html> ／ 図書館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
-卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
 2026年12月5日(土曜日)
 バドミントン開放事業（永山公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d082450.html> ／ 公民館
 卓球開放事業（永山公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d082423.html> ／ 公民館
@@ -87,6 +88,7 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 卓球開放事業（愛宕公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d081921.html> ／ 公民館
 サイエンスイベント <https://www.city.asahikawa.hokkaido.jp/event/category-07/p002416.html> ／ 科学館
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 「東光公民館芸術作品展示会」（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084814.html> ／ 公民館
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
@@ -96,6 +98,7 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 2026年12月6日(日曜日)
 学習室開放事業（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d083583.html> ／ 公民館
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 「東光公民館芸術作品展示会」（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084814.html> ／ 公民館
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
@@ -104,46 +107,58 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
 旭川産長ネギを学んで食べてみよう！(募集終了) <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084983.html> ／ 講座・公演
 2026年12月7日(月曜日)
+将棋・囲碁開放事業（中央公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-02/d083653.html> ／ 子供・子育て
+室内ウォーキング・ポールウォーキング開放事業（永山公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d082459.html> ／ 公民館
+卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 「東光公民館芸術作品展示会」（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084814.html> ／ 公民館
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
-将棋・囲碁開放事業（中央公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-02/d083653.html> ／ 子供・子育て
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 クリスマス工作会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082469.html> ／ 図書館
-室内ウォーキング・ポールウォーキング開放事業（永山公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d082459.html> ／ 公民館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
-卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
 2026年12月8日(火曜日)
-ミニテニス開放事業（春光台公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d083679.html> ／ 公民館
-大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
-囲碁・将棋開放事業（愛宕公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d081919.html> ／ 公民館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 「東光公民館芸術作品展示会」（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084814.html> ／ 公民館
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
+ミニテニス開放事業（春光台公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d083679.html> ／ 公民館
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 クリスマス工作会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082469.html> ／ 図書館
+大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
+囲碁・将棋開放事業（愛宕公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d081919.html> ／ 公民館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
 2026年12月9日(水曜日)
 「睡眠と健康の知恵袋」～最適な「睡眠」を考える～（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084832.html> ／ 講座・公演
-大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 「東光公民館芸術作品展示会」（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084814.html> ／ 公民館
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 クリスマス工作会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082469.html> ／ 図書館
+大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
 2026年12月10日(木曜日)
 令和8年度 12月分 サークル体験（神楽公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084752.html> ／ 公民館
 ミニバレー・スポンジボールテニス開放事業（永山公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d082454.html> ／ 公民館
-大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 「東光公民館芸術作品展示会」（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084814.html> ／ 公民館
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 クリスマス工作会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082469.html> ／ 図書館
+大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
 2026年12月11日(金曜日)
@@ -151,15 +166,18 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 あつまれ～出張ひろばin春光台（春光台公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085058.html> ／ 子供・子育て
 卓球開放事業（末広公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084989.html> ／ 公民館
 室内ウォーキング・ポールウォーキング開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d080621.html> ／ 公民館
-大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
+卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 「東光公民館芸術作品展示会」（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084814.html> ／ 公民館
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 クリスマス工作会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082469.html> ／ 図書館
+大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
-卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
 2026年12月12日(土曜日)
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
 卓球開放事業（東旭川公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d085043.html> ／ 公民館
@@ -169,63 +187,81 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 「しめ飾り作り教室」（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084767.html> ／ 講座・公演
 卓球開放事業（愛宕公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d081921.html> ／ 公民館
 サイエンスイベント <https://www.city.asahikawa.hokkaido.jp/event/category-07/p002416.html> ／ 科学館
-大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 「東光公民館芸術作品展示会」（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084814.html> ／ 公民館
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 クリスマス工作会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082469.html> ／ 図書館
+大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
 2026年12月13日(日曜日)
 学習室開放事業（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d083583.html> ／ 公民館
 ふゆのおはなし会（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d080795.html> ／ 図書館
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
-大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 クリスマス工作会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082469.html> ／ 図書館
+大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
 2026年12月14日(月曜日)
 子育てひろば・れっつクック（春光台公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085148.html> ／ 子供・子育て
 百人一首教室（東旭川公民館）参加者募集 <https://www.city.asahikawa.hokkaido.jp/event/category-09/d085075.html> ／ 公民館
-ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
-大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
-ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
-R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 将棋・囲碁開放事業（中央公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-02/d083653.html> ／ 子供・子育て
-「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 室内ウォーキング・ポールウォーキング開放事業（永山公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d082459.html> ／ 公民館
+ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
+卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
+ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
+R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
+「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
+大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
-卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
 2026年12月15日(火曜日)
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
+ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
+R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 ミニテニス開放事業（春光台公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d083679.html> ／ 公民館
+「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
 囲碁・将棋開放事業（愛宕公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d081919.html> ／ 公民館
-ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
-R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
-「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
 2026年12月16日(水曜日)
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
-大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
+大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
 2026年12月17日(木曜日)
 永山第2地区子育てサロン（永山公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d083910.html> ／ 公民館
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
-大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
+大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
 2026年12月18日(金曜日)
@@ -233,13 +269,16 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
 卓球開放事業（末広公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084989.html> ／ 公民館
 室内ウォーキング・ポールウォーキング開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d080621.html> ／ 公民館
-大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
+卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
+大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
-卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
 2026年12月19日(土曜日)
 「初めての箏・三味線・尺八・鼓体験教室」（永山公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085106.html> ／ 子供・子育て
 永山公民館講座「ものづくり教室」（永山公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d085104.html> ／ 公民館
@@ -250,10 +289,13 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 卓球開放事業（東旭川公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d085043.html> ／ 公民館
 卓球開放事業（愛宕公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d081921.html> ／ 公民館
 サイエンスイベント <https://www.city.asahikawa.hokkaido.jp/event/category-07/p002416.html> ／ 科学館
-大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
+大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
 2026年12月20日(日曜日)
@@ -261,34 +303,43 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 冬休み工作会（永山図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085098.html> ／ 図書館
 学習室開放事業（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d083583.html> ／ 公民館
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
-大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
+大道仮説実験ころりん講座（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d082305.html> ／ 図書館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
 2026年12月21日(月曜日)
 冬休み工作会（永山図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085098.html> ／ 図書館
-ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
-令和8年度 12月分 サークル体験（神楽公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084752.html> ／ 公民館
-ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
-R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 将棋・囲碁開放事業（中央公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-02/d083653.html> ／ 子供・子育て
+ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
+卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
+令和8年度 12月分 サークル体験（神楽公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084752.html> ／ 公民館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
+ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
+R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
-卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
 2026年12月22日(火曜日)
 冬休みおたのしみ会（永山図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085101.html> ／ 図書館
 冬休み子ども映画会（永山図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085100.html> ／ 図書館
 毛糸でミサンガを編もう！（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d080800.html> ／ 図書館
 冬休み工作会（永山図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085098.html> ／ 図書館
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
-ミニテニス開放事業（春光台公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d083679.html> ／ 公民館
-囲碁・将棋開放事業（愛宕公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d081919.html> ／ 公民館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
+ミニテニス開放事業（春光台公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d083679.html> ／ 公民館
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
+囲碁・将棋開放事業（愛宕公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d081919.html> ／ 公民館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
 2026年12月23日(水曜日)
@@ -297,7 +348,10 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 毛糸でミサンガを編もう！（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d080800.html> ／ 図書館
 冬休み工作会（永山図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085098.html> ／ 図書館
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
@@ -308,7 +362,10 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 毛糸でミサンガを編もう！（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d080800.html> ／ 図書館
 冬休み工作会（永山図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085098.html> ／ 図書館
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
@@ -321,12 +378,15 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
 卓球開放事業（末広公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d084989.html> ／ 公民館
 室内ウォーキング・ポールウォーキング開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d080621.html> ／ 公民館
+卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
-卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
 2026年12月26日(土曜日)
 冬のこども映画会（末広図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085162.html> ／ 図書館
 下の句かるた（百人一首）体験会（神楽公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d085045.html> ／ 公民館
@@ -343,7 +403,10 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 卓球開放事業（東旭川公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d085043.html> ／ 公民館
 卓球開放事業（愛宕公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d081921.html> ／ 公民館
 サイエンスイベント <https://www.city.asahikawa.hokkaido.jp/event/category-07/p002416.html> ／ 科学館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
@@ -355,7 +418,10 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 冬休み工作会（永山図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085098.html> ／ 図書館
 学習室開放事業（東光公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d083583.html> ／ 公民館
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
+新旭川公民館「おなか元気教室」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html> ／ 子供・子育て
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
@@ -366,26 +432,30 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 冬休み子ども映画会（永山図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085100.html> ／ 図書館
 毛糸でミサンガを編もう！（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d080800.html> ／ 図書館
 百人一首教室（東旭川公民館）参加者募集 <https://www.city.asahikawa.hokkaido.jp/event/category-09/d085075.html> ／ 公民館
-ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
-ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
-R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 将棋・囲碁開放事業（中央公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-02/d083653.html> ／ 子供・子育て
-「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 室内ウォーキング・ポールウォーキング開放事業（永山公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d082459.html> ／ 公民館
+ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
+卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
+ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
+R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
+「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
-卓球開放事業（東鷹栖公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d079718.html> ／ 公民館
 2026年12月29日(火曜日)
 子ども囲碁・将棋教室（春光台公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085059.html> ／ 子供・子育て
 冬休みおたのしみ会（永山図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085101.html> ／ 図書館
 冬休み子ども映画会（永山図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085100.html> ／ 図書館
 毛糸でミサンガを編もう！（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d080800.html> ／ 図書館
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
-ミニテニス開放事業（春光台公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d083679.html> ／ 公民館
-囲碁・将棋開放事業（愛宕公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d081919.html> ／ 公民館
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
+ミニテニス開放事業（春光台公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d083679.html> ／ 公民館
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
+囲碁・将棋開放事業（愛宕公民館） <https://www.city.asahikawa.hokkaido.jp/event/category-09/d081919.html> ／ 公民館
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
 自動車文庫（中央図書館） <https://www.city.asahikawa.hokkaido.jp/central_library/mobile_library/d080982.html> ／ 移動図書館
 2026年12月30日(水曜日)
@@ -393,7 +463,9 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 冬休み子ども映画会（永山図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085100.html> ／ 図書館
 毛糸でミサンガを編もう！（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d080800.html> ／ 図書館
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
@@ -403,7 +475,9 @@ R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaid
 冬休み子ども映画会（永山図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085100.html> ／ 図書館
 毛糸でミサンガを編もう！（東光図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d080800.html> ／ 図書館
 ふゆやすみおたのしみ会（神楽図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html> ／ 図書館
+新旭川公民館こども公民館（冬）「親子でたのしくマフィンづくり」 <https://www.city.asahikawa.hokkaido.jp/event/category-02/d085202.html> ／ 子供・子育て
 ミニ・ギャラリー「航空機のイラストレーター やまもとみずき展」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html> ／ 図書館
+冬のおたのしみ会「親子で図書館探検」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-05/d084880.html> ／ 講座・公演
 R8けんスポ！Project Beyond Conditioning <https://www.city.asahikawa.hokkaido.jp/kurashi/329/338/346/d084464.html> ／ スポーツ・運動を楽しむ
 「乗って当てよう！ＪＲ富良野線乗車プレゼント企画」の実施について <https://www.city.asahikawa.hokkaido.jp/kurashi/452/453/454/d082972.html> ／ 公共交通の取組み
 企画展示「知ってほしい、こんな旭川」（中央図書館） <https://www.city.asahikawa.hokkaido.jp/event/category-06/d081696.html> ／ 図書館
