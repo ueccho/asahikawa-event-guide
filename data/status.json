@@ -1,19 +1,19 @@
 {
- "checked": "2026-12-07 09:24",
+ "checked": "2026-12-08 15:09",
  "sources": [
   {
    "no": 1,
    "name": "旭川市 イベントカレンダー",
    "url": "https://www.city.asahikawa.hokkaido.jp/event/event.html",
    "ok": true,
-   "chars": 41522
+   "chars": 49352
   },
   {
    "no": 2,
    "name": "旭川市 イベントカレンダー（翌月分）",
    "url": "https://www.city.asahikawa.hokkaido.jp/event/event202701.html",
    "ok": true,
-   "chars": 34566
+   "chars": 35979
   },
   {
    "no": 3,
@@ -27,7 +27,7 @@
    "name": "旭川観光コンベンション協会",
    "url": "https://www.atca.jp/",
    "ok": true,
-   "chars": 8208
+   "chars": 8257
   },
   {
    "no": 5,
@@ -41,56 +41,56 @@
    "name": "旭山動物園 イベント一覧",
    "url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event.html",
    "ok": true,
-   "chars": 7734
+   "chars": 8324
   },
   {
    "no": 8,
    "name": "旭川市科学館サイパル イベント一覧",
    "url": "https://www.city.asahikawa.hokkaido.jp/science/20/d072584.html",
    "ok": true,
-   "chars": 10283
+   "chars": 9724
   },
   {
    "no": 9,
    "name": "大雪クリスタルホール",
    "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/",
    "ok": true,
-   "chars": 6467
+   "chars": 6468
   },
   {
    "no": 10,
    "name": "旭川経済新聞 ヘッドライン（自社記事）",
    "url": "https://asahikawa.keizai.biz/headline/archives/1/",
    "ok": true,
-   "chars": 14737
+   "chars": 14774
   },
   {
    "no": 11,
    "name": "asatan 新店",
    "url": "https://asatan.com/keyword/247",
    "ok": true,
-   "chars": 11632
+   "chars": 11443
   },
   {
    "no": 12,
    "name": "asatan イベント",
    "url": "https://asatan.com/event",
    "ok": true,
-   "chars": 12009
+   "chars": 11728
   },
   {
    "no": 13,
    "name": "ライナーウェブ イベント",
    "url": "https://liner.jp/event",
    "ok": true,
-   "chars": 2547
+   "chars": 2501
   },
   {
    "no": 14,
    "name": "PR TIMES「旭川」検索",
    "url": "https://prtimes.jp/main/action.php?run=html&page=searchkey&search_word=%E6%97%AD%E5%B7%9D",
    "ok": true,
-   "chars": 10309
+   "chars": 10258
   },
   {
    "no": 15,
@@ -118,28 +118,28 @@
    "name": "イオンモール旭川駅前 イベント",
    "url": "https://asahikawaekimae.aeonmall.jp/event",
    "ok": true,
-   "chars": 3435
+   "chars": 3918
   },
   {
    "no": 19,
    "name": "イオンモール旭川西 イベント・お知らせ",
    "url": "https://asahikawanishi-aeonmall.com/news",
    "ok": true,
-   "chars": 14809
+   "chars": 16123
   },
   {
    "no": 20,
    "name": "イオンモール旭川西 新店オープン・リニューアル・閉店のお知らせ",
    "url": "https://asahikawanishi-aeonmall.com/features/opencloserenewal",
    "ok": true,
-   "chars": 8734
+   "chars": 8523
   },
   {
    "no": 21,
    "name": "リアルエコノミー（北海道経済のニュースサイト）",
    "url": "https://hre-net.com/",
    "ok": true,
-   "chars": 10734
+   "chars": 10838
   },
   {
    "no": 22,
@@ -153,14 +153,14 @@
    "name": "東川町 トップページ（お知らせ・イベント）",
    "url": "https://higashikawa-town.jp/",
    "ok": true,
-   "chars": 7821
+   "chars": 7810
   },
   {
    "no": 24,
    "name": "鷹栖町 イベントカレンダー",
    "url": "https://www.town.takasu.hokkaido.jp/calendar/",
    "ok": true,
-   "chars": 3992
+   "chars": 3983
   },
   {
    "no": 25,
@@ -174,14 +174,14 @@
    "name": "上川町 新着情報",
    "url": "https://www.town.hokkaido-kamikawa.lg.jp/news.html",
    "ok": true,
-   "chars": 14165
+   "chars": 14182
   },
   {
    "no": 27,
    "name": "上川総合振興局 イベント・行事",
    "url": "https://www.kamikawa.pref.hokkaido.lg.jp/category/d005/c013/",
    "ok": true,
-   "chars": 9115
+   "chars": 9130
   }
  ]
 }
