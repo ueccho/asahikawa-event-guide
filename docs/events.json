@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T15:44:44+09:00",
+  "updated_at": "2026-12-10T15:45:33+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -1197,6 +1197,31 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html",
       "source_name": "旭川市 イベントカレンダー",
       "approved_at": "2026-12-10T11:31:00+09:00"
+    },
+    {
+      "id": "higashikawa-birdhouse-workshop-20270107",
+      "kind": "event",
+      "title": "バードハウスを作ってみよう！",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-07",
+      "end": "2027-01-07",
+      "date_label": "1/7（木）",
+      "meta": "時間要確認｜東川町複合交流施設せんとぴゅあⅠ コミュニティホール｜無料（事前予約制）",
+      "description": "東川町のせんとぴゅあⅠで開く、木の鳥の巣箱（バードハウス）を手作りするワークショップ。",
+      "details": "先着20組。小学生以下は保護者同伴。電話（0166-82-2111内線764）かメールで申込。",
+      "links": [
+        {
+          "label": "公式案内（東川町） ↗",
+          "url": "https://higashikawa-town.jp/portal/top/information/1922"
+        }
+      ],
+      "source_url": "https://higashikawa-town.jp/portal/top/information/1922",
+      "source_name": "東川町 トップページ（お知らせ・イベント）",
+      "area": "suburb",
+      "approved_at": "2026-12-10T15:45:33+09:00"
     },
     {
       "id": "toko-library-keito-misanga-20270108",
