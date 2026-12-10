@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T15:46:33+09:00",
+  "updated_at": "2026-12-10T15:47:32+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -1344,6 +1344,31 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html",
       "source_name": "旭川市 イベントカレンダー",
       "approved_at": "2026-12-10T11:31:53+09:00"
+    },
+    {
+      "id": "nagayama-library-fuyuyasumi-otanoshimikai-20270110",
+      "kind": "event",
+      "title": "冬休みおたのしみ会（永山図書館）",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-10",
+      "end": "2027-01-10",
+      "end_at": "2027-01-10T11:45:00+09:00",
+      "date_label": "1/10（日）",
+      "meta": "11:00～11:45｜永山図書館 おはなしのへや（旭川市永山3条19丁目）｜要確認",
+      "description": "永山図書館で開く冬休みのおたのしみ会。先着5組の親子向け企画。",
+      "details": "定員5組（先着順）。12月18日10時より永山図書館カウンターまたは電話（0166-47-8080）で申込。",
+      "links": [
+        {
+          "label": "公式案内（永山図書館） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085101.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085101.html",
+      "source_name": "旭川市 イベントカレンダー（翌月分）",
+      "approved_at": "2026-12-10T15:47:32+09:00"
     },
     {
       "id": "sled-dog-race-asahikawa-20270110",
