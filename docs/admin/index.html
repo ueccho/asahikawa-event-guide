@@ -26,6 +26,7 @@ h2 small{font-weight:normal;color:#666}
 .badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;margin-right:6px;font-weight:bold;vertical-align:middle}
 .b-ok{background:#e3f4e6;color:#1b6e2d}
 .b-warn{background:#fff1d6;color:#8a5a00}
+.b-gray{background:#e8eaed;color:#444}
 .links{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .links a{flex:1;min-width:120px;text-align:center;padding:9px 8px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:bold}
 .l-src{background:#eef2f7;color:#1769c2}
@@ -62,10 +63,13 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
 .fix .save{background:#1769c2}
 /* 一覧（1件1行） */
 .lh.w,.card.w{--ab:178px}.lh.p,.card.p{--ab:126px}
-.lh{display:grid;grid-template-columns:var(--ab) 210px 260px 1fr;gap:10px;padding:4px 10px;font-size:12px;color:#1769c2;font-weight:bold}
+.lh.w,.card.w{--gc:62px}.lh.p,.card.p{--gc:62px 62px}
+.lh{display:grid;grid-template-columns:var(--ab) 210px var(--gc) 260px 1fr;gap:10px;padding:4px 10px;font-size:12px;color:#1769c2;font-weight:bold}
 .lh span{cursor:pointer;user-select:none}
 .card.lr{padding:7px 10px;margin:0 0 4px}
-.lrow{display:grid;grid-template-columns:var(--ab) 210px 260px 1fr;gap:10px;align-items:center}
+.lrow{display:grid;grid-template-columns:var(--ab) 210px var(--gc) 260px 1fr;gap:10px;align-items:center}
+.c-gp{display:contents}
+.c-g,.c-p{font-size:12px;color:#555;white-space:nowrap}
 .c-d,.c-s{font-size:12px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lrow{cursor:pointer}
 .c-t{font-size:14px;font-weight:bold;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -81,18 +85,20 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
 .vw .m{font-size:13px;color:#444;margin-bottom:4px}
 .vw dl{margin:0 0 4px;font-size:13px}.vw dt{display:inline-block;font-size:11px;font-weight:bold;color:#1769c2;background:#e3edfb;border-radius:4px;padding:1px 9px;margin:10px 0 3px}.vw dt:first-child{margin-top:0}.vw dd{margin:0;white-space:pre-wrap;word-break:break-all}
 @media(max-width:1000px){
-  .lh{grid-template-columns:var(--ab) 120px 140px 1fr}
-  .lrow{grid-template-columns:var(--ab) 120px 140px 1fr}
+  .lh{grid-template-columns:var(--ab) 120px var(--gc) 140px 1fr}
+  .lrow{grid-template-columns:var(--ab) 120px var(--gc) 140px 1fr}
   .c-d,.c-s,.c-t{white-space:normal}
 }
 @media(max-width:640px){
   .tabs{gap:4px;flex-wrap:wrap}.tabs button{flex:1 1 30%;font-size:12px;padding:10px 2px}
-  .lh{grid-template-columns:auto auto auto;justify-content:start;gap:14px}
+  .lh{display:flex;flex-wrap:wrap;gap:6px 14px}
   .lh .sp{display:none}
   .vw,.card.lr .fix{margin-left:0}
   .lrow{grid-template-columns:auto 1fr}
   .c-d{grid-column:1;grid-row:1}.c-s{grid-column:2;grid-row:1;text-align:right}
   .c-a{grid-column:1;grid-row:2}.c-t{grid-column:2;grid-row:2}
+  .c-gp{display:flex;gap:14px;grid-column:1/-1;grid-row:3}
+  .c-g::before,.c-p::before{content:attr(data-l) " ";color:#888}
   .c-a button{min-height:34px}
 }
 .note{font-size:12px;color:#666;margin:8px 2px}
@@ -118,7 +124,7 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
   <div class="tabs">
     <button id="tab-wait" class="on">判断待ち</button>
     <button id="tab-pub">掲載中</button>
-    <button id="tab-wd">取り下げ済み</button>
+    <button id="tab-wd">非掲載</button>
     <button id="tab-src">取得元ごと</button>
     <button id="tab-pat">巡回の状態</button>
   </div>
@@ -188,12 +194,40 @@ function saveDirect(id,card,tryNo){
     var c=document.querySelector('[data-card="'+id+'"] .rowmsg'); if(c){c.style.color='#1b6e2d';c.textContent='保存しました。ページには数分で反映されます。'}
   });
 }
+function jstIso(iso){return iso?new Date(new Date(iso).getTime()+9*3600000).toISOString():''}
+function fmtD(iso){
+  if(!iso) return '—';
+  var j=jstIso(iso), y=j.slice(0,4), cur=new Date(Date.now()+9*3600000).getUTCFullYear();
+  var md=j.slice(5,7)+'/'+j.slice(8,10);
+  return String(y)===String(cur)?md:y.slice(2)+'/'+md;
+}
+// 日付の表示を「12/05」の形にそろえる（表示だけ。保存されている文章は変えない）
+function fmtLabel(s){
+  s=String(s==null?'':s).replace(/\n/g,' ');
+  function z(n){return n.length<2?'0'+n:n}
+  s=s.replace(/(\d{1,2})月(\d{1,2})日/g,function(m,a,b){return z(a)+'/'+z(b)});
+  s=s.replace(/(^|[^\d\/])(\d{1,2})\/(\d{1,2})(?![\d\/])/g,function(m,p,a,b){return p+z(a)+'/'+z(b)});
+  return s;
+}
+function gpHtml(got,pubd,withPub){
+  return '<div class="c-gp"><div class="c-g" data-l="取得" title="取得日">'+fmtD(got)+'</div>'+(withPub?'<div class="c-p" data-l="掲載" title="掲載日">'+fmtD(pubd)+'</div>':'')+'</div>';
+}
 function today(){var d=new Date(Date.now()+9*3600000);return d.toISOString().slice(0,10);}
 var sortS={wait:{k:'date',d:1},pub:{k:'date',d:1},wd:{k:'date',d:1}};
+// 掲載済みのIssueから、イベントIDごとの取得日・掲載日（Issueを閉じた日）を引く
+function issueDates(){
+  var m={};
+  items.forEach(function(x){
+    var id=x.ev&&x.ev.id; if(!id) return;
+    var cur=m[id];
+    if(x.state==='ok'||!cur) m[id]={got:x.got,pubd:x.state==='ok'?x.closed:''};
+  });
+  return m;
+}
 function headHtml(tab){
   var st=sortS[tab];
   function h(k,l){return '<span data-sort="'+k+'">'+l+(st.k===k?(st.d>0?' ▲':' ▼'):'')+'</span>'}
-  return '<div class="lh '+(tab==='wait'?'w':'p')+'"><span class="sp"></span>'+h('date','日付')+h('src','取得元')+h('title','タイトル')+'</div>';
+  return '<div class="lh '+(tab==='wait'?'w':'p')+'"><span class="sp"></span>'+h('date','日付')+h('got','取得日')+(tab==='wait'?'':h('pubd','掲載日'))+h('src','取得元')+h('title','タイトル')+'</div>';
 }
 function sortRows(rows,tab,pin){
   var st=sortS[tab];
@@ -205,8 +239,9 @@ function sortRows(rows,tab,pin){
   });
 }
 function rowHtml(o){
+  var gp=o.gp||'';
   return '<div class="card lr '+o.cls+(o.dim?' dim':'')+'" '+o.attrs+'>'+
-    '<div class="lrow"><div class="c-a">'+o.acts+'</div><div class="c-d" title="'+o.date+'">'+o.date+'</div><div class="c-s" title="'+o.source+'">'+o.source+'</div>'+
+    '<div class="lrow"><div class="c-a">'+o.acts+'</div><div class="c-d" title="'+o.date+'">'+o.date+'</div>'+gp+'<div class="c-s" title="'+o.source+'">'+o.source+'</div>'+
     '<div class="c-t" data-toggle="1" title="'+o.title+'">'+o.badge+o.title+'</div></div>'+
     '<div class="rowmsg"></div><div class="vw">'+o.view+'</div>'+o.fix+'</div>';
 }
@@ -215,7 +250,8 @@ function renderPub(){
   if(pub===false) return '<div class="err">掲載中の一覧を読めませんでした。</div>';
   if(!pub.length) return '<div class="msg">掲載中のイベントはありません</div>';
   var t=today();
-  var rows=pub.map(function(e){return {e:e,k:{date:e.start||'',src:e.source_name||'',title:e.title||''}}});
+  var dm=issueDates();
+  var rows=pub.map(function(e){var d=dm[e.id]||{};return {e:e,d:d,k:{date:e.start||'',got:jstIso(d.got),pubd:jstIso(d.pubd),src:e.source_name||'',title:e.title||''}}});
   rows=sortRows(rows,'pub',function(r){return (r.e.end||'')<t});
   return '<p class="note">いま載っているもの（終わったものは下に薄く出ます）。行を押すと中身が開きます。</p>'+headHtml('pub')+rows.map(function(r){
     var e=r.e, ended=(e.end||'')<t, id=esc(e.id);
@@ -242,8 +278,8 @@ function renderPub(){
         '<textarea class="ai" placeholder="直す内容（例：旭川経済新聞の記事 https://… をリンクに追加）"></textarea>'+
         '<button data-id="'+id+'" data-k="pfix">この指示でAIに直してもらう</button>'+
       '</div>';
-    return rowHtml({cls:'p',dim:ended,attrs:'data-card="'+id+'"',
-      date:esc((e.date_label||'').replace(/\n/g,' ')),source:esc(e.source_name||''),
+    return rowHtml({cls:'p',dim:ended,attrs:'data-card="'+id+'"',gp:gpHtml(r.d.got,r.d.pubd,true),
+      date:esc(fmtLabel(e.date_label)),source:esc(e.source_name||''),
       badge:ended?'<span class="badge b-warn">終了</span>':'',title:esc(e.title),
       acts:'<button class="a-fix" data-id="'+id+'" data-k="pfixopen">直す</button><button class="a-skip" data-id="'+id+'" data-k="unpub">取り下げ</button>',
       view:view,fix:fix});
@@ -259,21 +295,29 @@ function loadWd(){
 function renderWd(){
   if(wd===null) return '<div class="msg">読み込み中…</div>';
   if(wd===false) return '<div class="err">取り下げ済みの一覧を読めませんでした。</div>';
-  if(!wd.length) return '<div class="msg">取り下げ済みのイベントはありません</div>';
-  var rows=wd.map(function(e){return {e:e,k:{date:e.start||'',src:e.source_name||'',title:e.title||''}}});
+  var dm=issueDates();
+  var rows=wd.map(function(e){var d=dm[e.id]||{};return {t:'wd',e:e,d:d,k:{date:e.start||'',got:jstIso(d.got),pubd:jstIso(d.pubd),src:e.source_name||'',title:e.title||''}}});
+  items.filter(function(x){return x.state==='skip'}).forEach(function(x){
+    var e=x.ev||{};
+    rows.push({t:'skip',e:e,x:x,d:{got:x.got},k:{date:e.start||'',got:jstIso(x.got),pubd:'',src:x.source,title:e.title||x.title}});
+  });
+  if(!rows.length) return '<div class="msg">掲載していないイベントはありません</div>';
   rows=sortRows(rows,'wd');
-  return '<p class="note">取り下げたもの（終わってから60日たつと、一覧から消えます）。「戻す」で、掲載中に戻ります。</p>'+headHtml('wd')+rows.map(function(r){
-    var e=r.e, id=esc(e.id);
+  return '<p class="note">載っていないもの。「取り下げ」は一度載せてから外したもの（終わってから60日たつと消えます）、「見送り」は載せなかったものです。「戻す」は、取り下げは掲載中に、見送りは判断待ちに戻ります。</p>'+headHtml('wd')+rows.map(function(r){
+    var e=r.e, isSkip=r.t==='skip', id=esc(e.id||'');
+    var links=(e.links||[]).map(function(l){return esc(l.label)+'\n'+esc(l.url)}).join('\n\n')||'なし';
     var view='<dl>'+
-      '<dt>取り下げた日時</dt><dd>'+esc((e.withdrawn_at||'').replace('T',' ').slice(0,16))+'</dd>'+
+      (isSkip?'':'<dt>取り下げた日時</dt><dd>'+esc((e.withdrawn_at||'').replace('T',' ').slice(0,16))+'</dd>')+
       '<dt>時間・会場・料金</dt><dd>'+esc(e.meta)+'</dd>'+
       '<dt>説明文</dt><dd>'+esc(e.description)+'</dd>'+
       (e.details?'<dt>補足</dt><dd>'+esc(e.details)+'</dd>':'')+
-      '<dt>リンク</dt><dd>'+((e.links||[]).map(function(l){return esc(l.label)+'\n'+esc(l.url)}).join('\n\n')||'なし')+'</dd>'+
+      '<dt>リンク</dt><dd>'+links+'</dd>'+
+      (isSkip?'<dt>元の記事・Issue</dt><dd>'+(e.source_url?'<a target="_blank" rel="noopener" href="'+esc(safeUrl(e.source_url))+'">元の記事 ↗</a>　':'')+'<a target="_blank" rel="noopener" href="'+esc(safeUrl(r.x.url))+'">Issue →</a></dd>':'')+
     '</dl>';
-    return rowHtml({cls:'p',dim:false,attrs:'data-card="'+id+'"',
-      date:esc((e.date_label||'').replace(/\n/g,' ')),source:esc(e.source_name||''),badge:'',title:esc(e.title),
-      acts:'<button class="a-ok" data-id="'+id+'" data-k="restore">戻す</button>',
+    return rowHtml({cls:'p',dim:false,attrs:isSkip?'data-skip="'+r.x.num+'"':'data-card="'+id+'"',gp:gpHtml(r.d.got,r.d.pubd,true),
+      date:esc(fmtLabel(e.date_label)),source:esc(e.source_name||r.x&&r.x.source||''),
+      badge:isSkip?'<span class="badge b-gray">見送り</span>':'<span class="badge b-warn">取り下げ</span>',title:esc(e.title||(r.x&&r.x.title)||''),
+      acts:isSkip?'<button class="a-ok" data-n="'+r.x.num+'" data-k="reopen">戻す</button>':'<button class="a-ok" data-id="'+id+'" data-k="restore">戻す</button>',
       view:view,fix:''});
   }).join('');
 }
@@ -322,14 +366,17 @@ function act(num,kind,card){
   var p;
   if(kind==='ok'){ if(!confirm('これを「掲載」します（自動でページに載ります）。よろしいですか？'))return; p=closeIssue(num,'completed'); }
   else if(kind==='skip'){ if(!confirm('これを「見送り」にします。よろしいですか？'))return; p=closeIssue(num,'not_planned'); }
+  else if(kind==='reopen'){ if(!confirm('これを判断待ちに戻します。よろしいですか？'))return; p=api('PATCH','/issues/'+num,{state:'open'}); }
   else { var t=card.querySelector('textarea').value.trim(); if(!t){msg.textContent='直す内容を書いてください';return}
     if(!confirm('この指示で直して、「掲載」します。よろしいですか？'))return;
     p=api('POST','/issues/'+num+'/comments',{body:t}).then(function(){return closeIssue(num,'completed')}); }
   btns.forEach(function(b){b.disabled=true}); msg.textContent='送信中…';
   p.then(function(){
-    it.state=(kind==='skip')?'skip':'ok';
+    it.state=(kind==='skip')?'skip':(kind==='reopen'?'wait':'ok');
     try{sessionStorage.removeItem('keg-admin-cache')}catch(e){}
-    card.remove(); updateStat();
+    updateStat();
+    if(kind==='reopen'){show();return}
+    card.remove();
     if(!items.some(function(x){return x.state==='wait'})) show();
   }).catch(function(e){btns.forEach(function(b){b.disabled=false}); msg.textContent=e.message;});
 }
@@ -345,7 +392,7 @@ function parse(issue){
   }
   var st='wait';
   if(issue.state==='closed') st=(issue.state_reason==='completed')?'ok':'skip';
-  return {ev:ev,url:issue.html_url,num:issue.number,title:issue.title,state:st,
+  return {ev:ev,url:issue.html_url,num:issue.number,title:issue.title,state:st,got:issue.created_at,closed:issue.closed_at,
           source:(ev.source_name||'(出典名なし)')};
 }
 
@@ -390,7 +437,7 @@ function badge(ev){
 function renderWait(){
   var w=items.filter(function(x){return x.state==='wait'});
   if(!w.length) return '<div class="msg">判断待ちの候補はありません</div>';
-  var rows=w.map(function(x){return {x:x,k:{date:x.ev.start||'9999',src:x.source,title:x.ev.title||x.title}}});
+  var rows=w.map(function(x){return {x:x,k:{date:x.ev.start||'9999',got:jstIso(x.got),src:x.source,title:x.ev.title||x.title}}});
   rows=sortRows(rows,'wait');
   return headHtml('wait')+rows.map(function(r){
     var x=r.x, ev=x.ev;
@@ -404,7 +451,7 @@ function renderWait(){
     var fix=
       '<div class="fix"><textarea placeholder="直す内容（例：時間を19時開始にして）"></textarea>'+
       '<button data-n="'+x.num+'" data-k="fix">この指示で直して掲載</button></div>';
-    return rowHtml({cls:'w',attrs:'',date:esc((ev.date_label||'').replace(/\n/g,' ')),source:esc(x.source),
+    return rowHtml({cls:'w',attrs:'',gp:gpHtml(x.got,'',false),date:esc(fmtLabel(ev.date_label)),source:esc(x.source),
       badge:badge(ev),title:esc(ev.title||x.title),
       acts:'<button class="a-ok" data-n="'+x.num+'" data-k="ok">掲載</button><button class="a-fix" data-n="'+x.num+'" data-k="fixopen">直す</button><button class="a-skip" data-n="'+x.num+'" data-k="skip">見送り</button>',
       view:view,fix:fix});
