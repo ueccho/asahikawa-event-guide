@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T11:28:40+09:00",
+  "updated_at": "2026-12-10T11:29:36+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -837,6 +837,29 @@
       "approved_at": "2026-12-10T11:28:40+09:00"
     },
     {
+      "id": "aeon-ekimae-liveproduce-christmas-live-20261219",
+      "kind": "event",
+      "title": "ライブプロ クリスマスライブ",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "date_label": "12/19（土）",
+      "meta": "11:00〜14:30 ｜ イオンモール旭川駅前 4階イオンホール ｜ 観覧無料",
+      "description": "札幌の芸能事務所「ライブプロ」所属アイドルによるクリスマスライブ。午前・午後の部にそれぞれ出演者あり。",
+      "links": [
+        {
+          "label": "公式案内（イオンモール旭川駅前） ↗",
+          "url": "https://asahikawaekimae.aeonmall.jp/event/dd893c95-b1ee-4466-a191-025ae8873486"
+        }
+      ],
+      "source_url": "https://asahikawaekimae.aeonmall.jp/event/dd893c95-b1ee-4466-a191-025ae8873486",
+      "source_name": "イオンモール旭川駅前 イベント",
+      "approved_at": "2026-12-10T11:29:34+09:00"
+    },
+    {
       "id": "cocode-everzone-hiroki-live-20261219",
       "kind": "event",
       "title": "EverZOne HIROKI 旭川ライブ",
@@ -961,6 +984,30 @@
       "source_url": "https://www.atpress.ne.jp/news/639208",
       "source_name": "旭川街あかり実行委員会プレスリリース（アットプレス）",
       "approved_at": "2026-12-05T22:20:35+09:00"
+    },
+    {
+      "id": "aeon-ekimae-christmas-live-citizens-20261220",
+      "kind": "event",
+      "title": "クリスマスライブ（旭川市民出演）",
+      "categories": [
+        "event",
+        "music",
+        "family"
+      ],
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "date_label": "12/20（日）",
+      "meta": "11:00〜18:15（予定） ｜ イオンモール旭川駅前 4階イオンホール ｜ 観覧無料",
+      "description": "旭川市内の幼稚園・高校ダンス部・吹奏楽部・地域アーティストら11組が出演するクリスマスライブ。",
+      "links": [
+        {
+          "label": "公式案内（イオンモール旭川駅前） ↗",
+          "url": "https://asahikawaekimae.aeonmall.jp/event/0358ef7c-5e4e-4122-82e0-635c538794db"
+        }
+      ],
+      "source_url": "https://asahikawaekimae.aeonmall.jp/event/0358ef7c-5e4e-4122-82e0-635c538794db",
+      "source_name": "イオンモール旭川駅前 イベント",
+      "approved_at": "2026-12-10T11:29:36+09:00"
     },
     {
       "id": "aeon-nishi-ayumi-youchien-xmas-concert-20261220",
