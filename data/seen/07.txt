@@ -62,7 +62,7 @@ English <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j
 時間帯は目安となります。状況により時間が変わることがありますのでご了承ください。
 スケジュールは各門と園内のビジターインフォメーション前にも掲示しています。
 動物の体調や天候などの理由により、急遽中止となる場合がありますのでご了承ください。
- |  12月9日
+ |  12月10日
  | もぐもぐタイム
  | なるほどガイド・その他
  | 10:45
@@ -72,16 +72,13 @@ English <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j
  | アヒル（ニワトリ・アヒル舎）
  | 
  | 11:30
+ | ヒツジ（第2こども牧場）
  | 
- | シロテテナガザル(てながざる館)
  | 11:45
  | アザラシ(あざらし館)
- カイウサギ（こども牧場）
- エゾヒグマ（えぞひぐま館）
  | 
  | 12:00
- | ヤギ（第2こども牧場）
- モルモット（こども牧場）
+ | カイウサギ（こども牧場）
  | 身近な両生類・は虫類（両生類・は虫類舎）
  | 13:20～13:45
  | 
@@ -91,19 +88,19 @@ English <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j
  | 
  | ふれあい
  モルモット(こども牧場)
+ | 14:00
+ | 
+ | チンパンジーのこと（ちんぱんじー館内）
+ | 14:30
+ | モルモット（こども牧場）
+ | 
  | 14:45
  | 
  | カバの秘密(かば館内)
- | 15:00
+ | ー
  | 
- | シマフクロウ（シマフクロウ舎）
- | 10:30～15:30
- | 
- | 動物図書館 通常開館 
+ | 動物図書館 臨時休館
 現在募集中のイベント
-冬休みワークショップinこども牧場「くらしを支える動物たち」の実施について（12月27日実施）
-わたしたちのくらしを支えてくれているかちく動物について、「見る」・「考える」・「作る」の3つのワークで学んでみよう！
- <https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d082977.html>
 2026年12月の開園日
 次の月 <https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202701.html#eventCalendar>
  | 日曜日
@@ -250,7 +247,7 @@ English <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j
 第32回旭山動物園動物ふれあいフォトコンテストの作品募集について
 12月20日（日）～1月31日（日）
  <https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d085062.html>
-冬休みワークショップinこども牧場「くらしを支える動物たち」の実施について（12月27日実施）
+【募集終了】冬休みワークショップinこども牧場「くらしを支える動物たち」の実施について（12月27日実施）
 12月27日（日）
  <https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d082977.html>
 自然観察会「園内で野鳥観察！」（12月27日実施）

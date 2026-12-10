@@ -58,6 +58,12 @@ asatanトップ <https://asatan.com/>
  English
  <https://asatan.com/english> 
 イベントの記事一覧
+ <https://asatan.com/articles/11654>
+ フィール旭川にこってり中華そばのお店が参戦！旭川駅前グルメ・イベント情報 <https://asatan.com/articles/11654>
+ こんにちは、サクです。今回は、2026年12月限定のジャンキーな中華そばや人気のフルーツ菓子店、ちいかわのポップアップストアなど、旭川駅周辺のグルメ・イベント情報をまとめました。
+ ゴールド
+ サク <https://asatan.com/users/1333>
+ 2026/12/10 09:00
  <https://asatan.com/articles/11666>
  【12/28(月)まで】「旭川市教育委員会所蔵絵画作品展 ~冬のすがた~」のご紹介 <https://asatan.com/articles/11666>
  旭川市民ギャラリーで開催される「旭川市教育委員会所蔵絵画作品展 ~冬のすがた~」のご紹介です。
@@ -181,12 +187,6 @@ asatanトップ <https://asatan.com/>
  asatan公認
  asatan <https://asatan.com/users/7>
  2026/10/20 12:36
- <https://asatan.com/articles/11457>
- 【11月3日】あさひかわバス無料DAY2026開催！ <https://asatan.com/articles/11457>
- 2026年11月3日(火祝)に開催される『あさひかわバス無料DAY2026』のご紹介です。
- asatan公認
- asatan <https://asatan.com/users/7>
- 2026/10/20 09:00
  1
 2 <https://asatan.com/event?page=2>
 ...
@@ -197,55 +197,55 @@ asatanトップ <https://asatan.com/>
 週間
 月間
  1
+ <https://asatan.com/articles/11577>
+気軽に本格中華料理が味わえるお店３選 <https://asatan.com/articles/11577>
+ ゴールド
+ らくだオオカミ <https://asatan.com/users/37>
+ 2
+ <https://asatan.com/articles/11667>
+旅気分を味わう！旭川空港で過ごす満喫レポ！ <https://asatan.com/articles/11667>
+ asatan公認
+ asatan <https://asatan.com/users/7>
+ 3
  <https://asatan.com/articles/11649>
 おいしいスイーツのお店と旭川のおいしいものが集まるイベント... <https://asatan.com/articles/11649>
  ゴールド
  都良（TORA） <https://asatan.com/users/35>
- 2
- <https://asatan.com/articles/11653>
-旭川にニューオープン！ハピピランド旭川大雪通店と薄荷堂旭川... <https://asatan.com/articles/11653>
- ゴールド
- あじつけたまご <https://asatan.com/users/101>
- 3
- <https://asatan.com/articles/11624>
-ホルモンに角煮に野菜モリモリ！食べ応え抜群のラーメン店3軒... <https://asatan.com/articles/11624>
- ゴールド
- も～ちゃ <https://asatan.com/users/410>
  4
  <https://asatan.com/articles/9148>
 【毎日更新】旭川近郊お悔やみ情報 <https://asatan.com/articles/9148>
  asatan公認
  asatan <https://asatan.com/users/7>
  5
- <https://asatan.com/articles/11638>
-味噌の魅力を探求【赤みそ】ラーメン食べ比べ ３杯 <https://asatan.com/articles/11638>
- ゴールド
- KOTA <https://asatan.com/users/81>
+ <https://asatan.com/articles/11545>
+【旭川】おすすめテイクアウト3選【中華/洋食/パン】 <https://asatan.com/articles/11545>
+ レギュラー
+ めなもみ <https://asatan.com/users/3275>
  1
  <https://asatan.com/articles/11653>
 旭川にニューオープン！ハピピランド旭川大雪通店と薄荷堂旭川... <https://asatan.com/articles/11653>
  ゴールド
  あじつけたまご <https://asatan.com/users/101>
  2
- <https://asatan.com/articles/11615>
-今日は何を食べる？旭川で満足ランチが楽しめるお店3選【永山... <https://asatan.com/articles/11615>
- ゴールド
- あじつけたまご <https://asatan.com/users/101>
- 3
  <https://asatan.com/articles/11638>
 味噌の魅力を探求【赤みそ】ラーメン食べ比べ ３杯 <https://asatan.com/articles/11638>
  ゴールド
  KOTA <https://asatan.com/users/81>
+ 3
+ <https://asatan.com/articles/11615>
+今日は何を食べる？旭川で満足ランチが楽しめるお店3選【永山... <https://asatan.com/articles/11615>
+ ゴールド
+ あじつけたまご <https://asatan.com/users/101>
  4
- <https://asatan.com/articles/9148>
-【毎日更新】旭川近郊お悔やみ情報 <https://asatan.com/articles/9148>
- asatan公認
- asatan <https://asatan.com/users/7>
- 5
  <https://asatan.com/articles/11494>
 セットメニューが充実！よくばりさんも納得な旭川市のお店 <https://asatan.com/articles/11494>
  ゴールド
  つづり。 <https://asatan.com/users/1125>
+ 5
+ <https://asatan.com/articles/9148>
+【毎日更新】旭川近郊お悔やみ情報 <https://asatan.com/articles/9148>
+ asatan公認
+ asatan <https://asatan.com/users/7>
  1
  <https://asatan.com/articles/11533>
 炊き立てごはんと温かいおみそ汁！おいしい朝定食3選 <https://asatan.com/articles/11533>
