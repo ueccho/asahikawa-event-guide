@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T11:31:00+09:00",
+  "updated_at": "2026-12-10T11:31:57+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -1151,6 +1151,30 @@
       "approved_at": "2026-12-06T16:42:04+09:00"
     },
     {
+      "id": "nagayama-library-fuyuyasumi-kousakukai-20261227",
+      "kind": "event",
+      "title": "冬休み工作会",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "date_label": "12/27（日）",
+      "meta": "10:30〜11:30 ｜ 永山図書館 おはなしのへや（永山3条19丁目 永山市民交流センター内） ｜ 要確認",
+      "description": "永山図書館で開く冬休みの工作会。5歳以上が対象で、先着5組の申込制。",
+      "details": "受付は12月18日(金)10:00から永山図書館カウンターまたは電話(0166-47-8080)で。",
+      "links": [
+        {
+          "label": "公式案内（永山図書館） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085098.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085098.html",
+      "source_name": "旭川市 イベントカレンダー",
+      "approved_at": "2026-12-10T11:31:55+09:00"
+    },
+    {
       "id": "shin-asahikawa-kominkan-onaka-genki-kyoshitsu-20261228",
       "kind": "event",
       "title": "「おなか元気教室」（ヤクルト出前講座）",
@@ -1173,6 +1197,30 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html",
       "source_name": "旭川市 イベントカレンダー",
       "approved_at": "2026-12-10T11:31:00+09:00"
+    },
+    {
+      "id": "toko-library-keito-misanga-20270108",
+      "kind": "event",
+      "title": "毛糸でミサンガを編もう！",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "date_label": "1/8（金）",
+      "meta": "10:30〜11:30 ｜ 東光図書館 読書集会室（東光6条4丁目） ｜ 要確認",
+      "description": "東光図書館で毛糸のミサンガを作る親子向け教室。幼児〜小学生と保護者が対象で、12組の申込制。",
+      "details": "受付は12月22日(火)10:00から相談カウンター・電話・申込フォームで。",
+      "links": [
+        {
+          "label": "公式案内（東光図書館） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d080800.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d080800.html",
+      "source_name": "旭川市 イベントカレンダー",
+      "approved_at": "2026-12-10T11:31:57+09:00"
     },
     {
       "id": "crystalhall-kanpangakki-daishuugo-20270109",
@@ -1222,6 +1270,30 @@
       "source_name": "東川町 トップページ（お知らせ・イベント）",
       "area": "suburb",
       "approved_at": "2026-12-07T01:03:41+09:00"
+    },
+    {
+      "id": "kagura-library-fuyuyasumi-otanoshimikai-20270109",
+      "kind": "event",
+      "title": "ふゆやすみおたのしみ会",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "date_label": "1/9（土）",
+      "meta": "10:00〜11:00 ｜ 神楽図書館 生涯学習交流室（神楽3条6丁目 神楽市民交流センター内） ｜ 要確認",
+      "description": "神楽図書館で開く冬休みの親子向けおたのしみ会。幼児（保護者同伴）〜小学3年生が対象で、先着10組。",
+      "details": "受付開始は12月12日(土)10:00から申込フォームで。",
+      "links": [
+        {
+          "label": "公式案内（神楽図書館） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085082.html",
+      "source_name": "旭川市 イベントカレンダー",
+      "approved_at": "2026-12-10T11:31:53+09:00"
     },
     {
       "id": "sled-dog-race-asahikawa-20270110",
