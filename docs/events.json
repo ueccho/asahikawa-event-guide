@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T11:29:36+09:00",
+  "updated_at": "2026-12-10T11:31:00+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -1149,6 +1149,30 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d082977.html",
       "source_name": "旭山動物園 イベント一覧",
       "approved_at": "2026-12-06T16:42:04+09:00"
+    },
+    {
+      "id": "shin-asahikawa-kominkan-onaka-genki-kyoshitsu-20261228",
+      "kind": "event",
+      "title": "「おなか元気教室」（ヤクルト出前講座）",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-28",
+      "end": "2026-12-28",
+      "date_label": "12/28（月）",
+      "meta": "10:00〜11:00 ｜ 新旭川公民館1F講座室（東3条7丁目3番14号） ｜ 要確認",
+      "description": "新旭川公民館で開くヤクルト出前講座。小学生以下の子どもと保護者15組（先着）が対象。",
+      "details": "オンライン申込は前日まで、電話・窓口は当日まで受付（0166-23-9299）。",
+      "links": [
+        {
+          "label": "公式案内（新旭川公民館） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html",
+      "source_name": "旭川市 イベントカレンダー",
+      "approved_at": "2026-12-10T11:31:00+09:00"
     },
     {
       "id": "crystalhall-kanpangakki-daishuugo-20270109",
