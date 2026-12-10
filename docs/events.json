@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T11:31:57+09:00",
+  "updated_at": "2026-12-10T15:44:44+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -1387,6 +1387,29 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf",
       "source_name": "大雪クリスタルホール",
       "approved_at": "2026-12-06T16:41:52+09:00"
+    },
+    {
+      "id": "tsuruga-hiroki-piano-live-kagura-20270117",
+      "kind": "event",
+      "title": "敦賀ひろき ピアノと弾き語りコンサート♫",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2027-01-17",
+      "end": "2027-01-17",
+      "date_label": "1/17（日）",
+      "meta": "13:30開演（13:00開場）｜旭川市神楽公民館 木楽輪（旭川市神楽3条6丁目1番12号）｜当日4,000円・前売3,500円・小中高生2,500円",
+      "description": "神楽公民館・木楽輪で開くピアノと弾き語りのコンサート。",
+      "links": [
+        {
+          "label": "公式案内（旭川市神楽公民館） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-09/d085120.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-09/d085120.html",
+      "source_name": "旭川市 イベントカレンダー（翌月分）",
+      "approved_at": "2026-12-10T15:44:44+09:00"
     },
     {
       "id": "saipal-club-rika-touki-20270123",
