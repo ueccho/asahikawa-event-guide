@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T15:47:32+09:00",
+  "updated_at": "2026-12-10T15:48:28+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -69,6 +69,30 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085032.html",
       "source_name": "旭川市 イベントカレンダー",
       "approved_at": "2026-12-06T15:27:28+09:00"
+    },
+    {
+      "id": "hapipiland-taisetsudori-20261128",
+      "kind": "opening",
+      "title": "ハピピランド旭川大雪通店",
+      "kind_label": "開店",
+      "categories": [
+        "opening"
+      ],
+      "start": "2026-11-28",
+      "end": "2026-11-28",
+      "open_date": "2026-11-28",
+      "date_label": "11/28（土）",
+      "meta": "営業時間9:00〜24:00｜旭川市大雪通5丁目496-5｜クレーンゲーム各種",
+      "description": "旧ディノス旭川の跡地に、クレーンゲームが揃うアミューズメント施設が旭川2店舗目としてオープン。",
+      "links": [
+        {
+          "label": "関連記事（asatan） ↗",
+          "url": "https://asatan.com/articles/11653"
+        }
+      ],
+      "source_url": "https://asatan.com/articles/11653",
+      "source_name": "asatan 新店",
+      "approved_at": "2026-12-10T15:48:28+09:00"
     },
     {
       "id": "hakkadou-asahikawa-toyooka-20261201",
