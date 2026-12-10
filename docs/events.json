@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T11:27:37+09:00",
+  "updated_at": "2026-12-10T11:28:40+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -812,6 +812,29 @@
       "source_name": "東神楽町 イベント・催し",
       "area": "suburb",
       "approved_at": "2026-12-07T10:52:31+09:00"
+    },
+    {
+      "id": "a-flats-bigband-christmas-lunch-party-20261219",
+      "kind": "event",
+      "title": "アーフラッツ Bigband Christmas Lunch Party",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "date_label": "12/19（土）",
+      "meta": "開場12:30・開演13:30 ｜ みはら食堂（宮下通4丁目 JA上川ビル1F） ｜ 2,000円（ワンドリンク付）",
+      "description": "旭川の社会人ビッグバンド「A-flats（アーフラッツ）」によるクリスマスランチライブ。",
+      "links": [
+        {
+          "label": "公式案内（A-flats） ↗",
+          "url": "https://a-flats.net/info.html"
+        }
+      ],
+      "source_url": "https://a-flats.net/info.html",
+      "source_name": "ライナーウェブ イベント",
+      "approved_at": "2026-12-10T11:28:40+09:00"
     },
     {
       "id": "cocode-everzone-hiroki-live-20261219",
