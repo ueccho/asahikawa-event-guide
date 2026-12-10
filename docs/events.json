@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T15:49:25+09:00",
+  "updated_at": "2026-12-10T15:50:00+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -1539,6 +1539,29 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-07/d065155.html",
       "source_name": "旭川市科学館サイパル",
       "approved_at": "2026-12-06T16:41:08+09:00"
+    },
+    {
+      "id": "sounkyo-hyoubaku-20270123",
+      "kind": "event",
+      "title": "層雲峡温泉氷瀑まつり（第52回）",
+      "categories": [
+        "event"
+      ],
+      "start": "2027-01-23",
+      "end": "2027-03-07",
+      "date_label": "1/23（土）〜3/7（日）",
+      "meta": "平日17:00〜21:30・土日祝11:00〜21:30（最終入場21:15）｜上川町層雲峡温泉 特設会場｜協力金1,000円",
+      "description": "層雲峡温泉の河川敷に氷の造形が立ち並ぶ冬の恒例行事。夜はライトアップされ、幻想的な氷の世界と周辺の屋台が楽しめる。",
+      "details": "会場直通電話は1/24〜3/8の開催時間中のみ対応（01658-5-3000）",
+      "links": [
+        {
+          "label": "層雲峡観光協会公式サイト ↗",
+          "url": "https://sounkyo.net/hyoubaku/"
+        }
+      ],
+      "source_url": "https://sounkyo.net/hyoubaku/",
+      "source_name": "層雲峡観光協会公式サイト",
+      "approved_at": "2026-12-10T15:50:00+09:00"
     },
     {
       "id": "crystalhall-yamaha-piano-20270124",
