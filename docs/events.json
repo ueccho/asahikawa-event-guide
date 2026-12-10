@@ -1,28 +1,6 @@
 {
-  "updated_at": "2026-12-10T15:50:00+09:00",
+  "updated_at": "2026-12-10T16:51:26+09:00",
   "events": [
-    {
-      "id": "yukinowa-asahikawa-20261030",
-      "kind": "illumi",
-      "title": "ユキノワ アサヒカワ ～雪と光がつなぐ街～",
-      "categories": [
-        "event"
-      ],
-      "start": "2026-10-30",
-      "end": "2027-03-22",
-      "date_label": "10/30（金）〜3/22（月・祝）",
-      "meta": "16:30〜23:00（10/30〜11/30・2/12〜3/22は17:30〜23:00）｜旭川平和通買物公園・昭和通・緑橋通・7条緑道・常盤ロータリー等｜観覧無料",
-      "description": "旭川駅前から買物公園一帯を彩る冬のイルミネーション。新設の光のタワーなど約23万球のLEDが街を灯す、旭川街あかり実行委員会の冬企画。",
-      "links": [
-        {
-          "label": "ユキノワ アサヒカワ公式サイト（旭川街あかり実行委員会） ↗",
-          "url": "https://machiakari.atca.jp/yukinowa"
-        }
-      ],
-      "source_url": "https://machiakari.atca.jp/yukinowa",
-      "source_name": "ユキノワ アサヒカワ公式サイト",
-      "approved_at": "2026-12-05T22:16:35+09:00"
-    },
     {
       "id": "luck-rack-aeonwest-20261106",
       "kind": "opening",
