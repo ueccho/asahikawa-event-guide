@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T15:45:33+09:00",
+  "updated_at": "2026-12-10T15:46:33+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -1224,6 +1224,31 @@
       "approved_at": "2026-12-10T15:45:33+09:00"
     },
     {
+      "id": "nagayama-library-fuyuyasumi-eigakai-20270107",
+      "kind": "event",
+      "title": "冬休み子ども映画会（永山図書館）",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-07",
+      "end": "2027-01-07",
+      "end_at": "2027-01-07T11:10:00+09:00",
+      "date_label": "1/7（木）",
+      "meta": "10:30～11:10｜永山図書館 おはなしのへや（旭川市永山3条19丁目）｜要確認",
+      "description": "冬休みに永山図書館で開く子ども向けの映画会。申込不要で誰でも参加できる。",
+      "details": "申込不要。",
+      "links": [
+        {
+          "label": "公式案内（永山図書館） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085100.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085100.html",
+      "source_name": "旭川市 イベントカレンダー（翌月分）",
+      "approved_at": "2026-12-10T15:46:31+09:00"
+    },
+    {
       "id": "toko-library-keito-misanga-20270108",
       "kind": "event",
       "title": "毛糸でミサンガを編もう！",
@@ -1613,6 +1638,32 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf",
       "source_name": "大雪クリスタルホール",
       "approved_at": "2026-12-06T15:33:16+09:00"
+    },
+    {
+      "id": "fav-lux-asahikawa-20270201",
+      "kind": "opening",
+      "title": "FAV LUX 旭川",
+      "kind_label": "開店予定",
+      "categories": [
+        "opening"
+      ],
+      "start": "2027-02-01",
+      "end": "2027-02-01",
+      "open_date": "2027-02-01",
+      "status": "開店予定",
+      "date_label": "2/1（月）",
+      "meta": "要確認｜旭川市二条通七丁目244番5、247番6｜要確認",
+      "description": "旭川駅近くにルーフトップサウナを備えた新ホテル「FAV LUX旭川」が開業予定。全64室。",
+      "details": "最上階にルーフトップサウナと「ととのいテラス」を備える。開業記念の宿泊割引プランを販売中。",
+      "links": [
+        {
+          "label": "公式サイト（FAV LUX 旭川） ↗",
+          "url": "https://fav-hotels.com/hotels/lux/asahikawa/"
+        }
+      ],
+      "source_url": "https://fav-hotels.com/hotels/lux/asahikawa/",
+      "source_name": "FAV LUX 旭川公式サイト",
+      "approved_at": "2026-12-10T15:46:33+09:00"
     }
   ]
 }
