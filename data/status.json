@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-10 16:43",
+ "checked": "2026-12-11 09:35",
  "sources": [
   {
    "no": 1,
    "name": "旭川市 イベントカレンダー",
    "url": "https://www.city.asahikawa.hokkaido.jp/event/event.html",
    "ok": true,
-   "chars": 53580
+   "chars": 53475
   },
   {
    "no": 2,
@@ -62,35 +62,35 @@
    "name": "旭川経済新聞 ヘッドライン（自社記事）",
    "url": "https://asahikawa.keizai.biz/headline/archives/1/",
    "ok": true,
-   "chars": 14785
+   "chars": 14780
   },
   {
    "no": 11,
    "name": "asatan 新店",
    "url": "https://asatan.com/keyword/247",
    "ok": true,
-   "chars": 11573
+   "chars": 11638
   },
   {
    "no": 12,
    "name": "asatan イベント",
    "url": "https://asatan.com/event",
    "ok": true,
-   "chars": 11907
+   "chars": 11906
   },
   {
    "no": 13,
    "name": "ライナーウェブ イベント",
    "url": "https://liner.jp/event",
    "ok": true,
-   "chars": 2526
+   "chars": 2386
   },
   {
    "no": 14,
    "name": "PR TIMES「旭川」検索",
    "url": "https://prtimes.jp/main/action.php?run=html&page=searchkey&search_word=%E6%97%AD%E5%B7%9D",
    "ok": true,
-   "chars": 10206
+   "chars": 10213
   },
   {
    "no": 15,
@@ -118,14 +118,14 @@
    "name": "イオンモール旭川駅前 イベント",
    "url": "https://asahikawaekimae.aeonmall.jp/event",
    "ok": true,
-   "chars": 4092
+   "chars": 4095
   },
   {
    "no": 19,
    "name": "イオンモール旭川西 イベント・お知らせ",
    "url": "https://asahikawanishi-aeonmall.com/news",
    "ok": true,
-   "chars": 16813
+   "chars": 17080
   },
   {
    "no": 20,
@@ -139,7 +139,7 @@
    "name": "リアルエコノミー（北海道経済のニュースサイト）",
    "url": "https://hre-net.com/",
    "ok": true,
-   "chars": 10940
+   "chars": 10890
   },
   {
    "no": 22,
@@ -160,7 +160,7 @@
    "name": "鷹栖町 イベントカレンダー",
    "url": "https://www.town.takasu.hokkaido.jp/calendar/",
    "ok": true,
-   "chars": 3821
+   "chars": 3824
   },
   {
    "no": 25,
