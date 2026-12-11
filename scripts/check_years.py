@@ -1,6 +1,6 @@
 """掲載中のイベントについて、出典ページに書いてある日付の年と、登録してある年が合っているかを調べる。
 AIは使わない。結果は画面（Actionsの実行結果の要約）に出すだけで、データは変更しない。"""
-import datetime as _dt, html, os, re, sys, unicodedata, urllib.request
+import datetime as _dt, functools, html, os, re, subprocess, sys, tempfile, unicodedata, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from common import *
 
@@ -9,13 +9,24 @@ FULL = re.compile(r"(?<!\d)(20\d{2})\s*[年/.\-]\s*(\d{1,2})\s*[月/.\-]\s*(\d{1
 REIWA = re.compile(r"令和\s*(\d{1,2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日")
 
 
+def pdf_text(raw):
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+        f.write(raw)
+        f.flush()
+        r = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, timeout=60)
+    if r.returncode != 0:
+        raise ValueError("PDFを読めませんでした（手で確認してください）")
+    return unicodedata.normalize("NFKC", r.stdout.decode("utf-8", errors="replace"))
+
+
+@functools.lru_cache(maxsize=None)
 def page_text(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ja"})
     with urllib.request.urlopen(req, timeout=25) as r:
         ctype = r.headers.get("Content-Type", "")
         raw = r.read(3_000_000)
     if "pdf" in ctype.lower() or raw[:4] == b"%PDF":
-        raise ValueError("PDF（手で確認してください）")
+        return pdf_text(raw), ""
     m = re.search(r"charset=([\w\-]+)", ctype, re.I) or re.search(rb"charset=[\"']?([\w\-]+)", raw[:3000], re.I)
     enc = (m.group(1).decode() if isinstance(m.group(1), bytes) else m.group(1)) if m else "utf-8"
     try:
@@ -76,6 +87,8 @@ def judge_by_post(ev, text, raw_html):
     if not pd:
         return None
     ref, kind = pd
+    if (_dt.date.today() - ref).days > 200:
+        return None  # 古いページは使い回しの可能性が高く、投稿日が当てにならない
     s = ev["start"]
     sy, sm, sd = int(s[:4]), int(s[5:7]), int(s[8:10])
     g = guess_year(ref, sm, sd)
@@ -85,6 +98,26 @@ def judge_by_post(ev, text, raw_html):
     if g == sy:
         return "OK~", f"ページの{label}（{ref.year}/{ref.month:02d}/{ref.day:02d}）から見て{sy}年で合っている（目安）"
     return "NG~", f"ページの{label}は{ref.year}/{ref.month:02d}/{ref.day:02d}。そこから見ると{g}年のはずだが、登録は{sy}年（目安）"
+
+
+WD = "月火水木金土日"
+WD_RE = re.compile(r"(\d{1,2})\s*[月/]\s*(\d{1,2})\s*日?\s*[(（\[]\s*([月火水木金土日])")
+
+
+def judge_by_weekday(ev, text):
+    """ページの「12月12日（土）」の曜日と、登録した日付の曜日を比べる。年が書いてなくても使える。"""
+    s = ev["start"]
+    sy, sm, sd = int(s[:4]), int(s[5:7]), int(s[8:10])
+    d = _mk(sy, sm, sd)
+    if not d:
+        return None
+    ws = {w for (m, dd, w) in WD_RE.findall(text) if (int(m), int(dd)) == (sm, sd)}
+    if not ws:
+        return None
+    mine = WD[d.weekday()]
+    if mine in ws:
+        return "OK~", f"ページの「{sm}月{sd}日（{mine}）」と曜日が合っている（目安）"
+    return "NG", f"ページでは{sm}月{sd}日が{'・'.join(sorted(ws))}曜日。登録の{s}は{mine}曜日"
 
 
 def judge(ev, text, raw_html=""):
@@ -98,6 +131,9 @@ def judge(ev, text, raw_html=""):
     if same:
         ys = "・".join(f"{y}年" for y in sorted(same))
         return "NG", f"ページには{ys}{sm}月{sd}日と書いてある（登録は{s}）"
+    by_wd = judge_by_weekday(ev, text)
+    if by_wd:
+        return by_wd
     by_post = judge_by_post(ev, text, raw_html)
     if by_post:
         return by_post
@@ -117,13 +153,17 @@ def check(ev):
 
 
 def main():
-    events = load(EVENTS, {"events": []})["events"]
+    all_events = load(EVENTS, {"events": []})["events"]
+    today = now_jst().date().isoformat()
+    events = [e for e in all_events if (e.get("end") or e["start"]) >= today]
+    skipped = len(all_events) - len(events)
     with ThreadPoolExecutor(max_workers=6) as ex:
         res = list(ex.map(check, events))
     groups = {"NG": [], "NG~": [], "?": [], "OK~": [], "OK": []}
     for ev, v, why in res:
         groups[v].append((ev, why))
     lines = [f"# 年のチェック結果（{len(events)}件）",
+             f"- 終わったイベントは対象外：{skipped}件",
              f"- 年が合わない疑い：{len(groups['NG'])}件",
              f"- 投稿日から見て年が合わない疑い（目安）：{len(groups['NG~'])}件",
              f"- 確認できなかった：{len(groups['?'])}件",
