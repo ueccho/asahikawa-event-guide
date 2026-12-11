@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T10:01:40+09:00",
+  "updated_at": "2026-12-11T10:03:46+09:00",
   "events": [
     {
       "id": "luck-rack-aeonwest-20261106",
@@ -1267,6 +1267,29 @@
       "source_url": "https://asahikawanishi-aeonmall.com/news/detail/3744",
       "source_name": "イオンモール旭川西 イベント・お知らせ",
       "approved_at": "2026-12-11T10:01:40+09:00"
+    },
+    {
+      "id": "cypal-shinshun-event-20270102",
+      "kind": "event",
+      "title": "サイパル新春イベント",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "date_label": "1/2（土）",
+      "meta": "サイエンスショー13:30〜・15:30〜／スライムハンド10:00〜12:00・13:00〜15:00／プラネタリウム解説体験11:10〜12:00・13:45〜14:30・15:45〜16:30｜旭川市科学館サイパル（旭川市宮前1条3丁目3番32号）｜常設展示室入場料・プラネタリウム観覧料（スライムハンドは無料）",
+      "description": "科学館サイパルの新春特別企画。実験ショーの新春版やスライム作り体験、プラネタリウムでの星座解説体験ができる。",
+      "links": [
+        {
+          "label": "公式案内（旭川市科学館サイパル） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-07/d085225.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-07/d085225.html",
+      "source_name": "旭川市 イベントカレンダー",
+      "approved_at": "2026-12-11T10:03:46+09:00"
     },
     {
       "id": "aeon-asahikawanishi-hanzaki-yoshiko-live-20270103",
