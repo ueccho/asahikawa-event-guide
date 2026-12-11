@@ -96,6 +96,31 @@
       "source_name": "HOKKAIDO LOVE!（北海道公式観光サイト）旭川・層雲峡エリア",
       "approved_at": "2026-12-06T16:41:32+09:00",
       "withdrawn_at": "2026-12-11T10:11:25+09:00"
+    },
+    {
+      "id": "higashikagura-upas-forest-open-20270111",
+      "kind": "event",
+      "title": "雪のあそび場ウパシの森 オープン",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-11",
+      "end": "2027-02-23",
+      "date_label": "1/11（日）〜2/23（月・祝）※土日祝のみ営業",
+      "meta": "10:00〜15:30（アクティビティ受付は15:00まで）｜ひがしかぐら森林公園パークゴルフ場（東神楽町25号40番地）｜入場無料（体験は別途有料）",
+      "description": "雪を使った遊び場「ウパシの森」が土日祝限定で開設。雪上のアクティビティを体験できる。",
+      "links": [
+        {
+          "label": "公式案内（東神楽町） ↗",
+          "url": "https://www.town.higashikagura.lg.jp/docs/upasforest.html"
+        }
+      ],
+      "source_url": "https://www.town.higashikagura.lg.jp/docs/upasforest.html",
+      "source_name": "東神楽町 イベント・催し",
+      "area": "suburb",
+      "approved_at": "2026-12-07T10:53:22+09:00",
+      "withdrawn_at": "2026-12-11T13:16:10+09:00"
     }
   ]
 }
