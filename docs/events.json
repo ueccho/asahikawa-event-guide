@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T10:00:08+09:00",
+  "updated_at": "2026-12-11T10:01:01+09:00",
   "events": [
     {
       "id": "luck-rack-aeonwest-20261106",
@@ -504,6 +504,28 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d079724.html",
       "source_name": "旭山動物園",
       "approved_at": "2026-12-05T23:08:21+09:00"
+    },
+    {
+      "id": "cocode-namukitan-kaidan-20261212",
+      "kind": "event",
+      "title": "怪談恐不知 山本洋介 独演会",
+      "categories": [
+        "event"
+      ],
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "date_label": "12/12（土）",
+      "meta": "開場17:30／開演18:00｜旭川ネットテレビ（Live House Studio 314）（旭川市3条通14丁目1695-2 銀座タウンビル1F）｜前売2,500円・当日3,000円（別途システム利用料）",
+      "description": "市民グループ「旭川南無忌憚」が主催する怪談語りの公演。怪談師・山本洋介さんによる独演会。",
+      "links": [
+        {
+          "label": "チケット情報（TIGET） ↗",
+          "url": "https://tiget.net/events/506692"
+        }
+      ],
+      "source_url": "https://tiget.net/events/506692",
+      "source_name": "旭川市市民活動交流センター CoCoDe（Googleカレンダー）",
+      "approved_at": "2026-12-11T10:01:01+09:00"
     },
     {
       "id": "cocode-reuse-ichi-20261212",
