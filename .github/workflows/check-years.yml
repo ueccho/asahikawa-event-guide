@@ -1,0 +1,17 @@
+name: 年のチェック（掲載中の全件）
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 出典ページの年と、登録してある年を突き合わせる
+        run: python3 scripts/check_years.py
