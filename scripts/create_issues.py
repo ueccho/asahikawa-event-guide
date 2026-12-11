@@ -116,6 +116,7 @@ def main():
     subprocess.run(["gh", "label", "create", LABEL, "--color", "1769c2", "--force"], capture_output=True)
     made = 0
     for ev in cands:
+        normalize(ev)
         errs = validate(ev)
         if errs:
             print("スキップ（形式エラー）:", ev.get("title"), errs)

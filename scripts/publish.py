@@ -21,6 +21,7 @@ def main():
     ev = load(ROOT / "work" / "event.json", None)
     if ev is None:
         sys.exit("work/event.json が読めません")
+    normalize(ev)
     errs = validate(ev)
     if errs:
         sys.exit("形式エラー: " + " / ".join(errs))
@@ -30,6 +31,8 @@ def main():
     ev.pop("source_level", None)
     news_card.enrich(ev)
     data = load(EVENTS, {"events": []})
+    for e in data["events"]:
+        normalize(e)  # すでに載っているものも、時間の書き方を同じ形にそろえる
     events = [e for e in data["events"] if e["id"] != ev["id"]] + [ev]
     events = prune(events, now)
     events.sort(key=lambda e: (e.get("start", ""), e["id"]))

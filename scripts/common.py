@@ -60,6 +60,40 @@ def check_year(ev):
     return []
 
 
+_T = r"(\d{1,2})\s*[:：]\s*(\d{2})"
+_SEP = r"\s*[／/・、,，]\s*|\s+"
+_TIME_FIXES = [
+    # 開場17:30／開演18:30（区切りが・や、のもの）
+    (re.compile(r"開場\s*" + _T + r"(?:" + _SEP + r")開演\s*" + _T), r"開場\1:\2／開演\3:\4"),
+    # 17:30開場／18:30開演
+    (re.compile(_T + r"\s*開場(?:" + _SEP + r")" + _T + r"\s*開演"), r"開場\1:\2／開演\3:\4"),
+    # 18:30開演（17:30開場）
+    (re.compile(_T + r"\s*開演\s*[（(]\s*" + _T + r"\s*開場\s*[）)]"), r"開場\3:\4／開演\1:\2"),
+    # 開演18:30（開場17:30）
+    (re.compile(r"開演\s*" + _T + r"\s*[（(]\s*開場\s*" + _T + r"\s*[）)]"), r"開場\3:\4／開演\1:\2"),
+    # 17:30開場・18:30開演 などの逆順（開演が先）
+    (re.compile(r"開演\s*" + _T + r"(?:" + _SEP + r")開場\s*" + _T), r"開場\3:\4／開演\1:\2"),
+]
+
+
+def normalize_meta(meta):
+    """meta（時間 ｜ 会場 ｜ 料金）のうち、時間の部分の「開場・開演」の書き方を「開場17:30／開演18:30」にそろえる"""
+    if not meta:
+        return meta
+    head, sep, rest = meta.partition("｜")
+    h = head
+    for pat, rep in _TIME_FIXES:
+        h = pat.sub(rep, h)
+    return h + sep + rest
+
+
+def normalize(ev):
+    """掲載前の整形（いまは時間の書き方だけ）。何度かけても同じ結果になる"""
+    if ev.get("meta"):
+        ev["meta"] = normalize_meta(ev["meta"])
+    return ev
+
+
 def validate(ev):
     """問題点のリストを返す（空なら合格）"""
     errs = [f"{k} がない" for k in REQUIRED if not ev.get(k)]
