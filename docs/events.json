@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T16:51:26+09:00",
+  "updated_at": "2026-12-11T10:00:08+09:00",
   "events": [
     {
       "id": "luck-rack-aeonwest-20261106",
@@ -530,6 +530,28 @@
       "source_url": "https://cocode.jp",
       "source_name": "旭川市市民活動交流センター CoCoDe（Googleカレンダー）",
       "approved_at": "2026-12-06T15:28:36+09:00"
+    },
+    {
+      "id": "fuyu-jibasan-fair-20261212",
+      "kind": "event",
+      "title": "2026冬の地場産フェア",
+      "categories": [
+        "event"
+      ],
+      "start": "2026-12-12",
+      "end": "2026-12-13",
+      "date_label": "12/12（土）〜12/13（日）",
+      "meta": "要確認 ｜ 道の駅 あさひかわ（旭川市神楽4条6丁目1番12号） ｜ 要確認",
+      "description": "道の駅あさひかわで開かれる冬の地場産品フェア。グルメやショッピングが楽しめる催し。",
+      "links": [
+        {
+          "label": "関連記事（ライナーウェブ） ↗",
+          "url": "https://liner.jp/event/61676"
+        }
+      ],
+      "source_url": "https://liner.jp/event/61676",
+      "source_name": "ライナーウェブ イベント",
+      "approved_at": "2026-12-11T10:00:08+09:00"
     },
     {
       "id": "inoue-yasushi-essay-contest-yuushuu-sakuhinten-kao-20261212",
