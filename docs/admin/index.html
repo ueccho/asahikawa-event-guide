@@ -220,7 +220,7 @@ function issueDates(){
   items.forEach(function(x){
     var id=x.ev&&x.ev.id; if(!id) return;
     var cur=m[id];
-    if(x.state==='ok'||!cur) m[id]={got:x.got,pubd:x.state==='ok'?x.closed:''};
+    if(x.state==='ok'||!cur) m[id]={got:x.got,pubd:x.state==='ok'?x.closed:'',url:x.url};
   });
   return m;
 }
@@ -245,6 +245,69 @@ function rowHtml(o){
     '<div class="c-t" data-toggle="1" title="'+o.title+'">'+o.badge+o.title+'</div></div>'+
     '<div class="rowmsg"></div><div class="vw">'+o.view+'</div>'+o.fix+'</div>';
 }
+function aTag(u,t){return '<a target="_blank" rel="noopener" href="'+esc(safeUrl(u))+'">'+esc(t)+'</a>'}
+// 3つのタブ（判断待ち・掲載中・非掲載）で共通の「詳細」表示
+function viewHtml(e,o){
+  o=o||{};
+  var ls=(e.links||[]).map(function(l){return aTag(l.url,(l.label||l.url))+'<br><small>'+esc(l.url)+'</small>'}).join('<br>')||'なし';
+  var src=[];
+  if(e.source_url) src.push(aTag(e.source_url,'元の記事 ↗'));
+  if(o.issueUrl) src.push(aTag(o.issueUrl,'Issue →'));
+  return '<dl>'+
+    (o.withdrawnAt?'<dt>取り下げた日時</dt><dd>'+esc(String(o.withdrawnAt).replace('T',' ').slice(0,16))+'</dd>':'')+
+    '<dt>開催日（年つき）</dt><dd>'+esc(e.start||'')+(e.end&&e.end!==e.start?' 〜 '+esc(e.end):'')+'</dd>'+
+    '<dt>時間・会場・料金</dt><dd>'+esc(e.meta)+'</dd>'+
+    '<dt>説明文</dt><dd>'+esc(e.description)+'</dd>'+
+    (e.details?'<dt>補足</dt><dd>'+esc(e.details)+'</dd>':'')+
+    '<dt>リンク</dt><dd>'+ls+'</dd>'+
+    (e.news_card?'<dt>旭川経済新聞の記事カード</dt><dd>'+esc(e.news_card.title)+'</dd>':'')+
+    '<dt>元の記事・Issue</dt><dd>'+(src.join('　')||'なし')+'</dd>'+
+  '</dl>';
+}
+// 判断待ち・掲載中で共通の「直す」画面：①文章を直接書き換える ②AIに頼む
+function fixHtml(kind,key,e){
+  var saveBtn=kind==='pub'
+    ?'<button class="save" data-id="'+key+'" data-k="psave">この内容で保存（すぐ反映）</button>'
+    :'<button class="save" data-n="'+key+'" data-k="wsave">この内容で保存（掲載はしません）</button>';
+  var aiBtn=kind==='pub'
+    ?'<button data-id="'+key+'" data-k="pfix">この指示でAIに直してもらう</button>'
+    :'<button data-n="'+key+'" data-k="fix">この指示で直して掲載</button>';
+  return '<div class="fix">'+
+    '<div class="sub">① 文章を直接書き換える'+(kind==='pub'?'（すぐ反映）':'（Issueに保存。掲載は行のボタンで）')+'</div>'+
+    '<label>タイトル</label><textarea rows="2" data-f="title">'+esc(e.title)+'</textarea>'+
+    '<label>日付の表示</label><textarea rows="1" data-f="date_label">'+esc((e.date_label||'').replace(/\n/g,' '))+'</textarea>'+
+    '<label>時間・会場・料金</label><textarea rows="3" data-f="meta">'+esc(e.meta)+'</textarea>'+
+    '<label>説明文</label><textarea rows="4" data-f="description">'+esc(e.description)+'</textarea>'+
+    '<label>補足（なければ空）</label><textarea rows="2" data-f="details">'+esc(e.details||'')+'</textarea>'+
+    '<label>リンク（1行に1つ：ラベル | URL）</label><textarea rows="3" data-f="links">'+esc((e.links||[]).map(function(l){return l.label+' | '+l.url}).join('\n'))+'</textarea>'+
+    saveBtn+
+    '<div class="note">開催日そのもの（開始日・終了日）を変えるときは、下の②で頼んでください。</div>'+
+    '<div class="sub">② AIに頼んで直す（調べものや、日付の変更向き）</div>'+
+    '<textarea class="ai" placeholder="直す内容（例：旭川経済新聞の記事 https://… をリンクに追加）"></textarea>'+
+    aiBtn+
+  '</div>';
+}
+function saveWait(num,card){
+  var msg=card.querySelector('.rowmsg'), q=function(n){return card.querySelector('[data-f='+n+']').value};
+  var it=items.filter(function(x){return x.num===num})[0];
+  function bad(t){msg.style.color='#b3261e';msg.textContent=t}
+  var f={title:q('title').trim(),date_label:q('date_label').trim(),meta:q('meta').trim(),description:q('description').trim(),details:q('details').trim()};
+  var pl=parseLinks(q('links')); if(pl.error){bad(pl.error);return null}
+  if(!f.title||!f.date_label||!f.meta||!f.description){bad('タイトル・日付・時間会場料金・説明文は空にできません。');return null}
+  var b=it.body||'', i=b.indexOf(MS), j=b.indexOf(ME);
+  if(i<0||j<i){bad('Issueの中に、イベントのデータが見つかりません。');return null}
+  var ev=JSON.parse(JSON.stringify(it.ev));
+  ev.title=f.title;ev.date_label=f.date_label;ev.meta=f.meta;ev.description=f.description;ev.links=pl.links;
+  if(f.details) ev.details=f.details; else delete ev.details;
+  var nb=b.slice(0,i+MS.length)+'\n```json\n'+JSON.stringify(ev,null,2)+'\n```\n'+b.slice(j);
+  msg.style.color='#555';msg.textContent='保存中…';
+  return api('PATCH','/issues/'+num,{body:nb}).then(function(){
+    it.ev=ev;it.body=nb;
+    try{sessionStorage.removeItem('keg-admin-cache')}catch(e){}
+    show();
+    var c=document.querySelector('[data-wn="'+num+'"] .rowmsg'); if(c){c.style.color='#1b6e2d';c.textContent='保存しました。「掲載」を押すと、この内容で載ります。'}
+  });
+}
 function renderPub(){
   if(pub===null) return '<div class="msg">読み込み中…</div>';
   if(pub===false) return '<div class="err">掲載中の一覧を読めませんでした。</div>';
@@ -255,29 +318,8 @@ function renderPub(){
   rows=sortRows(rows,'pub',function(r){return (r.e.end||'')<t});
   return '<p class="note">いま載っているもの（終わったものは下に薄く出ます）。行を押すと中身が開きます。</p>'+headHtml('pub')+rows.map(function(r){
     var e=r.e, ended=(e.end||'')<t, id=esc(e.id);
-    var view=
-      '<dl>'+
-        '<dt>時間・会場・料金</dt><dd>'+esc(e.meta)+'</dd>'+
-        '<dt>説明文</dt><dd>'+esc(e.description)+'</dd>'+
-        (e.details?'<dt>補足</dt><dd>'+esc(e.details)+'</dd>':'')+
-        '<dt>リンク</dt><dd>'+((e.links||[]).map(function(l){return esc(l.label)+'\n'+esc(l.url)}).join('\n\n')||'なし')+'</dd>'+
-        (e.news_card?'<dt>旭川経済新聞の記事カード</dt><dd>'+esc(e.news_card.title)+'</dd>':'')+
-      '</dl>';
-    var fix=
-      '<div class="fix">'+
-        '<div class="sub">① 文章を直接書き換える（すぐ反映）</div>'+
-        '<label>タイトル</label><textarea rows="2" data-f="title">'+esc(e.title)+'</textarea>'+
-        '<label>日付の表示</label><textarea rows="1" data-f="date_label">'+esc((e.date_label||'').replace(/\n/g,' '))+'</textarea>'+
-        '<label>時間・会場・料金</label><textarea rows="3" data-f="meta">'+esc(e.meta)+'</textarea>'+
-        '<label>説明文</label><textarea rows="4" data-f="description">'+esc(e.description)+'</textarea>'+
-        '<label>補足（なければ空）</label><textarea rows="2" data-f="details">'+esc(e.details||'')+'</textarea>'+
-        '<label>リンク（1行に1つ：ラベル | URL）</label><textarea rows="3" data-f="links">'+esc((e.links||[]).map(function(l){return l.label+' | '+l.url}).join('\n'))+'</textarea>'+
-        '<button class="save" data-id="'+id+'" data-k="psave">この内容で保存</button>'+
-        '<div class="note">開催日そのもの（開始日・終了日）を変えるときは、下の②で頼んでください。</div>'+
-        '<div class="sub">② AIに頼んで直す（調べものや、日付の変更向き）</div>'+
-        '<textarea class="ai" placeholder="直す内容（例：旭川経済新聞の記事 https://… をリンクに追加）"></textarea>'+
-        '<button data-id="'+id+'" data-k="pfix">この指示でAIに直してもらう</button>'+
-      '</div>';
+    var view=viewHtml(e,{issueUrl:(r.d||{}).url});
+    var fix=fixHtml('pub',id,e);
     return rowHtml({cls:'p',dim:ended,attrs:'data-card="'+id+'"',gp:gpHtml(r.d.got,r.d.pubd,true),
       date:esc(fmtLabel(e.date_label)),source:esc(e.source_name||''),
       badge:ended?'<span class="badge b-warn">終了</span>':'',title:esc(e.title),
@@ -305,15 +347,7 @@ function renderWd(){
   rows=sortRows(rows,'wd');
   return '<p class="note">載っていないもの。「取り下げ」は一度載せてから外したもの（終わってから60日たつと消えます）、「見送り」は載せなかったものです。「戻す」は、取り下げは掲載中に、見送りは判断待ちに戻ります。</p>'+headHtml('wd')+rows.map(function(r){
     var e=r.e, isSkip=r.t==='skip', id=esc(e.id||'');
-    var links=(e.links||[]).map(function(l){return esc(l.label)+'\n'+esc(l.url)}).join('\n\n')||'なし';
-    var view='<dl>'+
-      (isSkip?'':'<dt>取り下げた日時</dt><dd>'+esc((e.withdrawn_at||'').replace('T',' ').slice(0,16))+'</dd>')+
-      '<dt>時間・会場・料金</dt><dd>'+esc(e.meta)+'</dd>'+
-      '<dt>説明文</dt><dd>'+esc(e.description)+'</dd>'+
-      (e.details?'<dt>補足</dt><dd>'+esc(e.details)+'</dd>':'')+
-      '<dt>リンク</dt><dd>'+links+'</dd>'+
-      (isSkip?'<dt>元の記事・Issue</dt><dd>'+(e.source_url?'<a target="_blank" rel="noopener" href="'+esc(safeUrl(e.source_url))+'">元の記事 ↗</a>　':'')+'<a target="_blank" rel="noopener" href="'+esc(safeUrl(r.x.url))+'">Issue →</a></dd>':'')+
-    '</dl>';
+    var view=viewHtml(e,{issueUrl:isSkip?r.x.url:(r.d||{}).url,withdrawnAt:isSkip?'':e.withdrawn_at});
     return rowHtml({cls:'p',dim:false,attrs:isSkip?'data-skip="'+r.x.num+'"':'data-card="'+id+'"',gp:gpHtml(r.d.got,r.d.pubd,true),
       date:esc(fmtLabel(e.date_label)),source:esc(e.source_name||r.x&&r.x.source||''),
       badge:isSkip?'<span class="badge b-gray">見送り</span>':'<span class="badge b-warn">取り下げ</span>',title:esc(e.title||(r.x&&r.x.title)||''),
@@ -361,13 +395,14 @@ document.getElementById('toksave').onclick=function(){
 document.getElementById('tokdel').onclick=function(){setTok('');document.getElementById('tokmsg').textContent=' 消しました';};
 function act(num,kind,card){
   if(!getTok()){showTok(true);window.scrollTo(0,0);return}
+  if(kind==='wsave'){var wp=saveWait(num,card); if(wp) wp.catch(function(e){var m=card.querySelector('.rowmsg');m.style.color='#b3261e';m.textContent=e.message}); return}
   var msg=card.querySelector('.rowmsg'), btns=card.querySelectorAll('button');
   var it=items.filter(function(x){return x.num===num})[0];
   var p;
   if(kind==='ok'){ if(!confirm('これを「掲載」します（自動でページに載ります）。よろしいですか？'))return; p=closeIssue(num,'completed'); }
   else if(kind==='skip'){ if(!confirm('これを「見送り」にします。よろしいですか？'))return; p=closeIssue(num,'not_planned'); }
   else if(kind==='reopen'){ if(!confirm('これを判断待ちに戻します。よろしいですか？'))return; p=api('PATCH','/issues/'+num,{state:'open'}); }
-  else { var t=card.querySelector('textarea').value.trim(); if(!t){msg.textContent='直す内容を書いてください';return}
+  else { var t=card.querySelector('textarea.ai').value.trim(); if(!t){msg.textContent='直す内容を書いてください';return}
     if(!confirm('この指示で直して、「掲載」します。よろしいですか？'))return;
     p=api('POST','/issues/'+num+'/comments',{body:t}).then(function(){return closeIssue(num,'completed')}); }
   btns.forEach(function(b){b.disabled=true}); msg.textContent='送信中…';
@@ -392,7 +427,7 @@ function parse(issue){
   }
   var st='wait';
   if(issue.state==='closed') st=(issue.state_reason==='completed')?'ok':'skip';
-  return {ev:ev,url:issue.html_url,num:issue.number,title:issue.title,state:st,got:issue.created_at,closed:issue.closed_at,
+  return {ev:ev,url:issue.html_url,num:issue.number,title:issue.title,state:st,got:issue.created_at,closed:issue.closed_at,body:issue.body||'',
           source:(ev.source_name||'(出典名なし)')};
 }
 
@@ -441,17 +476,9 @@ function renderWait(){
   rows=sortRows(rows,'wait');
   return headHtml('wait')+rows.map(function(r){
     var x=r.x, ev=x.ev;
-    var view=
-      '<div class="m">'+esc(ev.meta||'')+'</div>'+
-      '<div class="m">'+esc(ev.description||'')+'</div>'+
-      '<div class="links">'+
-        (ev.source_url?'<a class="l-src" target="_blank" rel="noopener" href="'+esc(safeUrl(ev.source_url))+'">元の記事 ↗</a>':'')+
-        '<a class="l-src" target="_blank" rel="noopener" href="'+esc(safeUrl(x.url))+'">Issue →</a>'+
-      '</div>';
-    var fix=
-      '<div class="fix"><textarea placeholder="直す内容（例：時間を19時開始にして）"></textarea>'+
-      '<button data-n="'+x.num+'" data-k="fix">この指示で直して掲載</button></div>';
-    return rowHtml({cls:'w',attrs:'',gp:gpHtml(x.got,'',false),date:esc(fmtLabel(ev.date_label)),source:esc(x.source),
+    var view=viewHtml(ev,{issueUrl:x.url});
+    var fix=fixHtml('wait',x.num,ev);
+    return rowHtml({cls:'w',attrs:'data-wn="'+x.num+'"',gp:gpHtml(x.got,'',false),date:esc(fmtLabel(ev.date_label)),source:esc(x.source),
       badge:badge(ev),title:esc(ev.title||x.title),
       acts:'<button class="a-ok" data-n="'+x.num+'" data-k="ok">掲載</button><button class="a-fix" data-n="'+x.num+'" data-k="fixopen">直す</button><button class="a-skip" data-n="'+x.num+'" data-k="skip">見送り</button>',
       view:view,fix:fix});
