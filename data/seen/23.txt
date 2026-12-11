@@ -23,7 +23,7 @@ TOP
  <https://higashikawa-town.jp/portal/kurashi>
 東川らしさ
  <https://higashikawa-town.jp/portal/rashisa>
- 10
+ 11
 カレンダー
  <https://higashikawa-town.jp/portal/calendar/12>
  お問い合わせ
@@ -59,7 +59,7 @@ FOLLOW US!
  <https://higashikawa-town.jp/portal/kurashi>
 東川らしさ
  <https://higashikawa-town.jp/portal/rashisa>
- 10
+ 11
 カレンダー
  <https://higashikawa-town.jp/portal/calendar/12>
 INFORMATION
