@@ -37,9 +37,33 @@ def norm(s):
     return re.sub(r"[\s　「」『』【】()（）〈〉・、。!！?？~〜\-ー]", "", s)
 
 
+YEAR_RE = re.compile(r"(?<!\d)(20\d{2})\s*(?:年(?!度)|[/.\-／．])")
+REIWA_RE = re.compile(r"令和\s*(\d{1,2})\s*年(?!度)")
+
+
+def years_in(text):
+    """元ページの日付の書き方（date_text）に書かれている年を取り出す。「令和8年度」のような年度は数えない"""
+    t = unicodedata.normalize("NFKC", text or "")
+    ys = {int(m) for m in YEAR_RE.findall(t)}
+    ys |= {2018 + int(m) for m in REIWA_RE.findall(t)}
+    return ys
+
+
+def check_year(ev):
+    """元ページに年が書いてあるのに、開始日・終了日の年と合わないものを見つける"""
+    ys = years_in(ev.get("date_text"))
+    if not ys:
+        return []
+    mine = {int(ev[k][:4]) for k in ("start", "end") if ev.get(k) and DATE_RE.match(ev[k])}
+    if mine and not (ys & mine):
+        return [f"元ページの日付は{'・'.join(str(y) for y in sorted(ys))}年なのに、開始日が{ev.get('start')}になっている"]
+    return []
+
+
 def validate(ev):
     """問題点のリストを返す（空なら合格）"""
     errs = [f"{k} がない" for k in REQUIRED if not ev.get(k)]
+    errs += check_year(ev)
     if ev.get("kind") and ev["kind"] not in KINDS:
         errs.append(f"kind が不正: {ev['kind']}")
     for k in ("start", "end", "open_date"):
