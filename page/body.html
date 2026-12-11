@@ -120,7 +120,7 @@ bucket.appendChild(e);
 ok=ok&&areaOk(e);
 if(ok){counts.all++;cs.forEach(function(k){if(k in counts)counts[k]++;});}
 var selected=ok&&(category==='all'||cs.indexOf(category)!==-1);e.hidden=!selected;
-var eb=e.querySelector('.keg-badge-end');if(eb){var s0=e.getAttribute('data-start'),e0=e.getAttribute('data-end'),left=e0?Math.round((Date.parse(e0+'T00:00:00Z')-t)/day):-1;eb.hidden=!(!opening&&s0&&e0&&s0<e0&&left>=0&&left<=3);}
+var eb=e.querySelector('.keg-badge-end');if(eb){var s0=e.getAttribute('data-start'),e0=e.getAttribute('data-end'),left=e0?Math.round((Date.parse(e0+'T00:00:00Z')-t)/day):-1;eb.hidden=!(!opening&&s0&&e0&&s0<e0&&s0<=today&&left>=0&&left<=3);}
 if(selected){if(bucket===recent)o++;else if(bucket===upcoming)u++;else if(bucket===crowd)c++;else if(bucket===evergreen)g++;else n++;}
 });
 if(view==='near'||view==='all'){var sun=t+((7-dow)%7)*day,lastG='';Array.prototype.forEach.call(events.querySelectorAll('.keg-row'),function(e){if(e.hidden)return;var d=nextDate(e),g=d<=today?'今日・開催中':d<=iso(sun)?'今週':d<=iso(sun+7*day)?'来週':'再来週以降';if(g!==lastG){var h=document.createElement('div');h.className='keg-group';h.textContent=g;events.insertBefore(h,e);lastG=g;}});}
