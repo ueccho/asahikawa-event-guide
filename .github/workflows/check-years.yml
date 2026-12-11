@@ -13,5 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: PDFを読む道具を入れる
+        run: sudo apt-get install -y -qq poppler-utils
+
       - name: 出典ページの年と、登録してある年を突き合わせる
         run: python3 scripts/check_years.py
