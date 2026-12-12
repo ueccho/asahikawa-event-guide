@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-11 18:18",
+ "checked": "2026-12-12 18:47",
  "sources": [
   {
    "no": 1,
    "name": "旭川市 イベントカレンダー",
    "url": "https://www.city.asahikawa.hokkaido.jp/event/event.html",
    "ok": true,
-   "chars": 53475
+   "chars": 53267
   },
   {
    "no": 2,
@@ -62,35 +62,35 @@
    "name": "旭川経済新聞 ヘッドライン（自社記事）",
    "url": "https://asahikawa.keizai.biz/headline/archives/1/",
    "ok": true,
-   "chars": 14779
+   "chars": 14774
   },
   {
    "no": 11,
    "name": "asatan 新店",
    "url": "https://asatan.com/keyword/247",
    "ok": true,
-   "chars": 11638
+   "chars": 11668
   },
   {
    "no": 12,
    "name": "asatan イベント",
    "url": "https://asatan.com/event",
    "ok": true,
-   "chars": 11906
+   "chars": 11936
   },
   {
    "no": 13,
    "name": "ライナーウェブ イベント",
    "url": "https://liner.jp/event",
    "ok": true,
-   "chars": 2386
+   "chars": 2309
   },
   {
    "no": 14,
    "name": "PR TIMES「旭川」検索",
    "url": "https://prtimes.jp/main/action.php?run=html&page=searchkey&search_word=%E6%97%AD%E5%B7%9D",
    "ok": true,
-   "chars": 10201
+   "chars": 10311
   },
   {
    "no": 15,
@@ -104,7 +104,7 @@
    "name": "ぐうたび北海道 イベントカレンダー",
    "url": "https://www.gutabi.jp/event/",
    "ok": true,
-   "chars": 16365
+   "chars": 16382
   },
   {
    "no": 17,
@@ -118,14 +118,14 @@
    "name": "イオンモール旭川駅前 イベント",
    "url": "https://asahikawaekimae.aeonmall.jp/event",
    "ok": true,
-   "chars": 4095
+   "chars": 4087
   },
   {
    "no": 19,
    "name": "イオンモール旭川西 イベント・お知らせ",
    "url": "https://asahikawanishi-aeonmall.com/news",
    "ok": true,
-   "chars": 18029
+   "chars": 17801
   },
   {
    "no": 20,
@@ -139,7 +139,7 @@
    "name": "リアルエコノミー（北海道経済のニュースサイト）",
    "url": "https://hre-net.com/",
    "ok": true,
-   "chars": 10956
+   "chars": 10927
   },
   {
    "no": 22,
@@ -160,7 +160,7 @@
    "name": "鷹栖町 イベントカレンダー",
    "url": "https://www.town.takasu.hokkaido.jp/calendar/",
    "ok": true,
-   "chars": 3824
+   "chars": 3814
   },
   {
    "no": 25,
@@ -174,7 +174,7 @@
    "name": "上川町 新着情報",
    "url": "https://www.town.hokkaido-kamikawa.lg.jp/news.html",
    "ok": true,
-   "chars": 14172
+   "chars": 14246
   },
   {
    "no": 27,
