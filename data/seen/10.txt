@@ -1,7 +1,7 @@
 旭川経済新聞 <https://asahikawa.keizai.biz/>
 Facebook <https://www.facebook.com/asahikawakeizai>
 Twitter <https://twitter.com/asahikawakeizai>
--4°C <https://asahikawa.keizai.biz/weather/>
+-3°C <https://asahikawa.keizai.biz/weather/>
 食べる <https://asahikawa.keizai.biz/gourmet/archives/1/>
 見る・遊ぶ <https://asahikawa.keizai.biz/play/archives/1/>
 買う <https://asahikawa.keizai.biz/shopping/archives/1/>
@@ -89,21 +89,6 @@ Twitter <https://twitter.com/asahikawakeizai>
 旭川で「消防キッズフェスタ」 消防の仕事体験に目を輝かせる子どもの姿
  <https://asahikawa.keizai.biz/headline/470/>
 もっと見る <https://asahikawa.keizai.biz/study/archives/1/>
-見る・遊ぶ
-見る・遊ぶ
-旭川出身・熊川哲也さん総監督Kバレエの「くるみ割り人形」 旭川で凱旋公演
-旭川出身でK-BALLET TOKYO総監督の熊川哲也さんが演出・振り付けを手がける「熊川哲也 K-BALLET TOKYO Winter Tour 2026『くるみ割り人形』」旭川公演が12月7日、旭川市民文化会館（旭川市7条通9）大ホールで開かれる。
- <https://asahikawa.keizai.biz/headline/482/>
-見る・遊ぶ
-旭川で「いものこまつり」 いものこちゃん初公式ソング、スタンプラリーも
- <https://asahikawa.keizai.biz/headline/479/>
-見る・遊ぶ
-旭川で夫婦イラスト展「話鎔折衷」 スチームパンクと和風ファンタジー
- <https://asahikawa.keizai.biz/headline/478/>
-見る・遊ぶ
-旭川でプログラミングフェスタ 小学生9人を表彰、体験ブースに列
- <https://asahikawa.keizai.biz/headline/477/>
-もっと見る <https://asahikawa.keizai.biz/play/archives/1/>
 暮らす・働く
 暮らす・働く
 旭川で「ほんもの＆クリスマスヴィレッジ」 冬支度テーマに1500人来場
@@ -118,9 +103,6 @@ Twitter <https://twitter.com/asahikawakeizai>
 暮らす・働く
 旭川で「アートマルシェ」 規模を拡大し実演やワークショップも
  <https://asahikawa.keizai.biz/headline/465/>
-暮らす・働く
-旭川で企画展「ワタシノハミガキ」 13組が「はみがき」テーマに多彩に表現
- <https://asahikawa.keizai.biz/headline/445/>
 もっと見る <https://asahikawa.keizai.biz/life/archives/1/>
 買う
 買う
@@ -158,29 +140,47 @@ Twitter <https://twitter.com/asahikawakeizai>
 旭川で西洋ファンタジー体験アートカフェ「幻想雑貨店・ユンガーの研究室」
  <https://asahikawa.keizai.biz/headline/442/>
 もっと見る <https://asahikawa.keizai.biz/gourmet/archives/1/>
+見る・遊ぶ
+見る・遊ぶ
+旭川出身・熊川哲也さん総監督Kバレエの「くるみ割り人形」 旭川で凱旋公演
+旭川出身でK-BALLET TOKYO総監督の熊川哲也さんが演出・振り付けを手がける「熊川哲也 K-BALLET TOKYO Winter Tour 2026『くるみ割り人形』」旭川公演が12月7日、旭川市民文化会館（旭川市7条通9）大ホールで開かれる。
+ <https://asahikawa.keizai.biz/headline/482/>
+見る・遊ぶ
+旭川で「いものこまつり」 いものこちゃん初公式ソング、スタンプラリーも
+ <https://asahikawa.keizai.biz/headline/479/>
+見る・遊ぶ
+旭川で夫婦イラスト展「話鎔折衷」 スチームパンクと和風ファンタジー
+ <https://asahikawa.keizai.biz/headline/478/>
+見る・遊ぶ
+旭川でプログラミングフェスタ 小学生9人を表彰、体験ブースに列
+ <https://asahikawa.keizai.biz/headline/477/>
+見る・遊ぶ
+イオン旭川駅前で名探偵コナンのリアル脱出ゲーム 暴走バスから蘭を救出
+ <https://asahikawa.keizai.biz/headline/475/>
+もっと見る <https://asahikawa.keizai.biz/play/archives/1/>
 みん経トピックス
-伊那経済新聞、年間PVランキング1位は4歳児が発見「ピンクのバッタ」
-伊那経済新聞 <http://ina.keizai.biz/headline/630/>
-小倉経済新聞、年間PVランキング1位は「関門海峡花火大会」門司側ライブ配信
-小倉経済新聞 <http://kokura.keizai.biz/headline/2263/>
-川越経済新聞・年間PV1位は新宿町の「ヤオコーみんなの広場」
-川越経済新聞 <http://kawagoe.keizai.biz/headline/1653/>
-2026年品経PV1位は「マツケンサンバコンサート」 公募で区民が出演
-品川経済新聞 <http://shinagawa.keizai.biz/headline/5135/>
-世田谷で恒例の「ボロ市」 名物「代官餅」販売、世田谷線増発も
-三軒茶屋経済新聞 <http://sancha.keizai.biz/headline/1501/>
+大通り公園で社会実験「あそんでみよう。」 公園と道路の使い方探る
+ヨコハマ経済新聞 <http://www.hamakei.com/headline/13359/>
+JAちばみどり銚子支店で強盗対応訓練 警察と金融機関が連携強化
+銚子経済新聞 <http://choshi.keizai.biz/headline/142/>
+千林に「ひよこcafe」 母娘で開業、卵形の器で自家製プリン
+京橋経済新聞 <http://kyobashi.keizai.biz/headline/2173/>
+秋田ふるさと村の「屋台フェス」が1位に 横手経済新聞の年間ページビュー
+横手経済新聞 <http://yokote.keizai.biz/headline/1357/>
+「おがのプレーパーク」の参加者が延べ5000人突破 記念行事でくす玉
+秩父経済新聞 <http://chichibu.keizai.biz/headline/1183/>
  <https://minkei.net/radio/>
 アクセスランキング
 旭川出身・熊川哲也さん総監督Kバレエの「くるみ割り人形」 旭川で凱旋公演
  <https://asahikawa.keizai.biz/headline/482/>
-旭川で「プログラミングフェスタ」 小学生の作品表彰、デザイン部門も新設
- <https://asahikawa.keizai.biz/headline/474/>
 イオンモール旭川西に「ディズニーストア」 旭川初出店、北海道限定商品も
  <https://asahikawa.keizai.biz/headline/467/>
 旭川で「食べマルシェ」 北北海道の食が集結、一部は夜間営業も
  <https://asahikawa.keizai.biz/headline/464/>
-旭川で「アートマルシェ」 規模を拡大し実演やワークショップも
- <https://asahikawa.keizai.biz/headline/465/>
+紅葉残る旭川に雪化粧 白樺や池の水鳥に季節の移ろい
+ <https://asahikawa.keizai.biz/headline/476/>
+旭川でプログラミングフェスタ 小学生9人を表彰、体験ブースに列
+ <https://asahikawa.keizai.biz/headline/477/>
 もっと見る <https://asahikawa.keizai.biz/access/>
 フォトフラッシュ
 旭川出身・K-BALLET TOKYO総監督で「K-BALLET TOKYO Winter Tour 2026『くるみ割り人形』」の演出・振り付けを手がける熊川哲也さん
@@ -197,16 +197,16 @@ Twitter <https://twitter.com/asahikawakeizai>
  <https://asahikawa.keizai.biz/photoflash/1305/>
 もっと見る <https://asahikawa.keizai.biz/photoflash/archives/1/>
 ワールドフォトニュース
-楽天証券社長「心よりおわび」
- <https://asahikawa.keizai.biz/gpnews/1779806/>
-広島・高は５２００万円 プロ野球
- <https://asahikawa.keizai.biz/gpnews/1779804/>
-紅林、１億６０００万円 プロ野球
- <https://asahikawa.keizai.biz/gpnews/1779803/>
-きらめくガラスの鏡餅
- <https://asahikawa.keizai.biz/gpnews/1779805/>
-改正重要土地法が成立
- <https://asahikawa.keizai.biz/gpnews/1779802/>
+町田、１０戦負けなし Ｊリーグ
+ <https://asahikawa.keizai.biz/gpnews/1779841/>
+森下暢仁「チームのピースに」
+ <https://asahikawa.keizai.biz/gpnews/1779839/>
+拉致解決へ「手段選ばず」
+ <https://asahikawa.keizai.biz/gpnews/1779840/>
+リーグワン、６季目が開幕 ラグビー
+ <https://asahikawa.keizai.biz/gpnews/1779836/>
+前田康弘監督「初優勝を」 箱根駅伝
+ <https://asahikawa.keizai.biz/gpnews/1779837/>
 もっと見る <https://asahikawa.keizai.biz/gpnews/archives/1/>
 みんなの経済新聞ネットワーク <https://minkei.net/>
 エリア一覧
