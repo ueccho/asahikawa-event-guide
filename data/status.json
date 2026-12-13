@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-12 18:47",
+ "checked": "2026-12-13 16:38",
  "sources": [
   {
    "no": 1,
    "name": "旭川市 イベントカレンダー",
    "url": "https://www.city.asahikawa.hokkaido.jp/event/event.html",
    "ok": true,
-   "chars": 53267
+   "chars": 50845
   },
   {
    "no": 2,
@@ -55,35 +55,35 @@
    "name": "大雪クリスタルホール",
    "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/",
    "ok": true,
-   "chars": 6468
+   "chars": 6395
   },
   {
    "no": 10,
    "name": "旭川経済新聞 ヘッドライン（自社記事）",
    "url": "https://asahikawa.keizai.biz/headline/archives/1/",
    "ok": true,
-   "chars": 14774
+   "chars": 14771
   },
   {
    "no": 11,
    "name": "asatan 新店",
    "url": "https://asatan.com/keyword/247",
    "ok": true,
-   "chars": 11668
+   "chars": 11653
   },
   {
    "no": 12,
    "name": "asatan イベント",
    "url": "https://asatan.com/event",
    "ok": true,
-   "chars": 11936
+   "chars": 11982
   },
   {
    "no": 13,
    "name": "ライナーウェブ イベント",
    "url": "https://liner.jp/event",
    "ok": true,
-   "chars": 2309
+   "chars": 2523
   },
   {
    "no": 14,
@@ -139,7 +139,7 @@
    "name": "リアルエコノミー（北海道経済のニュースサイト）",
    "url": "https://hre-net.com/",
    "ok": true,
-   "chars": 10927
+   "chars": 10925
   },
   {
    "no": 22,
@@ -160,7 +160,7 @@
    "name": "鷹栖町 イベントカレンダー",
    "url": "https://www.town.takasu.hokkaido.jp/calendar/",
    "ok": true,
-   "chars": 3814
+   "chars": 3666
   },
   {
    "no": 25,
@@ -174,7 +174,7 @@
    "name": "上川町 新着情報",
    "url": "https://www.town.hokkaido-kamikawa.lg.jp/news.html",
    "ok": true,
-   "chars": 14246
+   "chars": 14152
   },
   {
    "no": 27,
