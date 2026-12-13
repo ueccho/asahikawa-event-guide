@@ -50,7 +50,7 @@ English
  <https://www.aeonmall.com/facility/>
 EVENT
 イベント
-本日 2026/12/12 (土)
+本日 2026/12/13 (日)
 日付から選択
 絞り込み
 キッズ関連
@@ -61,14 +61,6 @@ EVENT
 本日開催中
 全6件
 該当する情報はありません
-開催中
-＼旅行の準備はおトクに、もっと楽しく！／HIS × 館内テナントコラボ「旅支度応援キャンペーン」開催中！
-2026/12/07 (月) - 
- <https://asahikawaekimae.aeonmall.jp/event/7277fd2c-d414-405a-b010-16ff9639c02c>
-開催中
-ミニクリスマスツリーワークショップ
-2026/12/11 (金) - 2026/12/13 (日)
- <https://asahikawaekimae.aeonmall.jp/event/bf427144-9f52-4ef0-bba3-90365c55b51c>
 開催中
 イオンモールのクリスマスアンバサダーにIMP.が就任！
 2026/11/27 (金) - 2026/12/25 (金)
@@ -82,16 +74,20 @@ EVENT
 2026/12/04 (金) - 2026/12/25 (金)
  <https://asahikawaekimae.aeonmall.jp/event/0c1f703b-cb93-4737-83f0-ac92515d89bf>
 開催中
+＼旅行の準備はおトクに、もっと楽しく！／HIS × 館内テナントコラボ「旅支度応援キャンペーン」開催中！
+2026/12/07 (月) - 
+ <https://asahikawaekimae.aeonmall.jp/event/7277fd2c-d414-405a-b010-16ff9639c02c>
+最終日
+ミニクリスマスツリーワークショップ
+2026/12/11 (金) - 2026/12/13 (日)
+ <https://asahikawaekimae.aeonmall.jp/event/bf427144-9f52-4ef0-bba3-90365c55b51c>
+開催中
 『ポケモン ＧＯ』イオンモール公式ルートが登場！
 毎日
  <https://asahikawaekimae.aeonmall.jp/event/ff55336c-ce77-436f-bef9-8368ffbfe822>
 もっと見る
 今後開催
 該当する情報はありません
-予告
-北海道自動運転セミナー
-2026/12/17 (木)
- <https://asahikawaekimae.aeonmall.jp/event/56207555-57b4-4768-a5fc-9bb712d0dc18>
 予告
 ミセスファッション プルモードフェア
 2026/12/15 (火) - 2026/12/18 (金)
@@ -100,6 +96,10 @@ EVENT
 飲酒運転根絶シンポジウム
 2026/12/16 (水)
  <https://asahikawaekimae.aeonmall.jp/event/cd32c268-69dc-4f70-b71c-b510e08f01a4>
+予告
+北海道自動運転セミナー
+2026/12/17 (木)
+ <https://asahikawaekimae.aeonmall.jp/event/56207555-57b4-4768-a5fc-9bb712d0dc18>
 予告
 ジェリーズポップコーン販売イベント
 2026/12/18 (金) - 2026/12/20 (日)
