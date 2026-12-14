@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T10:11:16+09:00",
+  "updated_at": "2026-12-14T10:12:31+09:00",
   "events": [
     {
       "id": "luck-rack-aeonwest-20261106",
@@ -71,6 +71,31 @@
       "source_url": "https://asatan.com/articles/11653",
       "source_name": "asatan 新店",
       "approved_at": "2026-12-10T15:48:28+09:00"
+    },
+    {
+      "id": "zeal-boxing-fitness-asahikawa-omachi-20261128",
+      "kind": "opening",
+      "title": "ZEAL BOXING FITNESS 旭川大町店",
+      "kind_label": "開店",
+      "categories": [
+        "opening"
+      ],
+      "start": "2026-11-28",
+      "end": "2026-12-28",
+      "open_date": "2026-11-28",
+      "date_label": "11/28（土）開店",
+      "date_text": "2026年11月28日",
+      "meta": "営業時間 要確認 ｜ 旭川市大町2条4丁目21-37 ｜ 要確認（体験会は12/28まで実施）",
+      "description": "トレーナーが一対一で教えるパーソナルボクシングフィットネスジム。打ち合いなしで初心者も始めやすく、道内2店目。",
+      "links": [
+        {
+          "label": "関連記事（リアルエコノミー） ↗",
+          "url": "https://hre-net.com/keizai/keizaisougou/96416/"
+        }
+      ],
+      "source_url": "https://hre-net.com/keizai/keizaisougou/96416/",
+      "source_name": "リアルエコノミー（北海道経済のニュースサイト）",
+      "approved_at": "2026-12-14T10:12:31+09:00"
     },
     {
       "id": "hakkadou-asahikawa-toyooka-20261201",
