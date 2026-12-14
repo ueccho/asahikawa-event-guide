@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T10:12:31+09:00",
+  "updated_at": "2026-12-14T10:47:12+09:00",
   "events": [
     {
       "id": "luck-rack-aeonwest-20261106",
@@ -790,6 +790,32 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf",
       "source_name": "大雪クリスタルホール",
       "approved_at": "2026-12-06T16:41:43+09:00"
+    },
+    {
+      "id": "higashikagura-nakai-christmas-concert-20261213",
+      "kind": "event",
+      "title": "中井智彦＆長濱司 クリスマス・おかえりコンサート",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "date_label": "12/13（日）",
+      "date_text": "2026年12月13日(日)",
+      "meta": "開場13:30／開演14:00 ｜ 東神楽町複合施設はなのわ文化ホール「花音」（東神楽町南1条西1丁目3-2） ｜ 大人3,000円・小中学生1,500円・未就学児無料",
+      "description": "ミュージカル俳優の中井智彦さんがピアニスト・キーボーディストとともに届けるクリスマスコンサート。ミュージカルナンバーなどを予定。",
+      "details": "前売り完売の場合、当日券なし。曲目は変更になる場合あり。主催は東神楽町。",
+      "links": [
+        {
+          "label": "関連記事（ライナーウェブ） ↗",
+          "url": "https://liner.jp/48426"
+        }
+      ],
+      "source_url": "https://liner.jp/48426",
+      "source_name": "ライナーウェブ イベント",
+      "area": "suburb",
+      "approved_at": "2026-12-14T10:47:12+09:00"
     },
     {
       "id": "toko-library-fuyu-no-ohanashikai-20261213",
