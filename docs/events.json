@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T10:05:58+09:00",
+  "updated_at": "2026-12-14T10:06:49+09:00",
   "events": [
     {
       "id": "luck-rack-aeonwest-20261106",
@@ -904,6 +904,36 @@
       "source_url": "https://asahikawaekimae.aeonmall.jp/event/dd893c95-b1ee-4466-a191-025ae8873486",
       "source_name": "イオンモール旭川駅前 イベント",
       "approved_at": "2026-12-10T11:29:34+09:00"
+    },
+    {
+      "id": "amanek-art-panel-20261219",
+      "kind": "event",
+      "title": "オリジナルアートパネルづくり（アマネク旭川）",
+      "categories": [
+        "event",
+        "family",
+        "art"
+      ],
+      "start": "2026-12-19",
+      "end": "2026-12-20",
+      "dates": [
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "date_label": "12/19（土）〜12/20（日）",
+      "date_text": "2026年12月19日（土）・20日（日）",
+      "meta": "13:00〜15:00の間 ｜ アマネク旭川 3階レストラン（旭川市1条通8丁目218） ｜ 500円（税込・材料費込）",
+      "description": "旭川の家具づくりで出る木の端材をコルクボードに組み合わせ、自分だけのアートパネルを作る体験。作品は持ち帰れる。所要30分〜1時間。",
+      "details": "各日定員10名程度。宿泊者以外も参加可。専用フォームかフロントで申込、空きがあれば当日参加も可。",
+      "links": [
+        {
+          "label": "プレスリリース（アマネク） ↗",
+          "url": "https://prtimes.jp/main/html/rd/p/000000068.000103982.html"
+        }
+      ],
+      "source_url": "https://prtimes.jp/main/html/rd/p/000000068.000103982.html",
+      "source_name": "PR TIMES「旭川」検索",
+      "approved_at": "2026-12-14T10:06:49+09:00"
     },
     {
       "id": "cocode-everzone-hiroki-live-20261219",
