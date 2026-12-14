@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T10:06:49+09:00",
+  "updated_at": "2026-12-14T10:11:16+09:00",
   "events": [
     {
       "id": "luck-rack-aeonwest-20261106",
@@ -934,6 +934,30 @@
       "source_url": "https://prtimes.jp/main/html/rd/p/000000068.000103982.html",
       "source_name": "PR TIMES「旭川」検索",
       "approved_at": "2026-12-14T10:06:49+09:00"
+    },
+    {
+      "id": "asahikawa-airport-christmas-festa-20261219",
+      "kind": "event",
+      "title": "Christmas Festa2026",
+      "categories": [
+        "event"
+      ],
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "date_label": "12/19（土）",
+      "date_text": "2026年12月19日(土)",
+      "meta": "10:00〜15:00｜旭川空港ターミナル（東神楽町東2線16号98番地）｜参加無料",
+      "description": "旭川空港ターミナルで開かれるクリスマスのお祭り。飲食・物販・音楽など。",
+      "links": [
+        {
+          "label": "関連記事（ライナーウェブ） ↗",
+          "url": "https://liner.jp/event/61642"
+        }
+      ],
+      "source_url": "https://liner.jp/event/61642",
+      "source_name": "ライナーウェブ イベント",
+      "area": "suburb",
+      "approved_at": "2026-12-14T10:11:16+09:00"
     },
     {
       "id": "cocode-everzone-hiroki-live-20261219",
