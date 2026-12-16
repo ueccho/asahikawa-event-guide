@@ -23,7 +23,7 @@ TOP
  <https://higashikawa-town.jp/portal/kurashi>
 東川らしさ
  <https://higashikawa-town.jp/portal/rashisa>
- 15
+ 16
 カレンダー
  <https://higashikawa-town.jp/portal/calendar/12>
  お問い合わせ
@@ -59,7 +59,7 @@ FOLLOW US!
  <https://higashikawa-town.jp/portal/kurashi>
 東川らしさ
  <https://higashikawa-town.jp/portal/rashisa>
- 15
+ 16
 カレンダー
  <https://higashikawa-town.jp/portal/calendar/12>
 INFORMATION
@@ -174,6 +174,9 @@ PICK UP
 暮らしのデザイン通信
 東川で暮らす人々が「織田コレクション」や「暮らしのデザイン」を知り、紐解き、理解を深めるための入口になることを目指す、町の定期刊行物です。
  <https://higashikawa-town.jp/portal/top/panel/197>
+選挙情報
+衆院選・参院選用
+ <https://higashikawa-town.jp/portal/top/panel/155>
 くらしにちょっと便利な東川町公式アプリ
 町の最新情報や防災情報など、
 くらしに必要な情報満載
