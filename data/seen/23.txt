@@ -23,7 +23,7 @@ TOP
  <https://higashikawa-town.jp/portal/kurashi>
 東川らしさ
  <https://higashikawa-town.jp/portal/rashisa>
- 17
+ 18
 カレンダー
  <https://higashikawa-town.jp/portal/calendar/12>
  お問い合わせ
@@ -59,11 +59,13 @@ FOLLOW US!
  <https://higashikawa-town.jp/portal/kurashi>
 東川らしさ
  <https://higashikawa-town.jp/portal/rashisa>
- 17
+ 18
 カレンダー
  <https://higashikawa-town.jp/portal/calendar/12>
 INFORMATION
  一覧ページ <https://higashikawa-town.jp/portal/top/information>
+ 26.12.17
+ 第６回「隈研吾 & 東川町」KAGUデザインコンペ 入選作品が決定しました <https://higashikawa-town.jp/portal/top/information/1931>
  26.12.14
  マイナンバーカードの交付・電子証明書の更新等にかかる窓口のお休みについて（12/29～1/5） <https://higashikawa-town.jp/portal/top/information/1926>
  26.12.14
@@ -72,8 +74,6 @@ INFORMATION
  旭岳ビジターセンター スノーシューレンタル料金改定のお知らせ <https://higashikawa-town.jp/portal/top/information/1923>
  26.12.9
  バードハウスワークショップ開催！ 「バードハウスを作ってみよう！」 <https://higashikawa-town.jp/portal/top/information/1922>
- 26.12.9
- 「ラトビア Art & Design コンテスト 2026」受賞作品が決定しました <https://higashikawa-town.jp/portal/top/information/1919>
 24.2.14
  24.2.14
  便利でお得なHUCアプリはこちらから！

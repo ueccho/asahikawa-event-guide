@@ -1,7 +1,7 @@
 旭川経済新聞 <https://asahikawa.keizai.biz/>
 Facebook <https://www.facebook.com/asahikawakeizai>
 Twitter <https://twitter.com/asahikawakeizai>
-1°C <https://asahikawa.keizai.biz/weather/>
+2°C <https://asahikawa.keizai.biz/weather/>
 食べる <https://asahikawa.keizai.biz/gourmet/archives/1/>
 見る・遊ぶ <https://asahikawa.keizai.biz/play/archives/1/>
 買う <https://asahikawa.keizai.biz/shopping/archives/1/>
@@ -74,36 +74,6 @@ Twitter <https://twitter.com/asahikawakeizai>
 紅葉残る旭川に雪化粧 白樺や池の水鳥に季節の移ろい
  <https://asahikawa.keizai.biz/headline/476/>
 もっと見る <https://asahikawa.keizai.biz/headline/archives/1/>
-見る・遊ぶ
-見る・遊ぶ
-旭川出身・熊川哲也さん総監督Kバレエの「くるみ割り人形」 旭川で凱旋公演
-旭川出身でK-BALLET TOKYO総監督の熊川哲也さんが演出・振り付けを手がける「熊川哲也 K-BALLET TOKYO Winter Tour 2026『くるみ割り人形』」旭川公演が12月7日、旭川市民文化会館（旭川市7条通9）大ホールで開かれる。
- <https://asahikawa.keizai.biz/headline/482/>
-見る・遊ぶ
-旭川で「いものこまつり」 いものこちゃん初公式ソング、スタンプラリーも
- <https://asahikawa.keizai.biz/headline/479/>
-見る・遊ぶ
-旭川で夫婦イラスト展「話鎔折衷」 スチームパンクと和風ファンタジー
- <https://asahikawa.keizai.biz/headline/478/>
-見る・遊ぶ
-旭川でプログラミングフェスタ 小学生9人を表彰、体験ブースに列
- <https://asahikawa.keizai.biz/headline/477/>
-もっと見る <https://asahikawa.keizai.biz/play/archives/1/>
-暮らす・働く
-暮らす・働く
-旭川で「ほんもの＆クリスマスヴィレッジ」 冬支度テーマに1500人来場
-「北海道ほんもの＆クリスマスヴィレッジ」が11月7日・8日、旭川市市民活動交流センター「CoCoDe」（旭川市宮前1条3）で開かれた。
- <https://asahikawa.keizai.biz/headline/480/>
-暮らす・働く
-紅葉残る旭川に雪化粧 白樺や池の水鳥に季節の移ろい
- <https://asahikawa.keizai.biz/headline/476/>
-暮らす・働く
-鷹栖町議会議場でドキュメンタリー映画上映会 畠山理仁さんトークライブも
- <https://asahikawa.keizai.biz/headline/471/>
-暮らす・働く
-旭川で「アートマルシェ」 規模を拡大し実演やワークショップも
- <https://asahikawa.keizai.biz/headline/465/>
-もっと見る <https://asahikawa.keizai.biz/life/archives/1/>
 食べる
 食べる
 旭川で「いものこまつり」 いものこちゃん初公式ソング、スタンプラリーも
@@ -118,9 +88,6 @@ Twitter <https://twitter.com/asahikawakeizai>
 食べる
 鷹栖町で「旭川クリエイターズマーケット」 作品販売やライブペイントなど
  <https://asahikawa.keizai.biz/headline/451/>
-食べる
-旭川で西洋ファンタジー体験アートカフェ「幻想雑貨店・ユンガーの研究室」
- <https://asahikawa.keizai.biz/headline/442/>
 もっと見る <https://asahikawa.keizai.biz/gourmet/archives/1/>
 学ぶ・知る
 学ぶ・知る
@@ -136,9 +103,6 @@ Twitter <https://twitter.com/asahikawakeizai>
 学ぶ・知る
 旭川で「消防キッズフェスタ」 消防の仕事体験に目を輝かせる子どもの姿
  <https://asahikawa.keizai.biz/headline/470/>
-学ぶ・知る
-旭川で「空フェス」 ドクターヘリや特殊車両展示、どうぶつの森コラボも
- <https://asahikawa.keizai.biz/headline/468/>
 もっと見る <https://asahikawa.keizai.biz/study/archives/1/>
 買う
 買う
@@ -158,17 +122,53 @@ Twitter <https://twitter.com/asahikawakeizai>
 旭川で「アートマルシェ」 規模を拡大し実演やワークショップも
  <https://asahikawa.keizai.biz/headline/465/>
 もっと見る <https://asahikawa.keizai.biz/shopping/archives/1/>
+暮らす・働く
+暮らす・働く
+旭川で「ほんもの＆クリスマスヴィレッジ」 冬支度テーマに1500人来場
+「北海道ほんもの＆クリスマスヴィレッジ」が11月7日・8日、旭川市市民活動交流センター「CoCoDe」（旭川市宮前1条3）で開かれた。
+ <https://asahikawa.keizai.biz/headline/480/>
+暮らす・働く
+紅葉残る旭川に雪化粧 白樺や池の水鳥に季節の移ろい
+ <https://asahikawa.keizai.biz/headline/476/>
+暮らす・働く
+鷹栖町議会議場でドキュメンタリー映画上映会 畠山理仁さんトークライブも
+ <https://asahikawa.keizai.biz/headline/471/>
+暮らす・働く
+旭川で「アートマルシェ」 規模を拡大し実演やワークショップも
+ <https://asahikawa.keizai.biz/headline/465/>
+暮らす・働く
+旭川で企画展「ワタシノハミガキ」 13組が「はみがき」テーマに多彩に表現
+ <https://asahikawa.keizai.biz/headline/445/>
+もっと見る <https://asahikawa.keizai.biz/life/archives/1/>
+見る・遊ぶ
+見る・遊ぶ
+旭川出身・熊川哲也さん総監督Kバレエの「くるみ割り人形」 旭川で凱旋公演
+旭川出身でK-BALLET TOKYO総監督の熊川哲也さんが演出・振り付けを手がける「熊川哲也 K-BALLET TOKYO Winter Tour 2026『くるみ割り人形』」旭川公演が12月7日、旭川市民文化会館（旭川市7条通9）大ホールで開かれる。
+ <https://asahikawa.keizai.biz/headline/482/>
+見る・遊ぶ
+旭川で「いものこまつり」 いものこちゃん初公式ソング、スタンプラリーも
+ <https://asahikawa.keizai.biz/headline/479/>
+見る・遊ぶ
+旭川で夫婦イラスト展「話鎔折衷」 スチームパンクと和風ファンタジー
+ <https://asahikawa.keizai.biz/headline/478/>
+見る・遊ぶ
+旭川でプログラミングフェスタ 小学生9人を表彰、体験ブースに列
+ <https://asahikawa.keizai.biz/headline/477/>
+見る・遊ぶ
+イオン旭川駅前で名探偵コナンのリアル脱出ゲーム 暴走バスから蘭を救出
+ <https://asahikawa.keizai.biz/headline/475/>
+もっと見る <https://asahikawa.keizai.biz/play/archives/1/>
 みん経トピックス
-高崎・榛名湖「花火とイルミ」打ち上げ花火・水中花火、イルミ20万球
-高崎前橋経済新聞 <http://takasaki.keizai.biz/headline/5375/>
-水巻町・麦の香りが「みずまろパン」販売 産官学連携で商品開発
-遠賀経済新聞 <http://onga.keizai.biz/headline/130/>
-飯南のスキー場で安全祈願祭 18日のオープンに向けて造雪機フル稼働
-雲南経済新聞 <http://unnan.keizai.biz/headline/531/>
-長浜に「山本山のおばあちゃん」 30季連続、渡来日を4人が的中
-長浜経済新聞 <http://nagahama.keizai.biz/headline/640/>
-木次線全線開業89周年 応援店制度始まる、割引や景品で乗車応援へ
-雲南経済新聞 <http://unnan.keizai.biz/headline/530/>
+熊谷・ラグビーロード清掃3年目 街とラグビーつなぐ
+熊谷経済新聞 <http://kumagaya.keizai.biz/headline/1925/>
+そごう千葉店で開店60周年企画 地域と連携した福袋9種類
+千葉経済新聞 <http://chiba.keizai.biz/headline/1647/>
+沼津・仲見世に「尚禾佳麻辣湯」 静岡県内初出店、具材を選んで量り売り
+沼津経済新聞 <http://izu.keizai.biz/headline/2661/>
+ヴァンフォーレ甲府サポーター、甲府駅南口バスターミナルを清掃
+甲府経済新聞 <http://kofu.keizai.biz/headline/635/>
+代官山T-SITEで年末年始イベント 全館で「ととのい」テーマに3企画
+シブヤ経済新聞 <http://www.shibukei.com/headline/20368/>
  <https://share.google/hjkBTr7dA0asWhfpa>
 アクセスランキング
 旭川出身・熊川哲也さん総監督Kバレエの「くるみ割り人形」 旭川で凱旋公演
@@ -177,10 +177,10 @@ Twitter <https://twitter.com/asahikawakeizai>
  <https://asahikawa.keizai.biz/headline/476/>
 旭川でプログラミングフェスタ 小学生9人を表彰、体験ブースに列
  <https://asahikawa.keizai.biz/headline/477/>
-旭川で「食べマルシェ」 北北海道の食が集結、一部は夜間営業も
- <https://asahikawa.keizai.biz/headline/464/>
 イオンモール旭川西に「ディズニーストア」 旭川初出店、北海道限定商品も
  <https://asahikawa.keizai.biz/headline/467/>
+旭川で「食べマルシェ」 北北海道の食が集結、一部は夜間営業も
+ <https://asahikawa.keizai.biz/headline/464/>
 もっと見る <https://asahikawa.keizai.biz/access/>
 フォトフラッシュ
 旭川出身・K-BALLET TOKYO総監督で「K-BALLET TOKYO Winter Tour 2026『くるみ割り人形』」の演出・振り付けを手がける熊川哲也さん
@@ -197,16 +197,16 @@ Twitter <https://twitter.com/asahikawakeizai>
  <https://asahikawa.keizai.biz/photoflash/1305/>
 もっと見る <https://asahikawa.keizai.biz/photoflash/archives/1/>
 ワールドフォトニュース
-喜ぶ鹿島イレブン Ｊリーグ
- <https://asahikawa.keizai.biz/gpnews/1779963/>
-塩谷育代氏が新会長就任へ 女子ゴルフ
- <https://asahikawa.keizai.biz/gpnews/1779962/>
-ＤｅＮＡ尾形は４６００万円 プロ野球
- <https://asahikawa.keizai.biz/gpnews/1779964/>
-拉致問題啓発の条例成立
- <https://asahikawa.keizai.biz/gpnews/1779961/>
-小沢系５議員、年内新党へ
- <https://asahikawa.keizai.biz/gpnews/1779960/>
+新幹線追加購入で調印式
+ <https://asahikawa.keizai.biz/gpnews/1779996/>
+隊員ら逮捕受け、臨時会見
+ <https://asahikawa.keizai.biz/gpnews/1779993/>
+高機能バイクの販売強化
+ <https://asahikawa.keizai.biz/gpnews/1779992/>
+立命大、関学大が練習公開
+ <https://asahikawa.keizai.biz/gpnews/1779991/>
+小泉防衛相「１０月にも報告」
+ <https://asahikawa.keizai.biz/gpnews/1779994/>
 もっと見る <https://asahikawa.keizai.biz/gpnews/archives/1/>
 みんなの経済新聞ネットワーク <https://minkei.net/>
 エリア一覧
