@@ -1,7 +1,7 @@
 旭川経済新聞 <https://asahikawa.keizai.biz/>
 Facebook <https://www.facebook.com/asahikawakeizai>
 Twitter <https://twitter.com/asahikawakeizai>
-2°C <https://asahikawa.keizai.biz/weather/>
+-5°C <https://asahikawa.keizai.biz/weather/>
 食べる <https://asahikawa.keizai.biz/gourmet/archives/1/>
 見る・遊ぶ <https://asahikawa.keizai.biz/play/archives/1/>
 買う <https://asahikawa.keizai.biz/shopping/archives/1/>
@@ -74,21 +74,6 @@ Twitter <https://twitter.com/asahikawakeizai>
 紅葉残る旭川に雪化粧 白樺や池の水鳥に季節の移ろい
  <https://asahikawa.keizai.biz/headline/476/>
 もっと見る <https://asahikawa.keizai.biz/headline/archives/1/>
-食べる
-食べる
-旭川で「いものこまつり」 いものこちゃん初公式ソング、スタンプラリーも
-市民活動団体「旭川いものこ学会」は11月14日、買物公園応援キャラクター「いものこちゃん」のイベント「いものこまつり2026」を「a.s.h.アトリウム」（旭川市1条通7＝買物公園）で開く。
- <https://asahikawa.keizai.biz/headline/479/>
-食べる
-旭川で「食べマルシェ」 北北海道の食が集結、一部は夜間営業も
- <https://asahikawa.keizai.biz/headline/464/>
-食べる
-旭川で企画展「『はみだ』す。」 自身の枠の外を表現 コラボメニューも
- <https://asahikawa.keizai.biz/headline/458/>
-食べる
-鷹栖町で「旭川クリエイターズマーケット」 作品販売やライブペイントなど
- <https://asahikawa.keizai.biz/headline/451/>
-もっと見る <https://asahikawa.keizai.biz/gourmet/archives/1/>
 学ぶ・知る
 学ぶ・知る
 旭川でプログラミングフェスタ 小学生9人を表彰、体験ブースに列
@@ -104,24 +89,21 @@ Twitter <https://twitter.com/asahikawakeizai>
 旭川で「消防キッズフェスタ」 消防の仕事体験に目を輝かせる子どもの姿
  <https://asahikawa.keizai.biz/headline/470/>
 もっと見る <https://asahikawa.keizai.biz/study/archives/1/>
-買う
-買う
-旭川で「ほんもの＆クリスマスヴィレッジ」 冬支度テーマに1500人来場
-「北海道ほんもの＆クリスマスヴィレッジ」が11月7日・8日、旭川市市民活動交流センター「CoCoDe」（旭川市宮前1条3）で開かれた。
- <https://asahikawa.keizai.biz/headline/480/>
-買う
+食べる
+食べる
 旭川で「いものこまつり」 いものこちゃん初公式ソング、スタンプラリーも
+市民活動団体「旭川いものこ学会」は11月14日、買物公園応援キャラクター「いものこちゃん」のイベント「いものこまつり2026」を「a.s.h.アトリウム」（旭川市1条通7＝買物公園）で開く。
  <https://asahikawa.keizai.biz/headline/479/>
-買う
-イオンモール旭川西に「ディズニーストア」 旭川初出店、北海道限定商品も
- <https://asahikawa.keizai.biz/headline/467/>
-買う
-旭川・高砂酒造で久住昌之さん・あべみちこさん二人展「クスミチコ展」
- <https://asahikawa.keizai.biz/headline/466/>
-買う
-旭川で「アートマルシェ」 規模を拡大し実演やワークショップも
- <https://asahikawa.keizai.biz/headline/465/>
-もっと見る <https://asahikawa.keizai.biz/shopping/archives/1/>
+食べる
+旭川で「食べマルシェ」 北北海道の食が集結、一部は夜間営業も
+ <https://asahikawa.keizai.biz/headline/464/>
+食べる
+旭川で企画展「『はみだ』す。」 自身の枠の外を表現 コラボメニューも
+ <https://asahikawa.keizai.biz/headline/458/>
+食べる
+鷹栖町で「旭川クリエイターズマーケット」 作品販売やライブペイントなど
+ <https://asahikawa.keizai.biz/headline/451/>
+もっと見る <https://asahikawa.keizai.biz/gourmet/archives/1/>
 暮らす・働く
 暮らす・働く
 旭川で「ほんもの＆クリスマスヴィレッジ」 冬支度テーマに1500人来場
@@ -140,6 +122,24 @@ Twitter <https://twitter.com/asahikawakeizai>
 旭川で企画展「ワタシノハミガキ」 13組が「はみがき」テーマに多彩に表現
  <https://asahikawa.keizai.biz/headline/445/>
 もっと見る <https://asahikawa.keizai.biz/life/archives/1/>
+買う
+買う
+旭川で「ほんもの＆クリスマスヴィレッジ」 冬支度テーマに1500人来場
+「北海道ほんもの＆クリスマスヴィレッジ」が11月7日・8日、旭川市市民活動交流センター「CoCoDe」（旭川市宮前1条3）で開かれた。
+ <https://asahikawa.keizai.biz/headline/480/>
+買う
+旭川で「いものこまつり」 いものこちゃん初公式ソング、スタンプラリーも
+ <https://asahikawa.keizai.biz/headline/479/>
+買う
+イオンモール旭川西に「ディズニーストア」 旭川初出店、北海道限定商品も
+ <https://asahikawa.keizai.biz/headline/467/>
+買う
+旭川・高砂酒造で久住昌之さん・あべみちこさん二人展「クスミチコ展」
+ <https://asahikawa.keizai.biz/headline/466/>
+買う
+旭川で「アートマルシェ」 規模を拡大し実演やワークショップも
+ <https://asahikawa.keizai.biz/headline/465/>
+もっと見る <https://asahikawa.keizai.biz/shopping/archives/1/>
 見る・遊ぶ
 見る・遊ぶ
 旭川出身・熊川哲也さん総監督Kバレエの「くるみ割り人形」 旭川で凱旋公演
@@ -159,16 +159,16 @@ Twitter <https://twitter.com/asahikawakeizai>
  <https://asahikawa.keizai.biz/headline/475/>
 もっと見る <https://asahikawa.keizai.biz/play/archives/1/>
 みん経トピックス
-熊谷・ラグビーロード清掃3年目 街とラグビーつなぐ
-熊谷経済新聞 <http://kumagaya.keizai.biz/headline/1925/>
-そごう千葉店で開店60周年企画 地域と連携した福袋9種類
-千葉経済新聞 <http://chiba.keizai.biz/headline/1647/>
-沼津・仲見世に「尚禾佳麻辣湯」 静岡県内初出店、具材を選んで量り売り
-沼津経済新聞 <http://izu.keizai.biz/headline/2661/>
-ヴァンフォーレ甲府サポーター、甲府駅南口バスターミナルを清掃
-甲府経済新聞 <http://kofu.keizai.biz/headline/635/>
-代官山T-SITEで年末年始イベント 全館で「ととのい」テーマに3企画
-シブヤ経済新聞 <http://www.shibukei.com/headline/20368/>
+大通り公園1〜3区の新名称「ODORI GARDEN」 2027年7月末に開園へ
+ヨコハマ経済新聞 <http://www.hamakei.com/headline/13364/>
+渋谷・美竹公園が来夏、再整備へ 管理者が議会で可決
+シブヤ経済新聞 <http://www.shibukei.com/headline/20371/>
+本庄に宮崎県延岡市発祥の辛麺専門店「桝元」 埼玉県内2店舗目
+本庄経済新聞 <http://honjo.keizai.biz/headline/1043/>
+渋谷に「Kankyo Records」キオスク アンビエント中心の音源など
+シブヤ経済新聞 <http://www.shibukei.com/headline/20370/>
+木更津で「房総麺祭り」 関東各地のラーメン店集結、1万6000人来場
+木更津経済新聞 <http://kisarazu.keizai.biz/headline/79/>
  <https://share.google/hjkBTr7dA0asWhfpa>
 アクセスランキング
 旭川出身・熊川哲也さん総監督Kバレエの「くるみ割り人形」 旭川で凱旋公演
@@ -197,16 +197,16 @@ Twitter <https://twitter.com/asahikawakeizai>
  <https://asahikawa.keizai.biz/photoflash/1305/>
 もっと見る <https://asahikawa.keizai.biz/photoflash/archives/1/>
 ワールドフォトニュース
-新幹線追加購入で調印式
- <https://asahikawa.keizai.biz/gpnews/1779996/>
-隊員ら逮捕受け、臨時会見
- <https://asahikawa.keizai.biz/gpnews/1779993/>
-高機能バイクの販売強化
- <https://asahikawa.keizai.biz/gpnews/1779992/>
-立命大、関学大が練習公開
- <https://asahikawa.keizai.biz/gpnews/1779991/>
-小泉防衛相「１０月にも報告」
- <https://asahikawa.keizai.biz/gpnews/1779994/>
+高市首相、ガソリン１７５円に抑制
+ <https://asahikawa.keizai.biz/gpnews/1780021/>
+度会は６７００万円 プロ野球
+ <https://asahikawa.keizai.biz/gpnews/1780020/>
+非核三原則、政府の立場変更なし
+ <https://asahikawa.keizai.biz/gpnews/1780018/>
+利上げ、バブル期並みハイペース
+ <https://asahikawa.keizai.biz/gpnews/1780019/>
+ベア「１万５０００円以上」要求
+ <https://asahikawa.keizai.biz/gpnews/1780016/>
 もっと見る <https://asahikawa.keizai.biz/gpnews/archives/1/>
 みんなの経済新聞ネットワーク <https://minkei.net/>
 エリア一覧
