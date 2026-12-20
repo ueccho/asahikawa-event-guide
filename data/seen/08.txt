@@ -19,7 +19,7 @@ English <https://www.city.asahikawa.hokkaido.jp/foreign/d059268.html> ｜
 イベント申し込み
 イベント申し込み
 情報発信元 科学館
-最終更新日 2026年12月16日
+最終更新日 2026年12月20日
 ページID 072584
  <https://twitter.com/intent/tweet?text=%e3%82%a4%e3%83%99%e3%83%b3%e3%83%88%e7%94%b3%e3%81%97%e8%be%bc%e3%81%bf&url=https://www.city.asahikawa.hokkaido.jp/science/20/d072584.html>
  <https://www.facebook.com/sharer?quote=イベント申し込み&u=https://www.city.asahikawa.hokkaido.jp/science/20/d072584.html>
@@ -33,16 +33,6 @@ English <https://www.city.asahikawa.hokkaido.jp/foreign/d059268.html> ｜
  | 申込期間
  | 定員
  | 申込方法
- | たいけんラボ「スマートフォンを分解して、スマートフォンやリサイクルのことを学ぼう」 <https://www.city.asahikawa.hokkaido.jp/science/20/d073851.html#bunkai>
- | 12月19日（土曜日）
- | 11月1日～11月30日
- | 10組（抽選）
- | 受付終了
- | 天体を見る会「秋・冬の星と土星・天王星・海王星・月の観測」 <https://www.city.asahikawa.hokkaido.jp/science/20/d065072.html#tenmi>
- | 12月19日（土曜日）
- | 11月19日～12月9日
- | 50人（抽選）
- | 受付終了
  | 直前対策・高校入試に出る天文 <https://www.city.asahikawa.hokkaido.jp/science/20/d085127.html>
  ※受付期間延長しました
  | 12月25日（金曜日）
@@ -50,11 +40,10 @@ English <https://www.city.asahikawa.hokkaido.jp/foreign/d059268.html> ｜
  | 20人（先着）
  | Web申込 <https://logoform.jp/form/iLZf/siken20261225>
  | 冬休み天文教室「天体望遠鏡の製作」 <https://www.city.asahikawa.hokkaido.jp/science/20/d065076.html>
- ※残り1枠、先着で受付中（12/25まで）
  | 12月26日（土曜日）
  | 11月26日～12月16日
  | 10人（抽選）
- | Web申込 <https://logoform.jp/form/iLZf/huyuseisaku20261226>
+ | 受付終了
  | 地学体験学習「誕生石の標本づくりと鉱物の『色』」 <https://www.city.asahikawa.hokkaido.jp/science/20/d078611.html>
  | 12月27日（日曜日）
  | 11月28日～12月20日
@@ -96,6 +85,17 @@ English <https://www.city.asahikawa.hokkaido.jp/foreign/d059268.html> ｜
  | 12月1日～1月12日
  | 16人（抽選）
  | Web申込 <https://logoform.jp/f/bZOOU>
+ | たいけんラボ「静電ボールダンサーを作ろう 」 <https://www.city.asahikawa.hokkaido.jp/science/20/d073851.html#senden>
+ | 2月6日（土曜日）
+ | 12月25日～1月20日
+ | 各回8人（抽選）
+ 計3回開催
+ | Web申込 <http://logoform.jp/form/iLZf/1963365>
+ | キッズ電子工作「ワイドFMラジオを作ろう」 <https://www.city.asahikawa.hokkaido.jp/science/20/d065084.html>
+ | 2月7日（日曜日）
+ | 12月25日～1月20日
+ | 4人（抽選）
+ | Web申込 <http://logoform.jp/form/iLZf/1963837>
  | オープンラボ（テック・ラボ） <https://www.city.asahikawa.hokkaido.jp/science/06/d073852.html>
 ※初めての方は「テック・ラボ」 <https://www.city.asahikawa.hokkaido.jp/science/02/d073692.html>についてもご一読ください。
  | HPをご確認ください <https://www.city.asahikawa.hokkaido.jp/science/06/d073852.html>
@@ -122,9 +122,6 @@ English <https://www.city.asahikawa.hokkaido.jp/foreign/d059268.html> ｜
  | 54人
  | サイエンススタジオ <https://www.city.asahikawa.hokkaido.jp/event/category-07/p002416.html>
  | GWやお盆などに開催
- | なし
- | 『夢』の高専展覧会 <https://www.city.asahikawa.hokkaido.jp/science/20/[@@URL_PAGE82515@@]>
- | 11月7日（土曜日）午前9時30分から午後5時まで
  | なし
 実施事業の一覧
 科学館クラブ（実験、木工、電子、PC、生物、天文など） <https://www.city.asahikawa.hokkaido.jp/event/category-07/d065155.html>
