@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T22:34:18+09:00",
+  "updated_at": "2026-12-22T22:34:47+09:00",
   "events": [
     {
       "id": "luck-rack-aeonwest-20261106",
@@ -1324,6 +1324,30 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085098.html",
       "source_name": "旭川市 イベントカレンダー",
       "approved_at": "2026-12-10T11:31:55+09:00"
+    },
+    {
+      "id": "rakugo-kiyohiko-machinaka-bunkagoya-20261227",
+      "kind": "event",
+      "title": "林家きよ彦 独演会（落語三味）",
+      "categories": [
+        "event",
+        "art"
+      ],
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "date_label": "12/27（日）",
+      "date_text": "2026年12月27日(日)",
+      "meta": "13:30開演 ｜ まちなかぶんか小屋（旭川市7条通7丁目右10） ｜ 前売1,500円",
+      "description": "落語シリーズ「落語三味」の最終回。林家きよ彦さんの独演会が、まちなかぶんか小屋で開かれる。",
+      "links": [
+        {
+          "label": "関連記事（ライナーウェブ） ↗",
+          "url": "https://liner.jp/event/58523"
+        }
+      ],
+      "source_url": "https://liner.jp/event/58523",
+      "source_name": "ライナーウェブ イベント",
+      "approved_at": "2026-12-22T22:34:47+09:00"
     },
     {
       "id": "shin-asahikawa-kominkan-onaka-genki-kyoshitsu-20261228",
