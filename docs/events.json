@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T22:33:19+09:00",
+  "updated_at": "2026-12-22T22:34:18+09:00",
   "events": [
     {
       "id": "luck-rack-aeonwest-20261106",
@@ -1517,6 +1517,30 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d080800.html",
       "source_name": "旭川市 イベントカレンダー",
       "approved_at": "2026-12-10T11:31:57+09:00"
+    },
+    {
+      "id": "asahikawa-winter-jam-2027-20270109",
+      "kind": "event",
+      "title": "ASAHIKAWA WINTER JAM 2027",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2027-01-09",
+      "end": "2027-01-11",
+      "date_label": "1/9（土）〜1/11（月）",
+      "date_text": "2027年1月9日(土) 〜 11日(月)",
+      "meta": "10:00〜17:00 ｜ 旭川地場産業振興センター「道の駅あさひかわ」（旭川市神楽4条6丁目1-12） ｜ 要確認",
+      "description": "グルメと音楽を楽しめる3日間のイベント。主催はMagical Labo。詳しい内容は要確認。",
+      "links": [
+        {
+          "label": "関連記事（ライナーウェブ） ↗",
+          "url": "https://liner.jp/event/61872"
+        }
+      ],
+      "source_url": "https://liner.jp/event/61872",
+      "source_name": "ライナーウェブ イベント",
+      "approved_at": "2026-12-22T22:34:18+09:00"
     },
     {
       "id": "crystalhall-kanpangakki-daishuugo-20270109",
