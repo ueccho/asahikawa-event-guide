@@ -102,6 +102,17 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
   .c-a button{min-height:34px}
 }
 .note{font-size:12px;color:#666;margin:8px 2px}
+.hbtn{background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;margin-left:6px}
+#help{display:none;background:#fff;border-radius:10px;padding:6px 14px 10px;margin:0 0 12px;max-width:900px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+#help.on{display:block}
+#help h3{margin:10px 0 4px;font-size:14px}
+#help details{border-bottom:1px solid #eee;padding:8px 0}
+#help summary{cursor:pointer;font-weight:bold;font-size:14px}
+#help p,#help li{font-size:13px;color:#333;margin:6px 0}
+#help ul,#help ol{margin:4px 0 4px 18px;padding:0}
+#help code{background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:12px}
+#alert{display:none;background:#fde8e8;color:#8a1c1c;padding:10px 12px;border-radius:8px;margin:0 0 10px;font-size:13px;max-width:900px}
+#alert.on{display:block}
 </style>
 </head>
 <body>
@@ -109,7 +120,7 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
   <h1>イベントガイド 管理</h1>
   <p id="stat">読み込み中…</p>
   <button class="tlink" id="tokbtn">ボタン操作の合言葉</button>
-  <button class="rbtn" id="refbtn">更新</button> <span class="upd" id="upd"></span>
+  <button class="rbtn" id="refbtn">更新</button> <button class="hbtn" id="helpbtn">？ヘルプ</button> <span class="upd" id="upd"></span>
 </header>
 <main>
   <div class="tok" id="tok">
@@ -120,6 +131,79 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
     <input id="tokin" type="password" placeholder="github_pat_…" autocomplete="off">
     <button id="toksave">保存</button><button id="tokdel" style="background:#8a8f98">消す</button>
     <span id="tokmsg"></span>
+  </div>
+  <div id="alert"></div>
+  <div id="help">
+    <details open><summary>1. 毎日やること</summary>
+      <ol>
+        <li>「判断待ち」タブを開きます。古い表示に見えたら、上の「更新」を押します。</li>
+        <li>行をタップすると、日付・時間・会場・料金・説明文・リンク・元の記事が開きます。</li>
+        <li>載せるものは「掲載」。数分で、みん経の特集ページに自動で出ます。</li>
+        <li>載せないもの（対象外・重複・古い）は「見送り」。</li>
+        <li>載せる前に直したいときは「直す」。文章を直接書き換えるか、AIに指示（普通の文章でOK）します。直接書き換えは保存だけで、掲載はしません。「この指示で直して掲載」は、AIが直して、そのまま掲載します。</li>
+        <li>判断待ちが0件の日は、何もしなくて大丈夫です。</li>
+      </ol>
+      <p>掲載したあとで間違いに気づいたら、「掲載中」タブで「直す」か「取り下げ」。取り下げたものと見送ったものは「非掲載」タブにあり、「戻す」で復活できます（見送りは判断待ちに、取り下げは掲載に戻ります）。取得日・掲載日の見出しを押すと、日付順に並べ替えられます。</p>
+    </details>
+    <details><summary>2. この画面は自動で更新される？</summary>
+      <ul>
+        <li>開いた瞬間に最新を読み込みます。開きっぱなしの画面は自動では変わりません。「更新」を押すと、今すぐ最新になります（押さないと最大5分前のデータのことがあります）。</li>
+        <li>巡回は毎日自動で動きます（下の3番）。朝には新しい候補が入っているはずです。</li>
+        <li>みん経の特集ページは、掲載・取り下げ・修正のたびに自動で変わります。本文の貼り直しはいりません。</li>
+      </ul>
+    </details>
+    <details><summary>3. 巡回のしくみと、止まったとき</summary>
+      <ul>
+        <li>毎日、日本時間の0時ごろに巡回が動きます。予備として3時25分ごろにも予約があり、0時台が成功していれば何もしません。</li>
+        <li>巡回先のページを読み、前回から変わったところだけをAIに渡して、候補を作ります。候補はIssueになり、この画面の「判断待ち」に出ます。</li>
+        <li>GitHubの予約実行は、数時間遅れたり、まれに抜けたりします。</li>
+        <li>最後の巡回から30時間以上たつと、この画面の上に赤い帯が出ます。さらに、毎日9時と21時に見守りが動き、止まっていたらGitHubから「失敗」のメールが届きます。</li>
+        <li>止まったときは、GitHubのリポジトリ → Actions → 「収集」を開き、右の「Run workflow」を押すと、手で巡回を動かせます（GitHubにログインしておく必要があります）。</li>
+        <li>「巡回の状態」タブでは、どの巡回先が読めたか、読めなかったかが分かります。</li>
+      </ul>
+    </details>
+    <details><summary>4. トークン（Claudeの使用枠）は増える？</summary>
+      <ul>
+        <li>掲載中の件数が増えても、巡回の消費はほとんど増えません。巡回は、変わったページの分だけをAIに渡すからです。</li>
+        <li>AIが動くのは3か所だけです。①毎日の巡回 ②候補を掲載するとき ③「直す」でAIに頼んだとき。</li>
+        <li>この画面の表示、特集ページの表示、年のチェックは、AIを使いません。</li>
+        <li>消費が増えるのは、巡回先を増やしたとき、変わったページが多い日、AIへの「直す」をたくさん使ったときです。</li>
+        <li>使用枠の残りは、Claudeの使用状況の画面で見られます。</li>
+      </ul>
+    </details>
+    <details><summary>5. お金はどこにかかる？</summary>
+      <ul>
+        <li>今の設定では、Claudeの使用枠（Proプラン）を使うだけで、API課金はしていません。</li>
+        <li>GitHub（公開リポジトリのActions、この管理ページのGitHub Pages）は無料です。</li>
+        <li>みん経への掲載は、これまでと同じで、追加の費用はありません。</li>
+        <li>気になるときは、GitHubの Settings → Billing が0円であること、Claudeの使用状況の画面を見ます。</li>
+      </ul>
+    </details>
+    <details><summary>6. 年のチェックは、いつやる？</summary>
+      <ul>
+        <li>毎日はいりません。新しい候補は、巡回のときに年のルールと日付チェックが働いています。これは、すでに載っているものを、あとから確かめる道具です。</li>
+        <li>やるのは、巡回のやり方（<code>prompts/collect.md</code> や日付チェック）を変えたあと、そして年末年始の前（年またぎのズレが出やすいため）です。</li>
+        <li>やり方：GitHub → Actions → 「年のチェック（掲載中の全件）」→ Run workflow。終わったら、その実行のページの「Summary」に結果が出ます（GitHubへのログインが必要）。</li>
+        <li>見る順番：①「年が合わない疑い」（先に見る） ②「投稿日から見て年が合わない疑い（目安）」 ③「確認できなかったもの」。</li>
+        <li>確認できないものは、PDF、Instagram、日付が書いていないページです。出典を直接開いて、手で確かめます。</li>
+      </ul>
+    </details>
+    <details><summary>7. みん経の本文を貼り直すのは、いつ？</summary>
+      <ul>
+        <li>イベントの追加・取り下げ・修正では、貼り直しは不要です。データは自動で反映されます。</li>
+        <li>貼り直しが必要なのは、特集ページの見た目や仕組みを変えたとき（バッジ、コーナー、並び順など）だけです。</li>
+        <li>手順：リポジトリの <code>page/body.html</code> を開いて全文をコピーし、みん経の特集ページの本文ソースに貼り替えて保存します。見た目（CSS）も変えたときは、<code>page/style.css</code> も同じように貼り替えます。</li>
+        <li>変更パッチをもらったときは、「貼り直しが要るか」を毎回いっしょに聞いてください。</li>
+      </ul>
+    </details>
+    <details><summary>8. 困ったとき</summary>
+      <ul>
+        <li><b>ボタンが効かない・権限エラー：</b>「ボタン操作の合言葉」を作り直します。GitHubは、作成後に合言葉をもう一度見せてくれません。端末ごとに1つ作ります。権限は Issues・Actions・Contents の3つを Read and write にします。</li>
+        <li><b>判断待ちが増えない：</b>「巡回の状態」タブを見ます。「読めなかった」が多い、または最終巡回が古いときは、3番を見ます。</li>
+        <li><b>間違ったイベントが載った：</b>「掲載中」タブで「取り下げ」。日付や文面なら「直す」。</li>
+        <li><b>変更パッチをもらったとき：</b>Claude Codeに「~/Downloads/○○.patch を git am で当てて、push して」と頼みます。複数あるときは、指定された順に当てます。</li>
+      </ul>
+    </details>
   </div>
   <div class="tabs">
     <button id="tab-wait" class="on">判断待ち</button>
@@ -503,7 +587,7 @@ function renderSrc(){
 var patrol=null;
 function renderPat(){
   if(patrol===null) return '<div class="msg">読み込み中…</div>';
-  if(patrol===false) return '<div class="msg">巡回の記録がまだありません。<br>次の巡回（毎朝3時台）のあとに表示されます。</div>';
+  if(patrol===false) return '<div class="msg">巡回の記録がまだありません。<br>次の巡回（毎日0時台）のあとに表示されます。</div>';
   var src=patrol.sources||[], ng=src.filter(function(x){return !x.ok}), few=src.filter(function(x){return x.ok&&x.chars<300});
   var h='<div class="sum">最終巡回：'+esc(patrol.checked)+'<br>'+src.length+'か所のうち、読めた '+(src.length-ng.length-few.length)+'　／　読めたが中身が少ない '+few.length+'　／　読めなかった '+ng.length+'</div>';
   var order=ng.concat(few,src.filter(function(x){return x.ok&&x.chars>=300}));
@@ -514,10 +598,19 @@ function renderPat(){
   });
   return h+'</table><p class="note">「OK」は、ページを読み込めたという意味です。イベントがあったかどうかは別です。「少ない」は、読めたのに文字が300未満のページ（中身が表示されていない可能性）です。</p>';
 }
+function checkAlert(){
+  var el=document.getElementById('alert');
+  if(!patrol||!patrol.checked){el.className='';return}
+  var m=/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(patrol.checked); if(!m){el.className='';return}
+  var t=Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5]), h=(Date.now()-t)/3600000;
+  if(h<30){el.className='';return}
+  el.className='on';
+  el.innerHTML='<b>巡回が止まっているかもしれません。</b>最後の巡回は '+esc(patrol.checked)+'（約'+Math.floor(h)+'時間前）です。上の「？ヘルプ」の3番を見てください。';
+}
 function loadPatrol(){
   fetch('https://raw.githubusercontent.com/'+REPO+'/main/data/status.json?t='+tb())
     .then(function(r){if(!r.ok)throw 0;return r.json()})
-    .then(function(d){patrol=d;if(mode==='pat')show()})
+    .then(function(d){patrol=d;checkAlert();if(mode==='pat')show()})
     .catch(function(){patrol=false;if(mode==='pat')show()});
 }
 function show(){
@@ -544,6 +637,7 @@ document.getElementById('view').addEventListener('click',function(e){
   if(b.hasAttribute('data-id')){pubAct(b.getAttribute('data-id'),k,card);return}
   act(n,k,card);
 });
+document.getElementById('helpbtn').onclick=function(){var h=document.getElementById('help');h.className=h.className==='on'?'':'on'};
 document.getElementById('tab-wait').onclick=function(){mode='wait';show()};
 document.getElementById('tab-src').onclick=function(){mode='src';show()};
 document.getElementById('tab-pat').onclick=function(){mode='pat';show()};
