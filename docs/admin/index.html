@@ -158,7 +158,7 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
         <li>巡回先のページを読み、前回から変わったところだけをAIに渡して、候補を作ります。候補はIssueになり、この画面の「判断待ち」に出ます。</li>
         <li>GitHubの予約実行は、数時間遅れたり、まれに抜けたりします。</li>
         <li>最後の巡回から30時間以上たつと、この画面の上に赤い帯が出ます。さらに、毎日9時と21時に見守りが動き、止まっていたらGitHubから「失敗」のメールが届きます。</li>
-        <li>止まったときは、GitHubのリポジトリ → Actions → 「収集」を開き、右の「Run workflow」を押すと、手で巡回を動かせます（GitHubにログインしておく必要があります）。</li>
+        <li>止まったときや、今すぐ見たいときは、「巡回の状態」タブの「今すぐ巡回する」を押します。終わったら「更新」を押してください。</li>
         <li>「巡回の状態」タブでは、どの巡回先が読めたか、読めなかったかが分かります。</li>
       </ul>
     </details>
@@ -203,6 +203,29 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
         <li><b>間違ったイベントが載った：</b>「掲載中」タブで「取り下げ」。日付や文面なら「直す」。</li>
         <li><b>変更パッチをもらったとき：</b>Claude Codeに「~/Downloads/○○.patch を git am で当てて、push して」と頼みます。複数あるときは、指定された順に当てます。</li>
       </ul>
+    </details>
+    <details><summary>9. 巡回を決まった時刻に起こす設定（外の定時サービス）</summary>
+      <p>GitHubの予約は数時間遅れることがあります。外の無料サービス（cron-job.org）から、毎日0時ちょうどにGitHubへ「巡回を始めて」と合図すると、数秒で動き出します。設定は1回だけです。画面の名前が変わっていることがあるので、違うときは、近い名前のものを選んでください。</p>
+      <h3>A. 専用の合言葉を作る（GitHubにログインしたブラウザで）</h3>
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ここ</a>を開きます。</li>
+        <li>Token name に「巡回タイマー」と入れます。Expiration（期限）は、選べる一番長いものにします。</li>
+        <li>Repository access は「Only select repositories」にして、ueccho/asahikawa-event-guide だけを選びます。</li>
+        <li>Permissions → Repository permissions で、<b>Actions</b> だけを「Read and write」にします。ほかは触りません。</li>
+        <li>「Generate token」を押して、出てきた <code>github_pat_…</code> をコピーします（GitHubは、あとからもう一度は見せてくれません）。</li>
+      </ol>
+      <h3>B. cron-job.org に登録する</h3>
+      <ol>
+        <li><a href="https://cron-job.org" target="_blank" rel="noopener">cron-job.org</a> を開き、無料のアカウントを作ってログインします（メールの確認が要ります）。</li>
+        <li>設定（Settings）で、タイムゾーンを Asia/Tokyo にします。</li>
+        <li>「CREATE CRONJOB」を押します。Title は「イベントガイド巡回」。URL は次をそのまま貼ります。<br><code>https://api.github.com/repos/ueccho/asahikawa-event-guide/actions/workflows/collect.yml/dispatches</code></li>
+        <li>実行する時刻は「毎日 0時0分」にします。</li>
+        <li>「ADVANCED」を開き、Request method を <b>POST</b> にします。</li>
+        <li>Headers（ヘッダー）に3つ足します。<br><code>Authorization</code> : <code>Bearer </code>のあとにコピーした合言葉<br><code>Accept</code> : <code>application/vnd.github+json</code><br><code>Content-Type</code> : <code>application/json</code></li>
+        <li>Request body（本文）に、次をそのまま貼ります。<br><code>{"ref":"main","inputs":{"timer":"true"}}</code></li>
+        <li>保存します。「TEST RUN」があれば押して、成功（204）と出ればOKです。GitHubの Actions →「収集」に、新しい実行が出ます。</li>
+      </ol>
+      <p>注意：合言葉には、期限があります。切れると外からの起動は止まりますが、GitHubの予約は残っているので、巡回が止まるのではなく、遅れるだけになります。期限が近づいたら、Aを作り直して、cron-job.org の Authorization を差し替えてください。その日すでに巡回が成功していれば、外からの起動は何もしません。</p>
     </details>
   </div>
   <div class="tabs">
@@ -585,7 +608,9 @@ function renderSrc(){
 }
 
 var patrol=null;
-function renderPat(){
+function patBtn(){return '<div class="sum"><button class="rbtn" id="runnow" style="background:#1769c2;color:#fff;border:0">今すぐ巡回する</button> <span id="runmsg" class="note"></span></div>'}
+function renderPat(){return patBtn()+renderPat0()}
+function renderPat0(){
   if(patrol===null) return '<div class="msg">読み込み中…</div>';
   if(patrol===false) return '<div class="msg">巡回の記録がまだありません。<br>次の巡回（毎日0時台）のあとに表示されます。</div>';
   var src=patrol.sources||[], ng=src.filter(function(x){return !x.ok}), few=src.filter(function(x){return x.ok&&x.chars<300});
@@ -636,6 +661,17 @@ document.getElementById('view').addEventListener('click',function(e){
     var ta=card.querySelector('.fix textarea');if(ta)ta.focus();return}
   if(b.hasAttribute('data-id')){pubAct(b.getAttribute('data-id'),k,card);return}
   act(n,k,card);
+});
+document.getElementById('view').addEventListener('click',function(e){
+  var b=e.target.closest('#runnow'); if(!b) return;
+  var m=document.getElementById('runmsg');
+  if(!getTok()){m.textContent='先に「ボタン操作の合言葉」を保存してください。';return}
+  if(!window.confirm('今すぐ巡回を始めますか？（AIの使用枠を使います）')) return;
+  b.disabled=true; m.textContent='送っています…';
+  dispatch('collect.yml',{seed:'false',timer:'false'}).then(function(){
+    m.textContent='巡回を始めました。終わったら、上の「更新」を押してください（かかる時間は日によって違います）。';
+    setTimeout(function(){b.disabled=false},60000);
+  }).catch(function(er){m.textContent=er.message;b.disabled=false});
 });
 document.getElementById('helpbtn').onclick=function(){var h=document.getElementById('help');h.className=h.className==='on'?'':'on'};
 document.getElementById('tab-wait').onclick=function(){mode='wait';show()};

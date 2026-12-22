@@ -9,6 +9,9 @@ on:
       seed:
         description: "true にすると、AIを使わずに、いまのページを『読んだ』ことにして記録だけする"
         default: "false"
+      timer:
+        description: "外の定時サービスからの起動のときだけ true（その日すでに巡回が成功していたら何もしない）"
+        default: "false"
 
 permissions:
   contents: write
@@ -31,7 +34,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.timer }}" != "true" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           gh run list --workflow collect.yml --status success --limit 20 --json createdAt | python3 scripts/check_patrol.py guard
 
   collect:
