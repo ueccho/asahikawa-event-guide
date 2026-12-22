@@ -2,7 +2,8 @@ name: 収集（観測先を見に行って候補を作る）
 
 on:
   schedule:
-    - cron: "25 18 * * *"   # 日本時間 毎日3時25分ごろ（GitHub側で遅れることがある）
+    - cron: "7 15 * * *"    # 日本時間 毎日0時7分ごろ（本番。GitHub側で数時間遅れることがある）
+    - cron: "25 18 * * *"   # 日本時間 毎日3時25分ごろ（予備。0時台の分が成功していれば何もしない）
   workflow_dispatch:
     inputs:
       seed:
@@ -12,13 +13,30 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: read
 
 concurrency:
   group: guide-write
   cancel-in-progress: false
 
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.g.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gh run list --workflow collect.yml --status success --limit 20 --json createdAt | python3 scripts/check_patrol.py guard
+
   collect:
+    needs: guard
+    if: ${{ needs.guard.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

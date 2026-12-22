@@ -1,0 +1,22 @@
+name: 巡回の見守り（止まっていたら失敗で知らせる）
+
+on:
+  schedule:
+    - cron: "7 0 * * *"    # 日本時間 毎日9時7分ごろ
+    - cron: "7 12 * * *"   # 日本時間 毎日21時7分ごろ
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 最後に成功した巡回の時刻を調べる（30時間以上前なら失敗にして、GitHubの失敗メールで知らせる）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run list --workflow collect.yml --status success --limit 5 --json createdAt | python3 scripts/check_patrol.py watchdog
