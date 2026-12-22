@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T22:44:07+09:00",
+  "updated_at": "2026-12-22T22:44:51+09:00",
   "events": [
     {
       "id": "luck-rack-aeonwest-20261106",
@@ -1496,6 +1496,31 @@
       "approved_at": "2026-12-22T22:33:19+09:00"
     },
     {
+      "id": "tokko-library-nonohana-20270106",
+      "kind": "event",
+      "title": "「ののはな」さんのおたのしみ会（東光図書館）",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-06",
+      "end": "2027-01-06",
+      "date_label": "1/6（水）",
+      "date_text": "令和9年1月6日（水曜日）",
+      "meta": "10:30〜11:30 ｜ 旭川市東光図書館 読書集会室 ｜ 要確認",
+      "description": "絵本サークル「ののはな」による読み聞かせ、大型絵本、紙芝居、エプロンシアターと、紙コップひこうきの工作を楽しめます。",
+      "details": "申込不要、当日直接会場へ。",
+      "links": [
+        {
+          "label": "公式案内（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d080798.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d080798.html",
+      "source_name": "旭川市 イベントカレンダー（翌月分）",
+      "approved_at": "2026-12-22T22:44:49+09:00"
+    },
+    {
       "id": "higashikawa-birdhouse-workshop-20270107",
       "kind": "event",
       "title": "バードハウスを作ってみよう！",
@@ -1544,6 +1569,31 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085100.html",
       "source_name": "旭川市 イベントカレンダー（翌月分）",
       "approved_at": "2026-12-10T15:46:31+09:00"
+    },
+    {
+      "id": "tokko-library-fuyu-eigakai-20270107",
+      "kind": "event",
+      "title": "冬のこども映画会（東光図書館）",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-07",
+      "end": "2027-01-07",
+      "date_label": "1/7（木）",
+      "date_text": "令和9年1月7日（木曜日）",
+      "meta": "10:30〜11:30 ｜ 旭川市東光図書館 読書集会室 ｜ 要確認",
+      "description": "「うっかりペネロペ」「トムとジェリー」などを上映する、こども向けの映画会です。",
+      "details": "申込不要、当日直接会場へ。",
+      "links": [
+        {
+          "label": "公式案内（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d080799.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d080799.html",
+      "source_name": "旭川市 イベントカレンダー（翌月分）",
+      "approved_at": "2026-12-22T22:44:51+09:00"
     },
     {
       "id": "toko-library-keito-misanga-20270108",
