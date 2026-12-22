@@ -50,7 +50,7 @@ English
  <https://www.aeonmall.com/facility/>
 EVENT
 イベント
-本日 2026/12/20 (日)
+本日 2026/12/22 (火)
 日付から選択
 絞り込み
 キッズ関連
@@ -59,7 +59,7 @@ EVENT
 展示
 催事
 本日開催中
-全5件
+全6件
 該当する情報はありません
 開催中
 イオンモールのクリスマスアンバサダーにIMP.が就任！
@@ -78,6 +78,10 @@ EVENT
 2026/12/07 (月) - 
  <https://asahikawaekimae.aeonmall.jp/event/7277fd2c-d414-405a-b010-16ff9639c02c>
 開催中
+ミセスファッション プルモードフェア
+2026/12/22 (火) - 2026/12/24 (木)
+ <https://asahikawaekimae.aeonmall.jp/event/b1dadce7-77a4-407d-b16d-00b11261dc7e>
+開催中
 『ポケモン ＧＯ』イオンモール公式ルートが登場！
 毎日
  <https://asahikawaekimae.aeonmall.jp/event/ff55336c-ce77-436f-bef9-8368ffbfe822>
@@ -89,17 +93,9 @@ EVENT
 2027/01/03 (日) - 2027/01/04 (月)
  <https://asahikawaekimae.aeonmall.jp/event/81a12acc-ec91-46fa-b040-538dbc120612>
 予告
-ミセスファッション プルモードフェア
-2026/12/22 (火) - 2026/12/24 (木)
- <https://asahikawaekimae.aeonmall.jp/event/b1dadce7-77a4-407d-b16d-00b11261dc7e>
-予告
 イオンモールの正夢袋
 2027/01/01 (金) - 2027/01/11 (月)
  <https://asahikawaekimae.aeonmall.jp/event/d05f76fc-2bb2-43b7-ae79-36f745c73a86>
-予告
-2027新春 大抽選会
-2027/01/03 (日) - 2027/01/04 (月)
- <https://asahikawaekimae.aeonmall.jp/event/c4a6f6f4-367e-492a-9e13-2c4f36a61a58>
 予告
 冬の楽市楽座
 2027/01/07 (木) - 2027/01/12 (火)

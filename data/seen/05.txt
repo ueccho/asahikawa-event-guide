@@ -35,7 +35,8 @@ NEXT >> <https://www.kaimonokouen.com/event_calendar?d=2027/01>
  | 16 | 水 | | 
  | 17 | 木 | | 
  | 18 | 金 | | 
- | 19 | 土 | | 
+ | 19 | 土 | まちなかクリスマス「焚き火マーケット」 <https://www.kaimonokouen.com/event/8844> | 11：00～15：00
+7条通買物公園
  | 20 | 日 | | 
  | 21 | 月 | | 
  | 22 | 火 | | 
@@ -59,7 +60,7 @@ NEXT >> <https://www.kaimonokouen.com/event_calendar?d=2027/01>
  | 日 | 月 | 火 | 水 | 木 | 金 | 土 
  |   |   | 1 | 2 | 3 | 4 | 5
  | 6 | 7 | 8 | 9 | 10 | 11 | 12
- | 13 | 14 | 15 | 16 | 17 | 18 | 19
+ | 13 | 14 | 15 | 16 | 17 | 18 | 19 <https://www.kaimonokouen.com/event_list?d=2026/12/19>
  | 20 | 21 | 22 | 23 | 24 | 25 | 26
  | 27 | 28 | 29 | 30 | 31 |   |  
  <https://www.youtube.com/@%E6%97%AD%E5%B7%9D%E5%B9%B3%E5%92%8C%E9%80%9A%E5%95%86%E5%BA%97%E8%A1%97%E6%8C%AF%E8%88%88>
