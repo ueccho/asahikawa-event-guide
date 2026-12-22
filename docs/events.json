@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T22:36:49+09:00",
+  "updated_at": "2026-12-22T22:38:24+09:00",
   "events": [
     {
       "id": "luck-rack-aeonwest-20261106",
@@ -1084,6 +1084,33 @@
       "approved_at": "2026-12-07T10:52:29+09:00"
     },
     {
+      "id": "strawberry-choco-aeon-asahikawaekimae-20261219",
+      "kind": "event",
+      "title": "「Strawberry choco」期間限定販売（イオンモール旭川駅前）",
+      "categories": [
+        "event"
+      ],
+      "start": "2026-12-19",
+      "end": "2027-01-31",
+      "date_label": "12/19（土）〜1/31（日）",
+      "date_text": "2026年12月19日〜2027年1月31日",
+      "meta": "要確認（毎日売り切れ次第終了） ｜ 代官山Candyappleイオンモール旭川駅前店（旭川市宮下通7丁目2番5号） ｜ 要確認",
+      "description": "原宿発のストロベリーチョコ専門店が旭川に初登場。一番人気のダークチョコを中心に、苺飴やイチゴ大福も扱う期間限定販売です。",
+      "links": [
+        {
+          "label": "公式案内（Candyapple） ↗",
+          "url": "https://candy-apple.shop/"
+        },
+        {
+          "label": "プレスリリース（MARU） ↗",
+          "url": "https://prtimes.jp/main/html/rd/p/000000203.000046377.html"
+        }
+      ],
+      "source_url": "https://prtimes.jp/main/html/rd/p/000000203.000046377.html",
+      "source_name": "PR TIMES「旭川」検索",
+      "approved_at": "2026-12-22T22:38:22+09:00"
+    },
+    {
       "id": "voreas-hokkaido-yellowstars-20261219",
       "kind": "event",
       "title": "ヴォレアス北海道 vs 北海道イエロースターズ",
@@ -1663,6 +1690,31 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085101.html",
       "source_name": "旭川市 イベントカレンダー（翌月分）",
       "approved_at": "2026-12-10T15:47:32+09:00"
+    },
+    {
+      "id": "chuo-library-chado-kyoshitsu-20270111",
+      "kind": "event",
+      "title": "冬休み小中高生ワクワク体験会「親子ではじめての茶道教室」",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-11",
+      "end": "2027-01-11",
+      "date_label": "1/11（月・祝）",
+      "date_text": "令和9年1月11日（月曜日）",
+      "meta": "10:30〜11:45 ｜ 旭川市中央図書館 2階視聴覚室（旭川市常磐公園） ｜ 要確認",
+      "description": "裏千家の先生から、お茶の点て方やいただき方を親子で学ぶ冬休みの体験会。対象は小学3年生〜高校生とその保護者で、親子計20名の先着順。",
+      "details": "申込は12/16(水)9:30から予約フォームで受付。定員は親子計20名（先着）。",
+      "links": [
+        {
+          "label": "公式案内（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-05/d084870.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-05/d084870.html",
+      "source_name": "旭川市 イベントカレンダー",
+      "approved_at": "2026-12-22T22:38:24+09:00"
     },
     {
       "id": "saipal-taiken-labo-3dprinter-20270116",
