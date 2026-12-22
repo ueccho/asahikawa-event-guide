@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T22:40:20+09:00",
+  "updated_at": "2026-12-22T22:41:41+09:00",
   "events": [
     {
       "id": "luck-rack-aeonwest-20261106",
@@ -2061,6 +2061,31 @@
       "source_url": "https://fav-hotels.com/hotels/lux/asahikawa/",
       "source_name": "FAV LUX 旭川公式サイト",
       "approved_at": "2026-12-10T15:46:33+09:00"
+    },
+    {
+      "id": "cypal-kids-radio-20270207",
+      "kind": "event",
+      "title": "キッズ電子工作「ワイドFMラジオを作ろう」",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-02-07",
+      "end": "2027-02-07",
+      "date_label": "2/7（日）",
+      "date_text": "2月7日（日曜日）",
+      "meta": "13:00〜16:00 ｜ 旭川市科学館サイパル 2階 電子工作室 ｜ 教材費3,500円",
+      "description": "はんだづけでキットを組み立て、スピーカー付きのワイドFMラジオを作る工作講座です。",
+      "details": "対象は小学4年生〜中学生。定員4人（抽選）。Web申込は12/25〜1/20。電話申込不可。",
+      "links": [
+        {
+          "label": "公式案内（旭川市科学館） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/science/20/d065084.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/science/20/d065084.html",
+      "source_name": "旭川市科学館サイパル イベント一覧",
+      "approved_at": "2026-12-22T22:41:41+09:00"
     }
   ]
 }
