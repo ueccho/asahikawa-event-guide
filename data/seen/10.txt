@@ -1,7 +1,7 @@
 旭川経済新聞 <https://asahikawa.keizai.biz/>
 Facebook <https://www.facebook.com/asahikawakeizai>
 Twitter <https://twitter.com/asahikawakeizai>
-0°C <https://asahikawa.keizai.biz/weather/>
+3°C <https://asahikawa.keizai.biz/weather/>
 食べる <https://asahikawa.keizai.biz/gourmet/archives/1/>
 見る・遊ぶ <https://asahikawa.keizai.biz/play/archives/1/>
 買う <https://asahikawa.keizai.biz/shopping/archives/1/>
@@ -74,36 +74,36 @@ Twitter <https://twitter.com/asahikawakeizai>
 紅葉残る旭川に雪化粧 白樺や池の水鳥に季節の移ろい
  <https://asahikawa.keizai.biz/headline/476/>
 もっと見る <https://asahikawa.keizai.biz/headline/archives/1/>
-食べる
-食べる
+見る・遊ぶ
+見る・遊ぶ
+旭川出身・熊川哲也さん総監督Kバレエの「くるみ割り人形」 旭川で凱旋公演
+旭川出身でK-BALLET TOKYO総監督の熊川哲也さんが演出・振り付けを手がける「熊川哲也 K-BALLET TOKYO Winter Tour 2026『くるみ割り人形』」旭川公演が12月7日、旭川市民文化会館（旭川市7条通9）大ホールで開かれる。
+ <https://asahikawa.keizai.biz/headline/482/>
+見る・遊ぶ
 旭川で「いものこまつり」 いものこちゃん初公式ソング、スタンプラリーも
-市民活動団体「旭川いものこ学会」は11月14日、買物公園応援キャラクター「いものこちゃん」のイベント「いものこまつり2026」を「a.s.h.アトリウム」（旭川市1条通7＝買物公園）で開く。
  <https://asahikawa.keizai.biz/headline/479/>
-食べる
-旭川で「食べマルシェ」 北北海道の食が集結、一部は夜間営業も
- <https://asahikawa.keizai.biz/headline/464/>
-食べる
-旭川で企画展「『はみだ』す。」 自身の枠の外を表現 コラボメニューも
- <https://asahikawa.keizai.biz/headline/458/>
-食べる
-鷹栖町で「旭川クリエイターズマーケット」 作品販売やライブペイントなど
- <https://asahikawa.keizai.biz/headline/451/>
-もっと見る <https://asahikawa.keizai.biz/gourmet/archives/1/>
-学ぶ・知る
-学ぶ・知る
+見る・遊ぶ
+旭川で夫婦イラスト展「話鎔折衷」 スチームパンクと和風ファンタジー
+ <https://asahikawa.keizai.biz/headline/478/>
+見る・遊ぶ
 旭川でプログラミングフェスタ 小学生9人を表彰、体験ブースに列
-「あさひかわプログラミングフェスタ2026」が10月31日、旭川地場産業振興センター（旭川市神楽4条6）の大展示場で開かれた。
  <https://asahikawa.keizai.biz/headline/477/>
-学ぶ・知る
-旭川で「プログラミングフェスタ」 小学生の作品表彰、デザイン部門も新設
- <https://asahikawa.keizai.biz/headline/474/>
-学ぶ・知る
+もっと見る <https://asahikawa.keizai.biz/play/archives/1/>
+暮らす・働く
+暮らす・働く
+旭川で「ほんもの＆クリスマスヴィレッジ」 冬支度テーマに1500人来場
+「北海道ほんもの＆クリスマスヴィレッジ」が11月7日・8日、旭川市市民活動交流センター「CoCoDe」（旭川市宮前1条3）で開かれた。
+ <https://asahikawa.keizai.biz/headline/480/>
+暮らす・働く
+紅葉残る旭川に雪化粧 白樺や池の水鳥に季節の移ろい
+ <https://asahikawa.keizai.biz/headline/476/>
+暮らす・働く
 鷹栖町議会議場でドキュメンタリー映画上映会 畠山理仁さんトークライブも
  <https://asahikawa.keizai.biz/headline/471/>
-学ぶ・知る
-旭川で「消防キッズフェスタ」 消防の仕事体験に目を輝かせる子どもの姿
- <https://asahikawa.keizai.biz/headline/470/>
-もっと見る <https://asahikawa.keizai.biz/study/archives/1/>
+暮らす・働く
+旭川で「アートマルシェ」 規模を拡大し実演やワークショップも
+ <https://asahikawa.keizai.biz/headline/465/>
+もっと見る <https://asahikawa.keizai.biz/life/archives/1/>
 買う
 買う
 旭川で「ほんもの＆クリスマスヴィレッジ」 冬支度テーマに1500人来場
@@ -122,53 +122,53 @@ Twitter <https://twitter.com/asahikawakeizai>
 旭川で「アートマルシェ」 規模を拡大し実演やワークショップも
  <https://asahikawa.keizai.biz/headline/465/>
 もっと見る <https://asahikawa.keizai.biz/shopping/archives/1/>
-暮らす・働く
-暮らす・働く
-旭川で「ほんもの＆クリスマスヴィレッジ」 冬支度テーマに1500人来場
-「北海道ほんもの＆クリスマスヴィレッジ」が11月7日・8日、旭川市市民活動交流センター「CoCoDe」（旭川市宮前1条3）で開かれた。
- <https://asahikawa.keizai.biz/headline/480/>
-暮らす・働く
-紅葉残る旭川に雪化粧 白樺や池の水鳥に季節の移ろい
- <https://asahikawa.keizai.biz/headline/476/>
-暮らす・働く
+食べる
+食べる
+旭川で「いものこまつり」 いものこちゃん初公式ソング、スタンプラリーも
+市民活動団体「旭川いものこ学会」は11月14日、買物公園応援キャラクター「いものこちゃん」のイベント「いものこまつり2026」を「a.s.h.アトリウム」（旭川市1条通7＝買物公園）で開く。
+ <https://asahikawa.keizai.biz/headline/479/>
+食べる
+旭川で「食べマルシェ」 北北海道の食が集結、一部は夜間営業も
+ <https://asahikawa.keizai.biz/headline/464/>
+食べる
+旭川で企画展「『はみだ』す。」 自身の枠の外を表現 コラボメニューも
+ <https://asahikawa.keizai.biz/headline/458/>
+食べる
+鷹栖町で「旭川クリエイターズマーケット」 作品販売やライブペイントなど
+ <https://asahikawa.keizai.biz/headline/451/>
+食べる
+旭川で西洋ファンタジー体験アートカフェ「幻想雑貨店・ユンガーの研究室」
+ <https://asahikawa.keizai.biz/headline/442/>
+もっと見る <https://asahikawa.keizai.biz/gourmet/archives/1/>
+学ぶ・知る
+学ぶ・知る
+旭川でプログラミングフェスタ 小学生9人を表彰、体験ブースに列
+「あさひかわプログラミングフェスタ2026」が10月31日、旭川地場産業振興センター（旭川市神楽4条6）の大展示場で開かれた。
+ <https://asahikawa.keizai.biz/headline/477/>
+学ぶ・知る
+旭川で「プログラミングフェスタ」 小学生の作品表彰、デザイン部門も新設
+ <https://asahikawa.keizai.biz/headline/474/>
+学ぶ・知る
 鷹栖町議会議場でドキュメンタリー映画上映会 畠山理仁さんトークライブも
  <https://asahikawa.keizai.biz/headline/471/>
-暮らす・働く
-旭川で「アートマルシェ」 規模を拡大し実演やワークショップも
- <https://asahikawa.keizai.biz/headline/465/>
-暮らす・働く
-旭川で企画展「ワタシノハミガキ」 13組が「はみがき」テーマに多彩に表現
- <https://asahikawa.keizai.biz/headline/445/>
-もっと見る <https://asahikawa.keizai.biz/life/archives/1/>
-見る・遊ぶ
-見る・遊ぶ
-旭川出身・熊川哲也さん総監督Kバレエの「くるみ割り人形」 旭川で凱旋公演
-旭川出身でK-BALLET TOKYO総監督の熊川哲也さんが演出・振り付けを手がける「熊川哲也 K-BALLET TOKYO Winter Tour 2026『くるみ割り人形』」旭川公演が12月7日、旭川市民文化会館（旭川市7条通9）大ホールで開かれる。
- <https://asahikawa.keizai.biz/headline/482/>
-見る・遊ぶ
-旭川で「いものこまつり」 いものこちゃん初公式ソング、スタンプラリーも
- <https://asahikawa.keizai.biz/headline/479/>
-見る・遊ぶ
-旭川で夫婦イラスト展「話鎔折衷」 スチームパンクと和風ファンタジー
- <https://asahikawa.keizai.biz/headline/478/>
-見る・遊ぶ
-旭川でプログラミングフェスタ 小学生9人を表彰、体験ブースに列
- <https://asahikawa.keizai.biz/headline/477/>
-見る・遊ぶ
-イオン旭川駅前で名探偵コナンのリアル脱出ゲーム 暴走バスから蘭を救出
- <https://asahikawa.keizai.biz/headline/475/>
-もっと見る <https://asahikawa.keizai.biz/play/archives/1/>
+学ぶ・知る
+旭川で「消防キッズフェスタ」 消防の仕事体験に目を輝かせる子どもの姿
+ <https://asahikawa.keizai.biz/headline/470/>
+学ぶ・知る
+旭川で「空フェス」 ドクターヘリや特殊車両展示、どうぶつの森コラボも
+ <https://asahikawa.keizai.biz/headline/468/>
+もっと見る <https://asahikawa.keizai.biz/study/archives/1/>
 みん経トピックス
-雲南のレストランでピアノコンサート 冬の自然とクリスマス音楽に浸かる
-雲南経済新聞 <http://unnan.keizai.biz/headline/537/>
-福津に「ネイル倉庫福岡」 ネットショップの出荷拠点を一般開放
-宗像経済新聞 <http://munakata.keizai.biz/headline/1247/>
-高崎芸術劇場「クリスマス無料演奏会」群馬交響楽団、アニメ主題歌など
-高崎前橋経済新聞 <http://takasaki.keizai.biz/headline/5379/>
-伊東・富戸の「伊豆シャボテン動物公園」でカピバラのゆず湯 30周年
-伊東経済新聞 <http://ito.keizai.biz/headline/144/>
-岡垣で吹奏楽コンサート 地元中学生と九州の演奏家が共演
-遠賀経済新聞 <http://onga.keizai.biz/headline/133/>
+恵比寿に朝食専門店「鯖のあさげ」 和食居酒屋 の営業時間外を活用
+シブヤ経済新聞 <http://www.shibukei.com/headline/20379/>
+和歌山市PRキャラ「わかおしっ」のアクリルスタンド、中和印刷紙器が商品化
+和歌山経済新聞 <http://wakayama.keizai.biz/headline/3204/>
+札幌千秋庵で新春菓子販売 えとの生菓子や口取り、菓子詰め合わせ福袋など
+札幌経済新聞 <http://sapporo.keizai.biz/headline/5326/>
+帝京高校サッカー部、2年ぶり36回目の全国選手権へ 板橋区役所で壮行会
+板橋経済新聞 <http://itabashi.keizai.biz/headline/1201/>
+神川・神泉でマルシェ「緑の森」 40店出店、若者のバンド演奏も
+本庄経済新聞 <http://honjo.keizai.biz/headline/1046/>
  <https://minkei.net/radio/>
 アクセスランキング
 旭川出身・熊川哲也さん総監督Kバレエの「くるみ割り人形」 旭川で凱旋公演
@@ -197,16 +197,16 @@ Twitter <https://twitter.com/asahikawakeizai>
  <https://asahikawa.keizai.biz/photoflash/1305/>
 もっと見る <https://asahikawa.keizai.biz/photoflash/archives/1/>
 ワールドフォトニュース
-ラムセス２世妻子のひつぎ発見
- <https://asahikawa.keizai.biz/gpnews/1780099/>
-国連、暫定総長にポラード次長
- <https://asahikawa.keizai.biz/gpnews/1780098/>
-鈴木彩艶、フル出場で貢献 サッカー
- <https://asahikawa.keizai.biz/gpnews/1780097/>
-蔵内氏、金銭授受を否定
- <https://asahikawa.keizai.biz/gpnews/1780096/>
-高市首相、牛乳消費喚起へ一役
- <https://asahikawa.keizai.biz/gpnews/1780095/>
+来年度予算案、１５０兆円超で調整
+ <https://asahikawa.keizai.biz/gpnews/1780127/>
+「ジュマンジ」ジャパンプレミア
+ <https://asahikawa.keizai.biz/gpnews/1780126/>
+「自由党」幹事長に小沢一郎氏
+ <https://asahikawa.keizai.biz/gpnews/1780125/>
+インフラ輸出、３０年に５０兆円
+ <https://asahikawa.keizai.biz/gpnews/1780124/>
+谷川萌々子、Ｗ杯「楽しみ」 サッカー
+ <https://asahikawa.keizai.biz/gpnews/1780123/>
 もっと見る <https://asahikawa.keizai.biz/gpnews/archives/1/>
 みんなの経済新聞ネットワーク <https://minkei.net/>
 エリア一覧
