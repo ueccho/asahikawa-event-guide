@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22 09:49",
+ "checked": "2026-12-23 03:06",
  "sources": [
   {
    "no": 1,
@@ -27,7 +27,7 @@
    "name": "旭川観光コンベンション協会",
    "url": "https://www.atca.jp/",
    "ok": true,
-   "chars": 8266
+   "chars": 8357
   },
   {
    "no": 5,
@@ -41,14 +41,14 @@
    "name": "旭山動物園 イベント一覧",
    "url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event.html",
    "ok": true,
-   "chars": 8116
+   "chars": 7580
   },
   {
    "no": 8,
    "name": "旭川市科学館サイパル イベント一覧",
    "url": "https://www.city.asahikawa.hokkaido.jp/science/20/d072584.html",
    "ok": true,
-   "chars": 9949
+   "chars": 9977
   },
   {
    "no": 9,
@@ -62,7 +62,7 @@
    "name": "旭川経済新聞 ヘッドライン（自社記事）",
    "url": "https://asahikawa.keizai.biz/headline/archives/1/",
    "ok": true,
-   "chars": 14760
+   "chars": 14785
   },
   {
    "no": 11,
@@ -83,14 +83,14 @@
    "name": "ライナーウェブ イベント",
    "url": "https://liner.jp/event",
    "ok": true,
-   "chars": 2459
+   "chars": 2302
   },
   {
    "no": 14,
    "name": "PR TIMES「旭川」検索",
    "url": "https://prtimes.jp/main/action.php?run=html&page=searchkey&search_word=%E6%97%AD%E5%B7%9D",
    "ok": true,
-   "chars": 10272
+   "chars": 10186
   },
   {
    "no": 15,
@@ -141,7 +141,7 @@
    "name": "リアルエコノミー（北海道経済のニュースサイト）",
    "url": "https://hre-net.com/",
    "ok": true,
-   "chars": 10876
+   "chars": 10827
   },
   {
    "no": 22,
@@ -163,7 +163,7 @@
    "name": "鷹栖町 イベントカレンダー",
    "url": "https://www.town.takasu.hokkaido.jp/calendar/",
    "ok": true,
-   "chars": 2459
+   "chars": 2449
   },
   {
    "no": 25,
