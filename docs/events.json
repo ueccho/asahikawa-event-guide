@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T00:50:38+09:00",
+  "updated_at": "2026-12-24T01:51:17+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -1798,6 +1798,31 @@
       "approved_at": "2026-12-10T11:31:53+09:00"
     },
     {
+      "id": "science-bismuth-crystal-20270109",
+      "kind": "event",
+      "title": "地学体験学習「ビスマス結晶づくり」",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "date_label": "1/9（土）",
+      "date_text": "令和9年1月9日（土）",
+      "meta": "(1)10:00〜11:30 (2)13:30〜15:00 ｜ 旭川市科学館 学習・研修室 ｜ 1人500円（要事前申込・各回10人抽選・12/31締切）",
+      "description": "金属ビスマスを溶かして固め、カラフルな結晶をつくって持ち帰る科学館の体験講座。午前・午後どちらか1回を選んで申し込む。",
+      "details": "小学生以上。小学生は保護者同伴。申込は12/19〜12/31に科学館ホームページのフォームから。",
+      "links": [
+        {
+          "label": "公式案内（旭川市科学館） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/science/20/d076130.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/science/20/d076130.html",
+      "source_name": "旭川市科学館サイパル イベント一覧",
+      "approved_at": "2026-12-24T01:51:15+09:00"
+    },
+    {
       "id": "nagayama-library-fuyuyasumi-otanoshimikai-20270110",
       "kind": "event",
       "title": "冬休みおたのしみ会（永山図書館）",
@@ -1873,6 +1898,31 @@
       "approved_at": "2026-12-22T22:44:07+09:00"
     },
     {
+      "id": "kagura-library-fuyu-kodomo-eigakai-20270116",
+      "kind": "event",
+      "title": "ふゆのこども映画会（神楽図書館）",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-16",
+      "end": "2027-01-16",
+      "date_label": "1/16（土）",
+      "date_text": "令和9年1月16日（土）",
+      "meta": "10:30開演 ｜ 神楽市民交流センター 木楽輪（神楽3条6丁目1番12号） ｜ 要確認",
+      "description": "冬休み向けのこども映画会。「げんきげんきノンタン」「トムとジェリー」「ふしぎ駄菓子屋銭天堂」を上映します。申込不要。",
+      "details": "申込不要。上映は11:30ごろまで。",
+      "links": [
+        {
+          "label": "公式案内（旭川市） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085233.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-06/d085233.html",
+      "source_name": "旭川市 イベントカレンダー（翌月分）",
+      "approved_at": "2026-12-24T01:51:17+09:00"
+    },
+    {
       "id": "saipal-taiken-labo-3dprinter-20270116",
       "kind": "event",
       "title": "たいけんラボ「3Dプリンターでネームタグ作り」",
@@ -1894,6 +1944,31 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/science/20/d073851.html",
       "source_name": "旭川市科学館サイパル",
       "approved_at": "2026-12-06T15:42:40+09:00"
+    },
+    {
+      "id": "sipal-tenmi-20270116",
+      "kind": "event",
+      "title": "天体を見る会「冬の星と土星・天王星・海王星・月の観測」",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-16",
+      "end": "2027-01-16",
+      "date_label": "1/16（土）",
+      "date_text": "1月16日（土曜日）",
+      "meta": "19:00〜20:30 ｜ 旭川市科学館サイパル（天文台・プラネタリウム） ｜ 無料（Web申込・抽選50人、12/17〜1/6）",
+      "description": "プラネタリウムで事前解説を聞いたあと、天文台の望遠鏡で冬の星や惑星、月を観察する観望会。悪天候時は解説のみ。",
+      "details": "中学生以下は保護者同伴。入館は南口玄関のみ。申込はWebフォームから。",
+      "links": [
+        {
+          "label": "公式案内（旭川市科学館サイパル） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/science/20/d065072.html"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/science/20/d065072.html",
+      "source_name": "旭川市科学館サイパル イベント一覧",
+      "approved_at": "2026-12-24T01:51:14+09:00"
     },
     {
       "id": "voreas-hokkaido-toray-shizuoka-20270116",
