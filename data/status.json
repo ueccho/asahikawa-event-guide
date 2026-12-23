@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23 03:06",
+ "checked": "2026-12-24 00:00",
  "sources": [
   {
    "no": 1,
@@ -62,35 +62,35 @@
    "name": "旭川経済新聞 ヘッドライン（自社記事）",
    "url": "https://asahikawa.keizai.biz/headline/archives/1/",
    "ok": true,
-   "chars": 14785
+   "chars": 14497
   },
   {
    "no": 11,
    "name": "asatan 新店",
    "url": "https://asatan.com/keyword/247",
    "ok": true,
-   "chars": 11686
+   "chars": 11675
   },
   {
    "no": 12,
    "name": "asatan イベント",
    "url": "https://asatan.com/event",
    "ok": true,
-   "chars": 11997
+   "chars": 11986
   },
   {
    "no": 13,
    "name": "ライナーウェブ イベント",
    "url": "https://liner.jp/event",
    "ok": true,
-   "chars": 2302
+   "chars": 2245
   },
   {
    "no": 14,
    "name": "PR TIMES「旭川」検索",
    "url": "https://prtimes.jp/main/action.php?run=html&page=searchkey&search_word=%E6%97%AD%E5%B7%9D",
    "ok": true,
-   "chars": 10186
+   "chars": 10138
   },
   {
    "no": 15,
@@ -141,7 +141,7 @@
    "name": "リアルエコノミー（北海道経済のニュースサイト）",
    "url": "https://hre-net.com/",
    "ok": true,
-   "chars": 10827
+   "chars": 10785
   },
   {
    "no": 22,
@@ -156,14 +156,14 @@
    "name": "東川町 トップページ（お知らせ・イベント）",
    "url": "https://higashikawa-town.jp/",
    "ok": true,
-   "chars": 7864
+   "chars": 7835
   },
   {
    "no": 24,
    "name": "鷹栖町 イベントカレンダー",
    "url": "https://www.town.takasu.hokkaido.jp/calendar/",
    "ok": true,
-   "chars": 2449
+   "chars": 2311
   },
   {
    "no": 25,
