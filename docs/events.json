@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T00:11:47+09:00",
+  "updated_at": "2026-12-24T00:15:18+09:00",
   "events": [
     {
       "id": "luck-rack-aeonwest-20261106",
@@ -1314,6 +1314,31 @@
         "image": "https://images.keizai.biz/asahikawa_keizai/headline/1798037255637455_photo.jpg",
         "url": "https://asahikawa.keizai.biz/headline/483/"
       }
+    },
+    {
+      "id": "atca-asahikawa-station-winter-rental-20261225",
+      "kind": "event",
+      "title": "旭川駅 冬季レンタルサービス（雪遊び・冬の体験用品の貸出）",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-25",
+      "end": "2027-03-31",
+      "date_label": "12/25（金）〜3/31（水）",
+      "date_text": "2026年12月25日（金）～2027年3月31日（水）",
+      "meta": "10:00〜16:00（歩くスキーの最終貸出は15:00） ｜ 旭川観光物産情報センター（JR旭川駅東コンコース） ｜ 料金は要確認",
+      "description": "旭川駅で雪遊びや冬の体験に使う用品を借りられるサービス。駅南口すぐの北彩都ガーデン周辺で、手ぶらで冬を楽しめる。",
+      "details": "12月31日〜1月2日は休止。イベントや大会などで貸し出さない日もある。本人確認書類の提示が必要。積雪状況により内容や期間が変わる場合あり。料金と貸出品はチラシで確認を。",
+      "links": [
+        {
+          "label": "公式案内（旭川観光コンベンション協会） ↗",
+          "url": "https://www.atca.jp/%e3%80%902026-27%e3%80%91%e6%97%ad%e5%b7%9d%e9%a7%85%e3%81%a7%e9%9b%aa%e9%81%8a%e3%81%b3%ef%bc%81%e5%86%ac%e5%ad%a3%e3%83%ac%e3%83%b3%e3%82%bf%e3%83%ab%e3%82%a2%e3%82%a4%e3%83%86%e3%83%a0%e8%b2%b8/"
+        }
+      ],
+      "source_url": "https://www.atca.jp/%e3%80%902026-27%e3%80%91%e6%97%ad%e5%b7%9d%e9%a7%85%e3%81%a7%e9%9b%aa%e9%81%8a%e3%81%b3%ef%bc%81%e5%86%ac%e5%ad%a3%e3%83%ac%e3%83%b3%e3%82%bf%e3%83%ab%e3%82%a2%e3%82%a4%e3%83%86%e3%83%a0%e8%b2%b8/",
+      "source_name": "旭川観光コンベンション協会",
+      "approved_at": "2026-12-24T00:15:18+09:00"
     },
     {
       "id": "cocode-kodomo-shokudo-20261226",
