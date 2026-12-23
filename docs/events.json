@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T22:44:51+09:00",
+  "updated_at": "2026-12-24T00:11:47+09:00",
   "events": [
     {
       "id": "luck-rack-aeonwest-20261106",
@@ -1280,6 +1280,40 @@
       "source_name": "鷹栖町 イベントカレンダー",
       "area": "suburb",
       "approved_at": "2026-12-07T01:07:32+09:00"
+    },
+    {
+      "id": "asahikawa-bunkakaikan-acag26-20261223",
+      "kind": "event",
+      "title": "若手公募展「ACAG'26」",
+      "categories": [
+        "event",
+        "art"
+      ],
+      "start": "2026-12-23",
+      "end": "2026-12-27",
+      "end_at": "2026-12-27T18:00:00+09:00",
+      "date_label": "12/23（水）〜27（日）",
+      "date_text": "12月 23日 ～ 27日",
+      "meta": "10:00〜19:00（最終日は18:00まで） ｜ 旭川市民文化会館 展示室（旭川市7条通9丁目） ｜ 無料",
+      "description": "高校生から39歳までの若手が出品する公募型の展示会。絵画や立体などの作品が並ぶ。",
+      "links": [
+        {
+          "label": "公式案内（旭川観光コンベンション協会） ↗",
+          "url": "https://www.atca.jp/info/conv_calender/"
+        },
+        {
+          "label": "関連記事（旭川経済新聞） ↗",
+          "url": "https://asahikawa.keizai.biz/headline/483/"
+        }
+      ],
+      "source_url": "https://asahikawa.keizai.biz/headline/483/",
+      "source_name": "旭川経済新聞 ヘッドライン（自社記事）",
+      "approved_at": "2026-12-24T00:11:47+09:00",
+      "news_card": {
+        "title": "旭川で若手の公募展「ACAG'26」　44人が絵画や立体など出展",
+        "image": "https://images.keizai.biz/asahikawa_keizai/headline/1798037255637455_photo.jpg",
+        "url": "https://asahikawa.keizai.biz/headline/483/"
+      }
     },
     {
       "id": "cocode-kodomo-shokudo-20261226",
