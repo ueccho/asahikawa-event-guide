@@ -134,6 +134,11 @@ sources:
     url: https://www.kamikawa.pref.hokkaido.lg.jp/category/d005/c013/
     note: 旭川市と上川管内で開かれるものだけ拾う。旭川市外は area を suburb にする。札幌など管外のものは入れない
 
+  - name: アットプレス（@Press）「旭川」検索
+    type: aggregator
+    url: https://www.atpress.ne.jp/news/search?q=%E6%97%AD%E5%B7%9D
+    note: 全国の発表が混ざる。対象地域で開かれるイベント・開店・期間限定ショップだけ拾う。出典はプレスリリースのURL
+
 # 外したもの
 # - イベンティア：AIの読み取りでページが開けなかった
 # - イベントバンク：一般公開の一覧ページがなく、データ提供は「イベント情報API配信」（要問い合わせ）
