@@ -1,19 +1,19 @@
 {
- "checked": "2026-12-25 00:00",
+ "checked": "2026-12-26 00:00",
  "sources": [
   {
    "no": 1,
    "name": "旭川市 イベントカレンダー",
    "url": "https://www.city.asahikawa.hokkaido.jp/event/event.html",
    "ok": true,
-   "chars": 49524
+   "chars": 49344
   },
   {
    "no": 2,
    "name": "旭川市 イベントカレンダー（翌月分）",
    "url": "https://www.city.asahikawa.hokkaido.jp/event/event202701.html",
    "ok": true,
-   "chars": 45365
+   "chars": 45005
   },
   {
    "no": 3,
@@ -48,7 +48,7 @@
    "name": "旭川市科学館サイパル イベント一覧",
    "url": "https://www.city.asahikawa.hokkaido.jp/science/20/d072584.html",
    "ok": true,
-   "chars": 9977
+   "chars": 9995
   },
   {
    "no": 9,
@@ -62,42 +62,42 @@
    "name": "旭川経済新聞 ヘッドライン（自社記事）",
    "url": "https://asahikawa.keizai.biz/headline/archives/1/",
    "ok": true,
-   "chars": 14500
+   "chars": 14546
   },
   {
    "no": 11,
    "name": "asatan 新店",
    "url": "https://asatan.com/keyword/247",
    "ok": true,
-   "chars": 11764
+   "chars": 11774
   },
   {
    "no": 12,
    "name": "asatan イベント",
    "url": "https://asatan.com/event",
    "ok": true,
-   "chars": 11988
+   "chars": 11998
   },
   {
    "no": 13,
    "name": "ライナーウェブ イベント",
    "url": "https://liner.jp/event",
    "ok": true,
-   "chars": 2208
+   "chars": 2330
   },
   {
    "no": 14,
    "name": "PR TIMES「旭川」検索",
    "url": "https://prtimes.jp/main/action.php?run=html&page=searchkey&search_word=%E6%97%AD%E5%B7%9D",
    "ok": true,
-   "chars": 10197
+   "chars": 10158
   },
   {
    "no": 15,
    "name": "HOKKAIDO LOVE!（北海道公式観光サイト）旭川・層雲峡エリア",
    "url": "https://www.visit-hokkaido.jp/event/index_1_2_11.html",
    "ok": true,
-   "chars": 9862
+   "chars": 9785
   },
   {
    "no": 16,
@@ -118,7 +118,7 @@
    "name": "イオンモール旭川駅前 イベント",
    "url": "https://asahikawaekimae.aeonmall.jp/event",
    "ok": true,
-   "chars": 3610
+   "chars": 3335
   },
   {
    "no": 19,
@@ -141,7 +141,7 @@
    "name": "リアルエコノミー（北海道経済のニュースサイト）",
    "url": "https://hre-net.com/",
    "ok": true,
-   "chars": 10686
+   "chars": 10725
   },
   {
    "no": 22,
@@ -149,35 +149,35 @@
    "url": "https://aeonasahikawashunko.com/news",
    "ok": false,
    "chars": 0,
-   "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
+   "error": "HTTP Error 503: Service Unavailable"
   },
   {
    "no": 23,
    "name": "東川町 トップページ（お知らせ・イベント）",
    "url": "https://higashikawa-town.jp/",
    "ok": true,
-   "chars": 7823
+   "chars": 7865
   },
   {
    "no": 24,
    "name": "鷹栖町 イベントカレンダー",
    "url": "https://www.town.takasu.hokkaido.jp/calendar/",
    "ok": true,
-   "chars": 2301
+   "chars": 2291
   },
   {
    "no": 25,
    "name": "東神楽町 イベント・催し",
    "url": "https://www.town.higashikagura.lg.jp/c3_kanko/event/",
    "ok": true,
-   "chars": 2959
+   "chars": 3148
   },
   {
    "no": 26,
    "name": "上川町 新着情報",
    "url": "https://www.town.hokkaido-kamikawa.lg.jp/news.html",
    "ok": true,
-   "chars": 14043
+   "chars": 14031
   },
   {
    "no": 27,
@@ -185,6 +185,13 @@
    "url": "https://www.kamikawa.pref.hokkaido.lg.jp/category/d005/c013/",
    "ok": true,
    "chars": 9124
+  },
+  {
+   "no": 28,
+   "name": "アットプレス（@Press）「旭川」検索",
+   "url": "https://www.atpress.ne.jp/news/search?q=%E6%97%AD%E5%B7%9D",
+   "ok": true,
+   "chars": 16494
   }
  ]
 }
