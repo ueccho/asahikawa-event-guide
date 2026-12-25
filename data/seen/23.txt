@@ -23,7 +23,7 @@ TOP
  <https://higashikawa-town.jp/portal/kurashi>
 東川らしさ
  <https://higashikawa-town.jp/portal/rashisa>
- 25
+ 26
 カレンダー
  <https://higashikawa-town.jp/portal/calendar/12>
  お問い合わせ
@@ -59,21 +59,21 @@ FOLLOW US!
  <https://higashikawa-town.jp/portal/kurashi>
 東川らしさ
  <https://higashikawa-town.jp/portal/rashisa>
- 25
+ 26
 カレンダー
  <https://higashikawa-town.jp/portal/calendar/12>
 INFORMATION
  一覧ページ <https://higashikawa-town.jp/portal/top/information>
- 26.12.23
- 町職員による不適切な会計処理について <https://higashikawa-town.jp/portal/top/information/1940>
- 26.12.22
- 令和９年「新春の集い」を行います <https://higashikawa-town.jp/portal/top/information/1934>
- 26.12.21
- 東川町会計年度任用職員（給食調理員）の募集について <https://higashikawa-town.jp/portal/top/information/1941>
- 26.12.21
- 年末年始の戸籍証明書の広域交付の一時停止について（12/29～12/30） <https://higashikawa-town.jp/portal/top/information/1932>
- 26.12.18
- 令和9年度 移住体験施設「大雪遊水ハウス」予約受付方法の変更について <https://higashikawa-town.jp/portal/top/information/1924>
+ 26.12.25
+ 東川町スポーツ・文化地域クラブの「新しいクラブ名」を募集します（1月31日まで） <https://higashikawa-town.jp/portal/top/information/1947>
+ 26.12.25
+ 1/17（日）天女ヶ原スノーシューツアー（旭岳ビジターセンター） <https://higashikawa-town.jp/portal/top/information/1946>
+ 26.12.25
+ 令和9年東川消防団出初式の開催について <https://higashikawa-town.jp/portal/top/information/1944>
+ 26.12.25
+ 令和８年度 くらしを守る緊急支援給付金 「お支払い予定日」のお知らせ <https://higashikawa-town.jp/portal/top/information/1942>
+ 26.12.25
+ 【３月19日】建築家 隈研吾氏ドキュメンタリー映画「粒子のダンス」上映会＆トークショーを開催！ <https://higashikawa-town.jp/portal/top/information/1933>
 24.2.14
  24.2.14
  便利でお得なHUCアプリはこちらから！
