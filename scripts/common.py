@@ -9,10 +9,10 @@ KNOWN = ROOT / "data" / "known.json"
 MARK_START = "<!-- event-json"
 MARK_END = "event-json -->"
 
-KINDS = {"event", "opening", "crowdfunding", "illumi", "program", "evergreen"}
+KINDS = {"event", "opening", "illumi", "program", "evergreen"}
 REQUIRED = ["id", "kind", "title", "categories", "start", "end", "date_label", "meta", "description", "links", "source_url"]
 CAT_NAMES = {"event": "イベント", "opening": "ニューオープン", "family": "子育て・親子",
-             "music": "音楽イベント", "art": "アート・展示", "crowd": "クラファン"}
+             "music": "音楽イベント", "art": "アート・展示"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 

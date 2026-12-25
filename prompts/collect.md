@@ -4,7 +4,7 @@
 1. `sources.yml` を読む。各観測先のページ全文は、あらかじめ `work/pages/` にテキストで保存してある（1ファイル＝1観測先。先頭に観測先名とURL）。**まず `work/pages/` のファイルをすべて Read で最後まで読む**。2回目以降は、前回までに読んだ行が省かれ、新しく出た行（と直前の行）だけが入っている。「前回から変わった部分はありません」とあるものは、その観測先は何もしなくてよい。type が file のもの（`work/cocode.ics` など）も Read で読む。各観測先の note にも従う。
    - `work/pages/` にファイルが無い観測先だけ WebFetch で見る。
    - 一覧に載っているイベントの詳細（時間・料金など）が必要なときは、ページ内の <URL> を WebFetch で開いてよい。
-2. 対象地域で開かれる、今日から60日以内のイベント・新店オープン・イルミネーション・クラウドファンディングを探す。
+2. 対象地域で開かれる、今日から60日以内のイベント・新店オープン・イルミネーションを探す。クラウドファンディングは対象外（入れない）。
    対象地域：旭川市、深川市、当麻町、愛別町、比布町、鷹栖町、美瑛町、東神楽町、東川町、上川町。これ以外の市町村のものは入れない。
 3. `data/known.json` と `docs/events.json` に既にあるもの（同じイベントID、同じ出典URL、または同じ名前で同じ開始日）は除く。
 4. 新しく見つけたものだけを `candidates/new.json` に JSON 配列で書く。1回あたり最大50件。観測先ごとの上限はない。50件を超えそうなときは、開催日が近いもの、一般の人が参加・観覧できるものを優先する。見つからなければ `[]` を書く。
@@ -41,16 +41,16 @@
 ```json
 {
   "id": "*英小文字・数字・ハイフンで一意に。例 kaimonokouen-winter-fes-20270131",
-  "kind": "*event | opening | crowdfunding | illumi | program",
+  "kind": "*event | opening | illumi | program",
   "title": "*イベント名",
   "kind_label": "openingのとき〈開店〉〈開店予定〉〈リニューアル〉など。他は省略",
-  "categories": ["*event / opening / family / music / art / crowd から該当するもの"],
+  "categories": ["*event / opening / family / music / art から該当するもの"],
   "start": "*YYYY-MM-DD",
   "end": "*YYYY-MM-DD（1日だけなら start と同じ）",
   "dates": ["期間中に休みがある場合だけ、開催日を全部 YYYY-MM-DD で"],
   "end_at": "終了時刻がわかる場合 YYYY-MM-DDTHH:MM:00+09:00",
   "open_date": "openingのとき開店日 YYYY-MM-DD",
-  "status": "openingで未開店なら 開店予定 / crowdfundingなら 募集中",
+  "status": "openingで未開店なら 開店予定",
   "date_label": "*一覧の左に出す日付。例 12/12（土） や 12/1（火）〜1/17（日）",
   "date_text": "*元のページに書いてある日付をそのまま写す（年があれば年ごと）。例 2026/1/10-1/11",
   "meta": "*時間 ｜ 会場（住所） ｜ 料金 を「 ｜ 」区切りで",
@@ -65,6 +65,6 @@
 }
 ```
 
-categories の目安：イベントは必ず event。子ども・親子向けなら family、音楽なら music、展示・アートなら art。opening は ["opening"]、crowdfunding は ["crowd"]。
+categories の目安：イベントは必ず event。子ども・親子向けなら family、音楽なら music、展示・アートなら art。opening は ["opening"]。
 
 最後に `candidates/new.json` 以外のファイルは変更しないこと。
