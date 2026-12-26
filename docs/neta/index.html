@@ -73,21 +73,26 @@ const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k
 const url=u=>/^https?:\/\//.test(u)?esc(u):"#";
 let tab="neta",cat="書ける",D=null,err="",note="",ask={},open={},ops=[];
 try{ops=JSON.parse(store.get(Q)||"[]")}catch{}
-const ST={pass:"passed",want:"want",back:"open"};
+const ST={pass:"passed",want:"want",back:"open",redo:"want",done:"done"};
 const gh=(p,o={})=>fetch(API+p,{cache:"no-store",...o,headers:{Authorization:"Bearer "+store.get(K),Accept:"application/vnd.github.raw+json","X-GitHub-Api-Version":"2022-11-28",...o.headers}});
-const file=async(n,d)=>{const r=await gh("/contents/data/"+n);if(r.status===404&&d!==undefined&&D!==null)return d;if(!r.ok)throw Object.assign(new Error(n),{code:r.status});return r.json()};
+const file=async(n,d)=>{const r=await gh("/contents/"+(n.includes("/")?n:"data/"+n));if(r.status===404&&d!==undefined&&D!==null)return d;if(!r.ok)throw Object.assign(new Error(n),{code:r.status});return r.json()};
 async function load(quiet){
   if(!store.get(K)){draw();return}
   try{
     const neta=await file("neta.json");D=D||{};
-    const [news,patrol,stats]=await Promise.all([file("news.json",[]),file("patrol.json",{sources:[]}),file("stats.json",[])]);
-    D={neta,news,patrol,stats};err="";
+    const [news,patrol,stats,drafts]=await Promise.all([file("news.json",[]),file("patrol.json",{sources:[]}),file("stats.json",[]),file("drafts/index.json",{})]);
+    D={neta,news,patrol,stats,drafts};err="";
     // もう書きこまれた操作は、待ちの列から外す
-    ops=ops.filter(o=>{const x=neta.find(y=>y.id===o.id);return x&&x.status!==ST[o.do]&&!(o.do==="back"&&x.status==="rest")});store.set(Q,JSON.stringify(ops));
+    ops=ops.filter(o=>{const x=neta.find(y=>y.id===o.id);return x&&(o.do==="redo"?x.redo!==o.t:x.status!==ST[o.do])&&!(o.do==="back"&&x.status==="rest")});store.set(Q,JSON.stringify(ops));
   }catch(e){if(!quiet)err=e.code===401?"合言葉が違うか、期限が切れています。":e.code===403||e.code===404?"この合言葉では、ネタ帳を開けません。合言葉を作るときに asahikawa-neta を選んだか、確かめてください。":"読みこめませんでした。電波の具合を見て、開き直してください。";if(!D||!D.neta)D=null}
   draw();
 }
 let timer=0,tries=0;
+async function word(id){
+  const g=D.drafts[id];note="Wordを取り出しています";draw();
+  try{const r=await gh("/contents/"+g.file);if(!r.ok)throw 0;const u=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})),a=document.createElement("a");a.href=u;a.download=g.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);note=""}
+  catch{note="Wordを取り出せませんでした。もう一度押してください。"}
+  draw()}
 async function send(){ // まだ書きこまれていない操作を全部まとめて送る（続けて押しても抜けない）
   if(!ops.length)return;
   note="";
@@ -99,7 +104,7 @@ async function send(){ // まだ書きこまれていない操作を全部まと
   draw();
 }
 let wait=0;
-function act(id,what,reason){ops=ops.filter(o=>o.id!==id);const x=D.neta.find(y=>y.id===id);if(x.status!==ST[what]||what!=="back")ops.push({id,do:what,...(reason?{reason}:{})});store.set(Q,JSON.stringify(ops));delete ask[id];draw();clearTimeout(wait);wait=setTimeout(send,1500)}
+function act(id,what,reason){ops=ops.filter(o=>o.id!==id);const x=D.neta.find(y=>y.id===id);if(what==="redo"||x.status!==ST[what])ops.push({id,do:what,...(reason?{reason}:{}),...(what==="redo"?{t:new Date().toISOString()}:{})});store.set(Q,JSON.stringify(ops));delete ask[id];draw();clearTimeout(wait);wait=setTimeout(send,1500)}
 const now=x=>{const o=ops.find(o=>o.id===x.id);return o?ST[o.do]:x.status};
 const md=d=>d?`${+d.slice(5,7)}月${+d.slice(8)}日`:"";
 const CAT=[["書ける","公式発表だけで記事になる"],["電話すれば書ける","足りない点や食い違いがある"],["電話で化ける","公式発表はないが、本当ならニュース"],["情報待ち","続報が出たら上の区分に上がる"]];
@@ -111,7 +116,7 @@ const sd=d=>d?`${+d.slice(5,7)}/${+d.slice(8)}`:"";
 function item(x){ // 1件1行：ボタン｜いつまで｜題と、足りないこと
   const s=now(x),id=esc(x.id),mi=x.mile,sheet=x.category==="電話で化ける",o=open[x.id]||ask[x.id];
   const a=s==="passed"?`<span>見送りました</span><button class="u" data-a="back" data-k="${id}">元に戻す</button>`
-    :s==="want"?`<span>${sheet?"シート":"ドラフト"}待ち</span><button class="u" data-a="back" data-k="${id}">取り消す</button>`
+    :s==="want"?`<span>作成へ</span><button class="u" data-a="back" data-k="${id}">取り消す</button>`
     :`${x.category==="情報待ち"?"<span></span>":`<button class="go" data-a="want" data-k="${id}">${sheet?"取材シート":"ドラフトにする"}</button>`}<button data-a="ask" data-k="${id}">見送る</button>`;
   const d=mi?`<b>${esc(mi.name)}</b> ${sd(mi.to)}まで`:x.publish_by&&x.publish_by>=today()?`${sd(x.publish_by)}まで`:"";
   const n=(x.related?"関係あり。":"")+(x.category==="書ける"?x.why:x.hint);
@@ -127,9 +132,16 @@ neta(){
   return (h||`<p>今はネタがありません。夜の自動の作業で増えます。</p>`)
    +(ps.length?`<section><h2>最近見送ったもの</h2>${ps.map(x=>`<article><h3>${esc(x.title)}</h3><p>${esc(x.reason||"理由なし")}</p><button class="lk" data-a="back" data-k="${esc(x.id)}">元に戻す</button></article>`).join("")}</section>`:"")
    +`<section><h2>夜の作業の記録</h2>${st.length?`<ul>${st.map(s=>`<li>${md(s.date)}：新しい見出し${s.new||0}件、調べた話${s.picked||0}件、次に回した話${s.later||0}件、約${s.yen}円</li>`).join("")}</ul>`:"<p>まだありません</p>"}${bad.length?`<p>読めなかったサイト：${esc(bad.join("、"))}</p>`:""}</section>`},
-draft(){const l=D.neta.filter(x=>now(x)==="want");return `<section><h2>ドラフト待ち（${l.length}件）</h2><p>原稿と取材シートを自動で作る部分は、まだできていません。選んだものがここにたまります</p>${l.map(item).join("")}</section>`},
+draft(){
+  const L=D.neta.filter(x=>now(x)==="want"),st=x=>{const g=D.drafts[x.id],o=ops.find(o=>o.id===x.id);return o?.do==="redo"||!g||(g.redo||null)!==(x.redo||null)?"make":g.state};
+  const row=(x,a,t,n)=>{const id=esc(x.id);return `<article class="r"><div class="l"><button class="t" data-a="open" data-k="${id}" aria-expanded="${!!open[x.id]}"><h3>${esc(t)}</h3><span class="n">${esc(n)}</span></button><div class="d">${x.mile?`<b>${esc(x.mile.name)}</b> ${sd(x.mile.to)}まで`:x.publish_by>=today()?`${sd(x.publish_by)}まで`:""}</div><div class="a">${a}</div></div>${open[x.id]?`<div class="x"><div class="b"><button data-a="done" data-k="${id}">記事にした</button><button data-a="redo" data-k="${id}">作り直す</button><button data-a="back" data-k="${id}">ネタ帳に戻す</button></div>${detail(x)}</div>`:""}</article>`};
+  const ok=L.filter(x=>st(x)==="ok"),ng=L.filter(x=>st(x)==="error"),mk=L.filter(x=>st(x)==="make");
+  return (ok.length?`<section><h2>できたドラフト（${ok.length}件）</h2>${ok.map(x=>{const g=D.drafts[x.id];return row(x,`<button class="go" data-a="word" data-k="${esc(x.id)}">Wordを開く</button><span></span>`,g.title,`本文${g.chars}字${g.notes?`、デスクからの注意${g.notes}件`:""}`)}).join("")}</section>`:"")
+   +(mk.length?`<section><h2>順番待ち・作っているもの（${mk.length}件）</h2><p>1本に数分かかります</p>${mk.map(x=>row(x,`<span>順番待ち</span><button class="u" data-a="back" data-k="${esc(x.id)}">取り消す</button>`,x.title,x.why)).join("")}</section>`:"")
+   +(ng.length?`<section><h2>作れなかったもの（${ng.length}件）</h2>${ng.map(x=>row(x,`<button data-a="redo" data-k="${esc(x.id)}">作り直す</button><span></span>`,x.title,D.drafts[x.id].error)).join("")}</section>`:"")
+   ||`<p>まだありません。ネタ帳で「ドラフトにする」を押すと、ここに出ます。</p>`},
 news(){return `<section><h2>新聞の見出し</h2><p>道新とあさひかわ新聞。新しい順</p>${D.news.map(n=>`<article><h3><a href="${url(n.u)}" target="_blank" rel="noopener noreferrer">${esc(n.t)}</a></h3><p class="s">${esc(n.src)}　${md(n.first)}</p></article>`).join("")||"<p>まだありません</p>"}</section>`},
-help(){return `<section><h2>使い方</h2><ul><li>毎晩1時すぎに、新しい話を自動で拾います。遅れることもあります</li><li>「ドラフトにする」を押すと、ドラフト待ちに入ります</li><li>「見送る」に理由を書くと、次からの選び方に使います</li><li>題を押すと、分かっていることと出典が出ます</li><li>書ける：公式発表だけで記事になる／電話すれば書ける：足りない点や食い違いがある／電話で化ける：公式発表はないが、本当ならニュース／情報待ち：続報が出たら上の区分に上がる</li><li>店の開店は、1カ月、2カ月、3カ月、半年、1年の節目の3週間前にもう一度出ます。載せられるのは節目の前後10日です</li><li>「分かっていること」はAIが拾ったものです。記事にする前に、出典を開いて確かめてください</li></ul><h2>合言葉</h2><p>この端末にだけ保存しています</p><div class="b"><button data-a="out">この端末から合言葉を消す</button></div></section>`},
+help(){return `<section><h2>使い方</h2><ul><li>毎晩1時すぎに、新しい話を自動で拾います。遅れることもあります</li><li>「ドラフトにする」を押すと、原稿と電話取材シートのWordを作ります。1本に数分かかり、Claudeの使用枠を使います</li><li>「見送る」に理由を書くと、次からの選び方に使います</li><li>題を押すと、分かっていることと出典が出ます</li><li>書ける：公式発表だけで記事になる／電話すれば書ける：足りない点や食い違いがある／電話で化ける：公式発表はないが、本当ならニュース／情報待ち：続報が出たら上の区分に上がる</li><li>店の開店は、1カ月、2カ月、3カ月、半年、1年の節目の3週間前にもう一度出ます。載せられるのは節目の前後10日です</li><li>「分かっていること」はAIが拾ったものです。記事にする前に、出典を開いて確かめてください</li></ul><h2>合言葉</h2><p>この端末にだけ保存しています</p><div class="b"><button data-a="out">この端末から合言葉を消す</button></div></section>`},
 key(){return `<section><h2>最初に1回だけ</h2><p>GitHubで作った合言葉を貼ってください。この端末にだけ保存します</p><form id="f"><label for="k">合言葉</label><input id="k" type="password" autocomplete="off" placeholder="github_pat_ で始まる文字"><div class="b"><button class="go">開く</button></div></form></section>`}};
 function draw(){
   const keep=document.activeElement?.id?.startsWith("r-")?[document.activeElement.id,document.activeElement.value]:null;
@@ -143,10 +155,13 @@ document.getElementById("help").addEventListener("click",()=>{tab="help";draw();
 m.addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("k").value.trim();if(v){store.set(K,v);err="";D=null;draw();load()}});
 m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const {a,k,c}=b.dataset;if(c){cat=c;draw();return}if(!a)return;
   if(a==="out"){store.del(K);D=null;err="";tab="neta";draw()}
+  else if(a==="word")word(k);
   else if(a==="open"){open[k]=!open[k];draw()}
   else if(a==="ask"){ask={[k]:1};draw();document.getElementById("r-"+k)?.focus()}
   else if(a==="no"){delete ask[k];draw()}
   else act(k,a,a==="pass"?document.getElementById("r-"+k)?.value.trim():"")});
+// 作っているドラフトがある間は、1分ごとに見に行く
+setInterval(()=>{if(D?.neta&&!document.hidden&&!ops.length&&D.neta.some(x=>x.status==="want"&&(D.drafts[x.id]?.redo||null)!==(x.redo||null)||x.status==="want"&&!D.drafts[x.id])&&!Object.keys(ask).length)load(true)},60000);
 draw();load().then(()=>{if(ops.length)send()});
 }
 </script>
