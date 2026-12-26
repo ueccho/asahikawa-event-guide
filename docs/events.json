@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T21:07:30+09:00",
+  "updated_at": "2026-12-26T21:07:59+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -1598,6 +1598,29 @@
       "source_url": "https://asahikawanishi-aeonmall.com/news/detail/3745",
       "source_name": "イオンモール旭川西 イベント・お知らせ",
       "approved_at": "2026-12-11T10:01:22+09:00"
+    },
+    {
+      "id": "feeeal-ramen-kikou-sapporo-ramen-house-20270105",
+      "kind": "event",
+      "title": "北海道ラーメン紀行「札幌ラーメンハウス」",
+      "categories": [
+        "event"
+      ],
+      "start": "2027-01-05",
+      "end": "2027-01-30",
+      "date_label": "1/5（火）〜30（土）",
+      "date_text": "2027年1月5日(火) 〜 30日(土)",
+      "meta": "時間要確認 ｜ Feeeal旭川（旭川市1条通8丁目） ｜ 料金要確認",
+      "description": "道内のラーメン店が入れ替わりで出店するフィール旭川の企画。1月は札幌ラーメンハウスが登場する。",
+      "links": [
+        {
+          "label": "関連記事（ライナーウェブ） ↗",
+          "url": "https://liner.jp/event/62171"
+        }
+      ],
+      "source_url": "https://liner.jp/event/62171",
+      "source_name": "ライナーウェブ イベント",
+      "approved_at": "2026-12-26T21:07:59+09:00"
     },
     {
       "id": "fuyuyasumi-backstage-tour-20270106",
