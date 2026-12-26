@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T17:58:48+09:00",
+  "updated_at": "2026-12-26T21:07:30+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -1476,6 +1476,57 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/event/category-02/d085207.html",
       "source_name": "旭川市 イベントカレンダー",
       "approved_at": "2026-12-10T11:31:00+09:00"
+    },
+    {
+      "id": "higashikagura-gokurakuji-joya-20261231",
+      "kind": "event",
+      "title": "大晦日、極楽寺で鐘をつこう",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2026-12-31",
+      "end": "2027-01-01",
+      "date_label": "12/31（木）〜1/1（金）",
+      "date_text": "2026年12月31日(木) 〜 2027年1月1日(金)",
+      "meta": "時間要確認 ｜ 法護院瑞祥山極楽寺（東神楽町13号南） ｜ 料金要確認",
+      "description": "年越しに、東神楽町の極楽寺で鐘をつくことができる催し。",
+      "links": [
+        {
+          "label": "関連記事（ライナーウェブ） ↗",
+          "url": "https://liner.jp/event/62173"
+        }
+      ],
+      "source_url": "https://liner.jp/event/62173",
+      "source_name": "ライナーウェブ イベント",
+      "area": "suburb",
+      "approved_at": "2026-12-26T21:07:29+09:00"
+    },
+    {
+      "id": "pippu-ski-kanshaday-20270101",
+      "kind": "event",
+      "title": "ぴっぷスキー場 スキー場感謝デー",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "date_label": "1/1（金）",
+      "date_text": "2027年1月1日(金)",
+      "meta": "時間要確認 ｜ ぴっぷスキー場（比布町北7線17号） ｜ 料金要確認",
+      "description": "元日にぴっぷスキー場で開かれる感謝デー。内容は事前に確認を。",
+      "details": "公式サイトでは元日の営業開始は10時と案内されている。感謝デーの案内は公式サイトで確認できていない。",
+      "links": [
+        {
+          "label": "関連記事（ライナーウェブ） ↗",
+          "url": "https://liner.jp/event/62177"
+        }
+      ],
+      "source_url": "https://liner.jp/event/62177",
+      "source_name": "ライナーウェブ イベント",
+      "area": "suburb",
+      "approved_at": "2026-12-26T21:07:30+09:00"
     },
     {
       "id": "aeon-asahikawanishi-shougatsu-engichi-20270102",
