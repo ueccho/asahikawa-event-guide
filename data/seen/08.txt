@@ -19,7 +19,7 @@ English <https://www.city.asahikawa.hokkaido.jp/foreign/d059268.html> ｜
 イベント申し込み
 イベント申し込み
 情報発信元 科学館
-最終更新日 2026年12月22日
+最終更新日 2026年12月26日
 ページID 072584
  <https://twitter.com/intent/tweet?text=%e3%82%a4%e3%83%99%e3%83%b3%e3%83%88%e7%94%b3%e3%81%97%e8%be%bc%e3%81%bf&url=https://www.city.asahikawa.hokkaido.jp/science/20/d072584.html>
  <https://www.facebook.com/sharer?quote=イベント申し込み&u=https://www.city.asahikawa.hokkaido.jp/science/20/d072584.html>
@@ -125,6 +125,9 @@ English <https://www.city.asahikawa.hokkaido.jp/foreign/d059268.html> ｜
  | サイエンススタジオ <https://www.city.asahikawa.hokkaido.jp/event/category-07/p002416.html>
  | GWやお盆などに開催
  | なし
+ | ふらっとワークショップ <https://www.city.asahikawa.hokkaido.jp/event/category-07/d082501.html>
+ | 開催内容によって異なります。詳細はこちらでご確認ください <https://www.city.asahikawa.hokkaido.jp/event/category-07/d082501.html>。
+ | 開催内容によって異なります
 実施事業の一覧
 科学館クラブ（実験、木工、電子、PC、生物、天文など） <https://www.city.asahikawa.hokkaido.jp/event/category-07/d065155.html>
 サイエンスイベント（サタデーサイエンスショー、科学館まつりなど） <https://www.city.asahikawa.hokkaido.jp/event/category-07/p002416.html>
