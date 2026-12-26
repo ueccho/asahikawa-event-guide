@@ -6,7 +6,7 @@
 
 <p class="keg-note">最終更新：<span class="keg-updated">読み込み中…</span>｜自社記事・主催者・会場の公式案内をもとに編集</p>
 
-<div aria-label="カテゴリー" class="keg-categories" role="group" hidden><button aria-pressed="true" data-category="all" type="button">すべて <span class="keg-count">0</span></button><button aria-pressed="false" data-category="opening" type="button">ニューオープン <span class="keg-count">0</span></button><button aria-pressed="false" data-category="family" type="button">子育て・親子 <span class="keg-count">0</span></button><button aria-pressed="false" data-category="music" type="button">音楽 <span class="keg-count">0</span></button><button aria-pressed="false" data-category="art" type="button">アート・展示 <span class="keg-count">0</span></button><a class="keg-illumi-jump" href="#keg-illumi" hidden>✨ イルミ ↓</a></div>
+<div aria-label="カテゴリー" class="keg-categories" role="group" hidden><button aria-pressed="true" data-category="all" type="button">すべて <span class="keg-count">0</span></button><button aria-pressed="false" data-category="opening" type="button">開店 <span class="keg-count">0</span></button><button aria-pressed="false" data-category="family" type="button">親子 <span class="keg-count">0</span></button><button aria-pressed="false" data-category="music" type="button">音楽 <span class="keg-count">0</span></button><button aria-pressed="false" data-category="art" type="button">アート・展示 <span class="keg-count">0</span></button><a class="keg-illumi-jump" href="#keg-illumi" hidden>✨ イルミ ↓</a></div>
 
 <div class="keg-bar" hidden>
 <div aria-label="開催時期" class="keg-filters" role="group"><button aria-pressed="false" data-view="today" type="button">今日</button><button aria-pressed="false" data-view="weekend" type="button">今週末</button><button aria-pressed="true" data-view="near" type="button">直近</button><button aria-pressed="false" data-view="all" type="button">今後すべて</button></div>
@@ -52,14 +52,14 @@
 <p class="keg-empty" hidden>この条件に該当する掲載情報はありません。別の時期・カテゴリーを選んでご覧ください。</p>
 
 <p class="keg-footer">旭川経済新聞のヘッドライン・フォトフラッシュで紹介した情報、編集部が指定した情報、編集部が承認した推薦情報を掲載しています。同じ催しが複数のカテゴリーに属する場合も、一覧では1件として表示します。<br>
-「今日」「今週末」「直近」は日本時間の閲覧日が基準です。直近は今日を含む30日間。終了日時が確認できる催しはその時刻まで、終了時刻が不明な催しは開催日まで表示します。連続講座は確認できた開催日のみを掲載し、定期開催のルールだけで次回日程を確定しません。開店済みの情報は開店日を含む45日間「最近オープン」に表示し、開催予定の件数と分けています。営業時間・受付状況・残席・料金・中止等は各公式案内でご確認ください。</p>
+「今日」「今週末」「直近」は日本時間の閲覧日が基準です。直近は今日を含む30日間。催しは、開催日（期間のあるものは最終日）が終わるまで表示します。連続講座は確認できた開催日のみを掲載し、定期開催のルールだけで次回日程を確定しません。開店済みの情報は開店日を含む45日間「最近オープン」に表示し、開催予定の件数と分けています。営業時間・受付状況・残席・料金・中止等は各公式案内でご確認ください。</p>
 </div>
 
 <script>
 (function(){
 var r=document.getElementById('asahikawa-event-guide');if(!r)return;
-var day=86400000,view='near',category='all',area='all',rows=[],illumis=[],programsCount=0,NEW_FROM='2026-12-07',
-names={all:'すべて',event:'イベント',opening:'ニューオープン',family:'子育て・親子',music:'音楽イベント',art:'アート・展示'},
+var day=86400000,view='near',category='all',area='all',rows=[],shownDay='',illumis=[],programsCount=0,NEW_FROM='2026-12-07',
+names={all:'すべて',event:'イベント',opening:'開店',family:'親子',music:'音楽',art:'アート・展示'},
 events=r.querySelector('.keg-events'),recent=r.querySelector('.keg-openings-list'),upcoming=r.querySelector('.keg-upcoming-openings-list'),
 evergreen=r.querySelector('.keg-evergreen-list');
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -70,10 +70,11 @@ function linksHtml(ls,cls,skip){var isN=function(l){return /^https?:\/\/asahikaw
 function newsCard(ev){var c=ev.news_card;if(!c||!/^https:\/\/asahikawa\.keizai\.biz\//.test(c.url||'')||!c.title||!/^https:\/\/images\.keizai\.biz\//.test(c.image||''))return '';return '<a class="keg-newscard" href="'+esc(c.url)+'" rel="noopener" target="_blank"><img alt="" loading="lazy" src="'+esc(c.image)+'"><span class="keg-newscard-body"><span class="keg-newscard-label">旭川経済新聞</span><span class="keg-newscard-title">'+esc(c.title)+'</span><span class="keg-newscard-btn">記事を読む →</span></span></a>';}
 function newBadge(ev){var a=ev.approved_at;if(!a)return '';var ms=Date.parse(a);if(!isFinite(ms))return '';if(iso(ms+9*3600000)<NEW_FROM)return '';return (Date.now()-ms<3*day)?'<span class="keg-badge keg-badge-new">新着</span>':'';}
 /* 印は Tabler Icons（MIT License, Copyright (c) 2020-2026 Paweł Kuna） */
-var ICONS={pin:'<path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0"/>',clock:'<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/>',yen:'<path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12h6"/><path d="M9 15h6"/><path d="M9 8l3 4.5"/><path d="M15 8l-3 4.5v4.5"/>'},
-TAGS={family:'親子',music:'音楽',art:'アート',opening:'新店'};
+var ICONS={pin:'<path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0"/>',clock:'<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/>',yen:'<path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12h6"/><path d="M9 15h6"/><path d="M9 8l3 4.5"/><path d="M15 8l-3 4.5v4.5"/>'};
 function item(k,name,t){return '<span class="keg-item">'+(k?'<svg class="keg-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="'+name+'">'+ICONS[k]+'</svg>':'')+'<span>'+esc(t)+'</span></span>';}
-function tagsHtml(ev){return (ev.categories||[]).map(function(c){return TAGS[c]&&!(c==='opening'&&ev.kind_label)?'<span class="keg-tag">'+TAGS[c]+'</span>':'';}).join('');}
+function tagsHtml(ev){return (ev.categories||[]).map(function(c){if(c==='event'||!names[c])return '';return '<button type="button" class="keg-tag" data-tag="'+c+'" title="'+names[c]+'で絞り込む">'+esc(c==='opening'&&ev.kind_label?ev.kind_label:names[c])+'</button>';}).join('');}
+/* 期間の終わりの日だけを囲む（かっこの中の「・」では区切らない） */
+function dateHtml(s){var br=function(t){return esc(t).replace(/\n/g,'<br>');},q=String(s==null?'':s).match(/^([\s\S]*[〜～・、])([^〜～・、（）]*(?:（[^）]*）[^〜～・、（）]*)?)$/);return q&&q[2].trim()?br(q[1])+'<span class="keg-end">'+br(q[2])+'</span>':br(s);}
 /* meta「時間｜会場（住所）｜料金」を分ける。3つに分かれないものは null（そのまま表示） */
 function splitMeta(ev){
   var p=String(ev.meta||'').split(/\s*[｜|]\s*/);if(p.length<3||!p[1].trim())return null;
@@ -97,8 +98,8 @@ function build(ev){
   var at={'data-categories':(ev.categories||['event']).join(' '),'data-start':ev.start,'data-end':ev.end,'data-dates':(ev.dates||[]).join(','),'data-end-at':ev.end_at,'data-open-date':ev.open_date,'data-status':ev.status,'data-kind':(ev.kind==='event'?'':ev.kind),'data-event-id':ev.id,'data-source-url':ev.source_url,'data-area':ev.area==='suburb'?'suburb':'city'};
   for(var k in at){if(at[k])d.setAttribute(k,at[k]);}
   d.id='ev-'+ev.id;var m=splitMeta(ev);
-  d.innerHTML='<div class="keg-date">'+esc(ev.date_label).replace(/\n/g,'<br>')+'</div><div>'+
-    '<h3 class="keg-title">'+(ev.kind_label?'<span class="keg-kind">'+esc(ev.kind_label)+'</span> ':'')+esc(ev.title)+tagsHtml(ev)+newBadge(ev)+'<span class="keg-badge keg-badge-end" hidden>もうすぐ終了</span></h3>'+
+  d.innerHTML='<div class="keg-date">'+dateHtml(ev.date_label)+'<span class="keg-badge keg-badge-end" hidden></span></div><div>'+
+    '<h3 class="keg-title">'+esc(ev.title)+tagsHtml(ev)+newBadge(ev)+'</h3>'+
     placeHtml(ev,m)+
     (ev.description?'<p class="keg-description">'+esc(ev.description)+'</p>':'')+
     newsCard(ev)+'<div class="keg-actions">'+linksHtml(ev.links,'',newsCard(ev)?ev.news_card.url:'')+'</div>'+
@@ -112,7 +113,7 @@ function buildDetails(ev){
   return d;
 }
 function show(){
-var now=Date.now(),today=iso(now+9*3600000),t=Date.parse(today+'T00:00:00Z'),dow=new Date(t).getUTCDay(),
+var now=Date.now(),today=shownDay=iso(now+9*3600000),t=Date.parse(today+'T00:00:00Z'),dow=new Date(t).getUTCDay(),
 sat=t+(dow===0?-1:6-dow)*day,a=t,b=t,label='',cutoff=iso(t-44*day);
 if(view==='weekend'){a=sat;b=sat+day;label=md(iso(a))+'（土）・'+md(iso(b))+'（日）';}
 else if(view==='all'){b=Date.parse('2099-12-31T00:00:00Z');label='今日から先の掲載日程';}
@@ -126,7 +127,7 @@ function areaOk(e){return area==='all'||e.getAttribute('data-area')===area;}
 r.querySelectorAll('.keg-group').forEach(function(g){g.parentNode.removeChild(g);});
 rows.forEach(function(e){
 var opening=e.getAttribute('data-open-date'),kind=e.getAttribute('data-kind'),cs=cats(e),until=e.getAttribute('data-end-at'),
-expired=until&&isFinite(Date.parse(until))&&Date.parse(until)<=now,ok=false,bucket=events;
+expired=until&&isFinite(Date.parse(until))&&iso(Date.parse(until)+9*3600000)<today,ok=false,bucket=events;
 if(opening){if(e.getAttribute('data-status')==='開店予定'||opening>today){ok=opening>=start&&opening<=end;bucket=upcoming;}else{ok=opening>=cutoff;bucket=recent;}}
 else if(kind==='evergreen'){ok=!expired;bucket=evergreen;}
 else{var ds=e.getAttribute('data-dates');ok=!expired&&(ds?ds.split(',').some(function(d){return d>=start&&d<=end;}):e.getAttribute('data-start')<=end&&e.getAttribute('data-end')>=start);}
@@ -134,7 +135,7 @@ bucket.appendChild(e);
 ok=ok&&areaOk(e);
 if(ok){counts.all++;cs.forEach(function(k){if(k in counts)counts[k]++;});}
 var selected=ok&&(category==='all'||cs.indexOf(category)!==-1);e.hidden=!selected;
-var eb=e.querySelector('.keg-badge-end');if(eb){var s0=e.getAttribute('data-start'),e0=e.getAttribute('data-end'),left=e0?Math.round((Date.parse(e0+'T00:00:00Z')-t)/day):-1;eb.hidden=!(!opening&&s0&&e0&&s0<e0&&s0<=today&&left>=0&&left<=3);}
+var eb=e.querySelector('.keg-badge-end');if(eb){var s0=e.getAttribute('data-start'),e0=e.getAttribute('data-end'),left=e0?Math.round((Date.parse(e0+'T00:00:00Z')-t)/day):-1;eb.hidden=!(!opening&&s0&&e0&&s0<e0&&s0<=today&&left>=0&&left<=3);eb.textContent=left===0?'今日まで':'もうすぐ終了';e.classList.toggle('keg-ending',!eb.hidden);}
 if(selected){if(bucket===recent)o++;else if(bucket===upcoming)u++;else if(bucket===evergreen)g++;else n++;}
 });
 if(view==='near'||view==='all'){var sun=t+((7-dow)%7)*day,lastG='';Array.prototype.forEach.call(events.querySelectorAll('.keg-row'),function(e){if(e.hidden)return;var d=nextDate(e),g=d<=today?'今日・開催中':d<=iso(sun)?'今週':d<=iso(sun+7*day)?'来週':'再来週以降';if(g!==lastG){var h=document.createElement('div');h.className='keg-group';h.textContent=g;events.insertBefore(h,e);lastG=g;}});}
@@ -169,10 +170,11 @@ function init(data){
   else r.querySelector('.keg-updated').textContent='—';
   r.querySelectorAll('button[data-view]').forEach(function(b){b.addEventListener('click',function(){view=b.getAttribute('data-view');show();});});
   r.querySelectorAll('button[data-category]').forEach(function(b){b.addEventListener('click',function(){category=b.getAttribute('data-category');show();});});
+  r.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button[data-tag]');if(!b)return;category=b.getAttribute('data-tag');show();r.querySelector('.keg-categories').scrollIntoView({block:'start'});});
   r.querySelectorAll('button[data-area]').forEach(function(b){b.addEventListener('click',function(){area=b.getAttribute('data-area');show();});});
   r.querySelector('.keg-areas').hidden=!list.some(function(ev){return ev.area==='suburb'&&(ev.end||'9999')>=today;});
   r.querySelector('.keg-bar').hidden=false;r.querySelector('.keg-categories').hidden=false;
-  show();setInterval(show,60000);
+  show();setInterval(function(){if(iso(Date.now()+9*3600000)!==shownDay)show();},60000);
 }
 var DEFAULT_SRC='https://raw.githubusercontent.com/ueccho/asahikawa-event-guide/main/docs/events.json';
 var src=r.getAttribute('data-src');if(!src||src.indexOf('ueccho')<0)src=DEFAULT_SRC;
