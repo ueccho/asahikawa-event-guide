@@ -96,7 +96,9 @@ def normalize(ev):
 
 def validate(ev):
     """問題点のリストを返す（空なら合格）"""
-    errs = [f"{k} がない" for k in REQUIRED if not ev.get(k)]
+    # 編集部が文章だけで追加したものは、出典のページがないことがある
+    optional = {"links", "source_url"} if ev.get("by_editor") else set()
+    errs = [f"{k} がない" for k in REQUIRED if not ev.get(k) and k not in optional]
     errs += check_year(ev)
     if ev.get("kind") and ev["kind"] not in KINDS:
         errs.append(f"kind が不正: {ev['kind']}")

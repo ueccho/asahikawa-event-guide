@@ -1,0 +1,69 @@
+name: 編集部の追加（管理ページの「＋追加」）
+run-name: 編集部の追加 ${{ inputs.rid }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "載せたいもののURL（なければ空）"
+        default: ""
+      text:
+        description: "載せたいものの文章（なければ空）"
+        default: ""
+      rid:
+        description: "管理ページが結果を見つけるための番号（手で動かすときは空でよい）"
+        default: ""
+
+permissions:
+  contents: read
+  issues: write
+
+# リポジトリには書き込まないので、巡回や掲載と同時に動いてよい（順番待ちで消えるのを防ぐため、concurrency は付けない）
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 渡された情報を読む
+        env:
+          ADD_URL: ${{ inputs.url }}
+          ADD_TEXT: ${{ inputs.text }}
+        run: python3 scripts/add_event.py prepare
+
+      - name: Claude Code を入れる
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: AIがデータに整える
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          claude -p "$(cat work/add/prompt.md)" \
+            --model sonnet \
+            --allowedTools "WebFetch,WebSearch,Read,Write,Edit" \
+            --max-turns 40
+          cat candidates/new.json
+
+      - name: 候補のIssueにする
+        id: add
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/add_event.py create
+
+      # 管理ページは、下のどのステップが動いたかを見て結果を出す（名前を変えるときは docs/admin/index.html も直す）
+      - name: "結果：もうあります"
+        if: steps.add.outputs.result == 'dup'
+        run: echo "同じものが、判断待ち・掲載中・非掲載のどこかにあります"
+      - name: "結果：終わっています"
+        if: steps.add.outputs.result == 'ended'
+        run: echo "終わった日付でした"
+      - name: "結果：読み取れません"
+        if: steps.add.outputs.result == 'none'
+        run: echo "日付などを読み取れませんでした"

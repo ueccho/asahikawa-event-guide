@@ -16,6 +16,8 @@ def search_url(q):
 
 def source_banner(ev):
     """Issueの一番上に出す、出典の確かさの1行（載せたページには出ない）"""
+    if ev.get("by_editor"):
+        return "✏️ 編集部の追加\n"
     lv = ev.get("source_level")
     if lv == "official":
         return "✅ 出典：公式サイト\n"
@@ -45,7 +47,7 @@ def issue_body(ev):
 {details}
 {links}
 
-出典：[{ev.get('source_name', '')}]({ev['source_url']})
+出典：{f"[{ev.get('source_name', '')}]({ev['source_url']})" if ev.get('source_url') else ev.get('source_name', '')}
 
 ---
 ✅ 載せる → 「Close as completed（完了として閉じる）」
@@ -99,7 +101,7 @@ def main():
     cands = load(ROOT / "candidates" / "new.json", [])
     if not isinstance(cands, list) or not cands:
         print("新しい候補なし")
-        return
+        return {"made": 0, "error": 0, "ended": 0, "dup": 0}
     known = load(KNOWN, {"ids": [], "urls": [], "keys": []})
     published = load(EVENTS, {"events": []})["events"]
     ids = set(known["ids"]) | {e["id"] for e in published}
@@ -115,28 +117,35 @@ def main():
 
     subprocess.run(["gh", "label", "create", LABEL, "--color", "1769c2", "--force"], capture_output=True)
     made = 0
+    count = {"error": 0, "ended": 0, "dup": 0}
     for ev in cands:
         normalize(ev)
         errs = validate(ev)
         if errs:
             print("スキップ（形式エラー）:", ev.get("title"), errs)
+            count["error"] += 1
             continue
         if ev["end"] < today:
             print("スキップ（終了済み）:", ev["title"])
+            count["ended"] += 1
             continue
         key = norm(ev["title"]) + ev["start"]
         if ev["id"] in ids or key in keys or any(similar(ev, o) for o in seen):
             print("スキップ（既出）:", ev["title"])
+            count["dup"] += 1
             continue
         title = f"{ev['date_label']}｜{ev['title']}".replace("\n", " ")
         gh("issue", "create", "--title", title[:200], "--label", LABEL, "--body-file", "-", input=issue_body(ev))
-        ids.add(ev["id"]); keys.add(key); urls.add(ev["source_url"])
+        ids.add(ev["id"]); keys.add(key)
+        if ev.get("source_url"):
+            urls.add(ev["source_url"])
         seen.append({"title": ev["title"], "start": ev["start"], "end": ev["end"]})
         made += 1
         print("Issue作成:", title)
     events_log = [o for o in seen if o not in [{"title": e["title"], "start": e["start"], "end": e["end"]} for e in published]]
     save(KNOWN, {"ids": sorted(ids), "urls": sorted(urls), "keys": sorted(keys), "events": events_log[-500:]})
     print(f"{made}件のIssueを作成")
+    return {"made": made, **count}
 
 
 if __name__ == "__main__":

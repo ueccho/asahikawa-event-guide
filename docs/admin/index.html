@@ -113,6 +113,14 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
 #help code{background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:12px}
 #alert{display:none;background:#fde8e8;color:#8a1c1c;padding:10px 12px;border-radius:8px;margin:0 0 10px;font-size:13px;max-width:900px}
 #alert.on{display:block}
+#add{display:none;background:#fff;border-radius:10px;padding:12px 14px;margin:0 0 12px;max-width:900px;box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:13px}
+#add.on{display:block}
+#add label{display:block;font-weight:bold;margin:8px 0 3px}
+#add input,#add textarea{width:100%;padding:9px;font-size:16px;border:1px solid #bbb;border-radius:8px;font-family:inherit}
+#add textarea{min-height:110px}
+#add button{margin-top:10px;padding:10px 22px;border:0;border-radius:8px;background:#1769c2;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
+#add button:disabled{opacity:.5}
+#addmsg{margin-top:8px;color:#333}
 </style>
 </head>
 <body>
@@ -120,7 +128,7 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
   <h1>イベントガイド 管理</h1>
   <p id="stat">読み込み中…</p>
   <button class="tlink" id="tokbtn">ボタン操作の合言葉</button>
-  <button class="rbtn" id="refbtn">更新</button> <button class="hbtn" id="helpbtn">？ヘルプ</button> <span class="upd" id="upd"></span>
+  <button class="rbtn" id="addbtn">＋追加</button> <button class="rbtn" id="refbtn">更新</button> <button class="hbtn" id="helpbtn">？ヘルプ</button> <span class="upd" id="upd"></span>
 </header>
 <main>
   <div class="tok" id="tok">
@@ -133,6 +141,16 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
     <span id="tokmsg"></span>
   </div>
   <div id="alert"></div>
+  <div id="add">
+    載せたいものを、URLか文章で入れてください（片方だけでOK）。AIが整えて「判断待ち」に入れます。
+    <label for="addurl">URL</label>
+    <input id="addurl" type="url" placeholder="https://…" autocomplete="off">
+    <label for="addtext">文章（SNSの投稿やチラシの文字など）</label>
+    <textarea id="addtext" maxlength="8000"></textarea>
+    <button id="addgo">追加する</button>
+    <div id="addmsg" aria-live="polite"></div>
+    <p class="note">入れた内容はGitHub上で公開されます。個人の連絡先など、公開しないものは入れないでください。</p>
+  </div>
   <div id="help">
     <details open><summary>1. 毎日やること</summary>
       <ol>
@@ -143,6 +161,7 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
         <li>載せる前に直したいときは「直す」。文章を直接書き換えるか、AIに指示（普通の文章でOK）します。直接書き換えは保存だけで、掲載はしません。「この指示で直して掲載」は、AIが直して、そのまま掲載します。</li>
         <li>判断待ちが0件の日は、何もしなくて大丈夫です。</li>
       </ol>
+      <p><b>自分で見つけたものを載せたいとき：</b>上の「＋追加」に、URLか文章を入れます。数分で「判断待ち」に入るので、中身を見て「掲載」を押します。SNSはAIが読めないことが多いので、URLと一緒に投稿の文も貼ってください。チラシは、スマホで写真の文字をコピーして貼れます。フォトフラッシュを出した直後にURLを入れれば、夜の巡回を待たずに載せられます。</p>
       <p>掲載したあとで間違いに気づいたら、「掲載中」タブで「直す」か「取り下げ」。取り下げたものと見送ったものは「非掲載」タブにあり、「戻す」で復活できます（見送りは判断待ちに、取り下げは掲載に戻ります）。取得日・掲載日の見出しを押すと、日付順に並べ替えられます。</p>
     </details>
     <details><summary>2. この画面は自動で更新される？</summary>
@@ -165,7 +184,7 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
     <details><summary>4. トークン（Claudeの使用枠）は増える？</summary>
       <ul>
         <li>掲載中の件数が増えても、巡回の消費はほとんど増えません。巡回は、変わったページの分だけをAIに渡すからです。</li>
-        <li>AIが動くのは3か所だけです。①毎日の巡回 ②候補を掲載するとき ③「直す」でAIに頼んだとき。</li>
+        <li>AIが動くのは4か所だけです。①毎日の巡回 ②候補を掲載するとき（コメントの指示があるときだけ） ③「直す」でAIに頼んだとき ④「＋追加」を使ったとき。</li>
         <li>この画面の表示、特集ページの表示、年のチェックは、AIを使いません。</li>
         <li>消費が増えるのは、巡回先を増やしたとき、変わったページが多い日、AIへの「直す」をたくさん使ったときです。</li>
         <li>使用枠の残りは、Claudeの使用状況の画面で見られます。</li>
@@ -673,6 +692,53 @@ document.getElementById('view').addEventListener('click',function(e){
     setTimeout(function(){b.disabled=false},60000);
   }).catch(function(er){m.textContent=er.message;b.disabled=false});
 });
+// 「＋追加」：入れたものを add.yml に渡し、終わるまで待って結果を出す
+function sameUrl(u){return String(u||'').trim().replace(/^https?:\/\//,'').replace(/[#].*$/,'').replace(/\/$/,'')}
+function findByUrl(u){
+  var k=sameUrl(u), has=function(e){return !!e&&(sameUrl(e.source_url)===k||(e.links||[]).some(function(l){return sameUrl(l.url)===k}))};
+  var p=(pub||[]).filter(has)[0]; if(p) return {where:'掲載中',title:p.title};
+  var w=(wd||[]).filter(has)[0]; if(w) return {where:'非掲載',title:w.title};
+  var i=items.filter(function(x){return has(x.ev)&&x.state!=='ok'})[0]; if(i) return {where:i.state==='wait'?'判断待ち':'非掲載',title:i.ev.title};
+  return null;
+}
+var ADD_RES={'結果：もうあります':'もうあります。「判断待ち」「掲載中」「非掲載」を見てください。','結果：終わっています':'終わった日付だったので、追加しませんでした。日付を文章に書いて、もう一度どうぞ。','結果：読み取れません':'日付などを読み取れませんでした。日付・場所を文章に書いて、もう一度どうぞ。'};
+function addWait(rid,tries){
+  return new Promise(function(ok){setTimeout(ok,10000)}).then(function(){
+    return api('GET','/actions/workflows/add.yml/runs?event=workflow_dispatch&per_page=20&t='+Date.now());
+  }).then(function(d){
+    var run=(d.workflow_runs||[]).filter(function(r){return String(r.display_title||'').indexOf(rid)>=0})[0];
+    if(!run||run.status!=='completed'){ if(tries<=0) throw new Error('時間がかかっています。あとで「更新」を押して「判断待ち」を見てください。'); return addWait(rid,tries-1); }
+    if(run.conclusion!=='success') throw new Error('うまくいきませんでした。もう一度試すか、文章で入れてみてください。');
+    return api('GET','/actions/runs/'+run.id+'/jobs').then(function(j){
+      var st=((j.jobs||[])[0]||{}).steps||[], hit=st.filter(function(s){return ADD_RES[s.name]&&s.conclusion==='success'})[0];
+      return hit?ADD_RES[hit.name]:'';
+    });
+  });
+}
+document.getElementById('addbtn').onclick=function(){
+  if(!getTok()){showTok(true);window.scrollTo(0,0);return}
+  var a=document.getElementById('add');a.className=a.className==='on'?'':'on';
+};
+document.getElementById('addgo').onclick=function(){
+  var b=this,m=document.getElementById('addmsg'),iu=document.getElementById('addurl'),it=document.getElementById('addtext'),u=iu.value.trim(),t=it.value.trim();
+  function say(s,c){m.style.color=c||'#333';m.textContent=s}
+  if(!getTok()){showTok(true);window.scrollTo(0,0);return}
+  if(!u&&!t){say('URLか文章を入れてください。','#b3261e');return}
+  if(u&&!/^https?:\/\/\S+$/.test(u)){say('URLは https:// から入れてください。','#b3261e');return}
+  var d=u&&findByUrl(u);
+  if(d&&!confirm('このURLのものは、もう「'+d.where+'」にあります。\n「'+d.title+'」\nそれでも追加しますか？')){say('もう「'+d.where+'」にあります：'+d.title);return}
+  var rid='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), old={};
+  items.forEach(function(x){old[x.num]=1});
+  b.disabled=true;say('AIが整えています。数分かかります。この画面を閉じても、追加は進みます。');
+  dispatch('add.yml',{url:u,text:t,rid:rid}).then(function(){return addWait(rid,60)}).then(function(res){
+    if(res){say(res,'#b3261e');return}
+    return loadEverything(true).then(function(){
+      var n=items.filter(function(x){return !old[x.num]&&x.state==='wait'&&x.ev.by_editor});
+      iu.value='';it.value='';mode='wait';show();
+      say(n.length?'「判断待ち」に入りました：'+n.map(function(x){return x.ev.title}).join('、'):'「判断待ち」に入りました。出ていなければ、少しして「更新」を押してください。','#1b6e2d');
+    });
+  }).catch(function(e){say(e.message,'#b3261e')}).then(function(){b.disabled=false});
+};
 document.getElementById('helpbtn').onclick=function(){var h=document.getElementById('help');h.className=h.className==='on'?'':'on'};
 document.getElementById('tab-wait').onclick=function(){mode='wait';show()};
 document.getElementById('tab-src').onclick=function(){mode='src';show()};

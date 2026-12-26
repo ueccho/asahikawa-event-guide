@@ -83,6 +83,41 @@ def to_text(html, base):
     return p.text()
 
 
+PHOTO_RE = re.compile(r"https://asahikawa\.keizai\.biz/photoflash/\d+/")
+HEADLINE_RE = re.compile(r"記事を読む\s*<https://asahikawa\.keizai\.biz/headline/\d+/?>")
+
+
+def photo_page(text):
+    """フォトフラッシュ1件の本文だけを取り出す。ヘッドラインの記事に付いた写真なら None"""
+    if HEADLINE_RE.search(text):
+        return None
+    m = re.search(r"20\d\d\.\d\d\.\d\d", text)
+    body = text[m.start():] if m else text
+    return body.split("前の記事")[0][:2500].strip()
+
+
+def photoflash(url, seen_file):
+    """フォトフラッシュの一覧をたどり、まだ読んでいないものだけ中身を取ってくる。
+    読めなかったものは何も書かない（書くと「読んだ」ことになり、次の巡回で読み直せないため）"""
+    urls = list(dict.fromkeys(PHOTO_RE.findall(to_text(fetch(url), url))))
+    if not urls:
+        raise RuntimeError("フォトフラッシュの一覧が見つかりません")
+    seen = set(seen_file.read_text(encoding="utf-8").splitlines()) if seen_file.exists() else set()
+    out = []
+    for u in urls:
+        if u in seen:
+            out.append(u)
+            continue
+        try:
+            body = photo_page(to_text(fetch(u), u))
+        except Exception as e:
+            print(f"NG  {u}: {e}", file=sys.stderr)
+            continue
+        out.append(u)
+        out.append(f"（{u} はヘッドラインの記事の写真なので対象外）" if body is None else f"{body}\n（ここまで {u} の内容）")
+    return "\n".join(out)
+
+
 def expand(url):
     """{NEXT_YYYYMM} を翌月（日本時間）に置きかえる"""
     from datetime import datetime, timedelta, timezone
@@ -103,7 +138,10 @@ def main():
             continue
         row = {"no": i, "name": s["name"], "url": url}
         try:
-            text = to_text(fetch(url), url)
+            if "asahikawa.keizai.biz/photoflash/" in url:
+                text = photoflash(url, ROOT / "data" / "seen" / f"{i:02d}.txt")
+            else:
+                text = to_text(fetch(url), url)
             (OUT / f"{i:02d}.txt").write_text(f"観測先: {s['name']}\nURL: {url}\n\n{text}\n", encoding="utf-8")
             print(f"OK  {s['name']}（{len(text)}文字）")
             row.update(ok=True, chars=len(text))
