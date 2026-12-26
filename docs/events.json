@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T21:09:16+09:00",
+  "updated_at": "2026-12-26T21:09:50+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -2390,6 +2390,32 @@
       "source_url": "https://fav-hotels.com/hotels/lux/asahikawa/",
       "source_name": "FAV LUX 旭川公式サイト",
       "approved_at": "2026-12-10T15:46:33+09:00"
+    },
+    {
+      "id": "higashikagura-winter-festival-20270206",
+      "kind": "event",
+      "title": "ひがしかぐらウィンターフェスティバル2027",
+      "categories": [
+        "event",
+        "family"
+      ],
+      "start": "2027-02-06",
+      "end": "2027-02-06",
+      "date_label": "2/6（土）",
+      "date_text": "令和9年2月6日土曜日",
+      "meta": "11:00～15:30（花火は17:15から） ｜ ふれあい交流館特設会場・ひじり野公園（東神楽町） ｜ スノーバナナは1回100円",
+      "description": "キッズダンス、宝探し、お菓子まき、抽選会、餅つき、飲食出店などを予定する冬まつり。夕方には花火も上がる。",
+      "details": "スノーバナナの乗車チケットはふれあい交流館内で販売する。",
+      "links": [
+        {
+          "label": "公式案内（東神楽町） ↗",
+          "url": "https://www.town.higashikagura.lg.jp/docs/winterfestival.html"
+        }
+      ],
+      "source_url": "https://www.town.higashikagura.lg.jp/docs/winterfestival.html",
+      "source_name": "東神楽町 イベント・催し",
+      "area": "suburb",
+      "approved_at": "2026-12-26T21:09:50+09:00"
     },
     {
       "id": "cypal-kids-radio-20270207",
