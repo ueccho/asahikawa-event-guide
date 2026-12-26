@@ -77,6 +77,9 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
 .c-a button{padding:6px 9px;font-size:13px;border:0;border-radius:6px;color:#fff;margin-right:4px;cursor:pointer;font-weight:bold}
 .c-a button:disabled{opacity:.5}
 .card.dim{opacity:.55}
+.card.sent{background:#f0f2f5;box-shadow:none}.card.sent .c-d,.card.sent .c-g,.card.sent .c-p,.card.sent .c-s,.card.sent .c-t{opacity:.45}
+.c-a .did{display:inline-block;font-size:12px;font-weight:bold;color:#444;padding:7px 0;line-height:1.3}
+.c-a button.undo{background:#fff;color:#1769c2;border:1px solid #1769c2;font-size:12px;padding:5px 6px;margin:0 0 0 6px}
 .vw{display:none;margin-top:8px;border-top:1px solid #eee;padding-top:6px}
 .card.open .vw{display:block}
 .card.lr .fix{display:none;margin-top:8px;border-top:1px solid #eee;padding-top:6px}
@@ -160,6 +163,7 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
         <li>「判断待ち」タブを開きます。古い表示に見えたら、上の「更新」を押します。</li>
         <li>行をタップすると、日付・時間・会場・料金・説明文・リンク・元の記事が開きます。</li>
         <li>載せるものは「掲載」。数分で、みん経の特集ページに自動で出ます。</li>
+        <li>押し間違えたら、5秒以内に「元に戻す」。押した行は薄く残り、「更新」かタブの切り替えで片付きます。</li>
         <li>載せないもの（対象外・重複・古い）は「見送り」。</li>
         <li>載せる前に直したいときは「直す」。文章を直接書き換えるか、AIに指示（普通の文章でOK）します。直接書き換えは保存だけで、掲載はしません。「この指示で直して掲載」は、AIが直して、そのまま掲載します。</li>
         <li>判断待ちが0件の日は、何もしなくて大丈夫です。</li>
@@ -301,14 +305,14 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
 (function(){
 var REPO='ueccho/asahikawa-event-guide';
 var MS='<!-- event-json', ME='event-json -->';
-var items=[], mode='wait', fresh=0;
+var items=[], mode='wait', fresh=0, leaving=false;
 function tb(){return fresh||Math.floor(Date.now()/60000)}
 function getTok(){try{return localStorage.getItem('keg-admin-token')||''}catch(e){return ''}}
 function setTok(v){try{if(v)localStorage.setItem('keg-admin-token',v);else localStorage.removeItem('keg-admin-token');return true}catch(e){return false}}
 function api(method,path,body){
   return fetch('https://api.github.com/repos/'+REPO+path,{method:method,
     headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+getTok(),'Content-Type':'application/json'},
-    body:body?JSON.stringify(body):undefined}).then(function(r){
+    keepalive:leaving,body:body?JSON.stringify(body):undefined}).then(function(r){
       var bad=null;
       if(r.status===401) bad='合言葉が使えません（401）。作り直して、貼り直してください。';
       else if(r.status===403||r.status===404) bad='権限が足りません（'+r.status+'）。合言葉に、このリポジトリの Issues・Actions・Contents の Read and write があるか確認してください。';
@@ -524,10 +528,8 @@ function renderWd(){
 function pubAct(id,kind,card){
   if(!getTok()){showTok(true);window.scrollTo(0,0);return}
   var msg=card.querySelector('.rowmsg'), btns=card.querySelectorAll('button'), p;
-  if(kind==='unpub'){ if(!confirm('これを取り下げます（ページから消えます）。よろしいですか？'))return; p=dispatch('unpublish.yml',{id:id}); }
-  else if(kind==='restore'){ if(!confirm('これを掲載中に戻します。よろしいですか？'))return; p=dispatch('restore.yml',{id:id}); }
-  else if(kind==='psave'){
-    if(!confirm('この内容で書き換えます。よろしいですか？'))return;
+  if(kind==='unpub'||kind==='restore'){press((kind==='unpub'?'p':'d')+id,kind,id,card);return}
+  if(kind==='psave'){
     btns.forEach(function(b){b.disabled=true}); msg.style.color='#555'; msg.textContent='保存中…';
     var sp=saveDirect(id,card); if(!sp){btns.forEach(function(b){b.disabled=false});return}
     sp.catch(function(e){
@@ -538,7 +540,7 @@ function pubAct(id,kind,card){
     return;
   }
   else { var t=card.querySelector('textarea.ai').value.trim(); if(!t){msg.textContent='直す内容を書いてください';return}
-    if(!confirm('この指示でAIに直してもらいます。よろしいですか？'))return; p=dispatch('edit.yml',{name:id,text:t}); }
+    p=dispatch('edit.yml',{name:id,text:t}); }
   btns.forEach(function(b){b.disabled=true}); msg.style.color='#1b6e2d'; msg.textContent='依頼しました。1〜3分でページに反映されます。';
   p.catch(function(e){btns.forEach(function(b){b.disabled=false}); msg.style.color='#b3261e'; msg.textContent=e.message;});
 }
@@ -562,25 +564,75 @@ document.getElementById('tokdel').onclick=function(){setTok('');document.getElem
 function act(num,kind,card){
   if(!getTok()){showTok(true);window.scrollTo(0,0);return}
   if(kind==='wsave'){var wp=saveWait(num,card); if(wp) wp.catch(function(e){var m=card.querySelector('.rowmsg');m.style.color='#b3261e';m.textContent=e.message}); return}
-  var msg=card.querySelector('.rowmsg'), btns=card.querySelectorAll('button');
-  var it=items.filter(function(x){return x.num===num})[0];
-  var p;
-  if(kind==='ok'){ if(!confirm('これを「掲載」します（自動でページに載ります）。よろしいですか？'))return; p=closeIssue(num,'completed'); }
-  else if(kind==='skip'){ if(!confirm('これを「見送り」にします。よろしいですか？'))return; p=closeIssue(num,'not_planned'); }
-  else if(kind==='reopen'){ if(!confirm('これを判断待ちに戻します。よろしいですか？'))return; p=api('PATCH','/issues/'+num,{state:'open'}); }
-  else { var t=card.querySelector('textarea.ai').value.trim(); if(!t){msg.textContent='直す内容を書いてください';return}
-    if(!confirm('この指示で直して、「掲載」します。よろしいですか？'))return;
-    p=api('POST','/issues/'+num+'/comments',{body:t}).then(function(){return closeIssue(num,'completed')}); }
-  btns.forEach(function(b){b.disabled=true}); msg.textContent='送信中…';
-  p.then(function(){
-    it.state=(kind==='skip')?'skip':(kind==='reopen'?'wait':'ok');
-    try{sessionStorage.removeItem('keg-admin-cache')}catch(e){}
-    updateStat();
-    if(kind==='reopen'){show();return}
-    card.remove();
-    if(!items.some(function(x){return x.state==='wait'})) show();
-  }).catch(function(e){btns.forEach(function(b){b.disabled=false}); msg.textContent=e.message;});
+  if(kind==='fix'&&!card.querySelector('textarea.ai').value.trim()){card.querySelector('.rowmsg').textContent='直す内容を書いてください';return}
+  press((kind==='reopen'?'s':'w')+num,kind,num,card);
 }
+// 掲載・見送り・取り下げ・戻す：押したら5秒だけ待ってから送る。その間は「元に戻す」で取り消せる
+var WAIT=5000, q={}, batch={};
+var LAB={ok:['掲載します','掲載しました'],skip:['見送ります','見送りました'],reopen:['戻します','戻しました'],unpub:['取り下げ','取り下げました'],restore:['戻します','戻しました'],fix:['送信中','直して掲載します']};
+function cardOf(key){
+  var t=key.charAt(0),v=key.slice(1),a=t==='w'?'data-wn':(t==='s'?'data-skip':'data-card');
+  if((t==='w'&&mode!=='wait')||(t==='p'&&mode!=='pub')||((t==='s'||t==='d')&&mode!=='wd')) return null;
+  return Array.prototype.filter.call(document.querySelectorAll('#view ['+a+']'),function(c){return c.getAttribute(a)===v})[0]||null;
+}
+function paint(key){
+  var x=q[key],c=cardOf(key); if(!x||!c) return;
+  var cell=c.querySelector('.c-a'); if(!c._acts) c._acts=cell.innerHTML;
+  c.classList.remove('edit'); c.classList.add('sent'); c.querySelector('.rowmsg').textContent='';
+  cell.innerHTML='<span class="did" role="status">'+(x.st==='done'?'✓ ':'')+LAB[x.kind][x.st==='done'?1:0]+'</span>'+(x.st==='wait'?'<button class="undo" data-undo="'+esc(key)+'">元に戻す</button>':'');
+}
+function unpaint(key,err){
+  var c=cardOf(key); delete q[key]; if(!c||!c._acts) return;
+  c.querySelector('.c-a').innerHTML=c._acts; c._acts=null; c.classList.remove('sent');
+  var m=c.querySelector('.rowmsg'); m.style.color='#b3261e'; m.textContent=err||'';
+}
+function press(key,kind,id,card){
+  if(q[key]) return;
+  var x=q[key]={kind:kind,id:id,st:'wait',at:Date.now()};
+  if(kind==='fix'){x.text=card.querySelector('textarea.ai').value.trim();send(key);return}
+  paint(key);
+  if(kind==='unpub'||kind==='restore'){clearTimeout(batch[kind]);batch[kind]=setTimeout(function(){sendBatch(kind)},WAIT)}
+  else x.t=setTimeout(function(){send(key)},WAIT);
+}
+function undo(key){
+  var x=q[key]; if(!x||x.st!=='wait'||Date.now()-x.at<500) return; // 続けて2回押したときに、すぐ取り消されないように
+  clearTimeout(x.t); unpaint(key);
+}
+function send(key){
+  var x=q[key]; if(!x||x.st!=='wait') return;
+  clearTimeout(x.t); x.st='send'; paint(key);
+  var num=x.id, p=x.kind==='reopen'?api('PATCH','/issues/'+num,{state:'open'}):
+    x.kind==='fix'?api('POST','/issues/'+num+'/comments',{body:x.text}).then(function(){return closeIssue(num,'completed')}):
+    closeIssue(num,x.kind==='ok'?'completed':'not_planned');
+  p.then(function(){
+    var it=items.filter(function(y){return y.num===num})[0];
+    if(it) it.state=x.kind==='skip'?'skip':(x.kind==='reopen'?'wait':'ok');
+    try{sessionStorage.removeItem('keg-admin-cache')}catch(e){}
+    delete q[(x.kind==='reopen'?'w':'s')+num];
+    x.st='done'; updateStat(); paint(key);
+  }).catch(function(e){unpaint(key,e.message)});
+}
+// 取り下げ・掲載中に戻すは、続けて押した分をまとめて1回で送る（1件ずつ送ると、GitHubの順番待ちからあふれて抜けるため）
+function sendBatch(kind){
+  clearTimeout(batch[kind]);
+  var ks=Object.keys(q).filter(function(k){return q[k].kind===kind&&q[k].st==='wait'}); if(!ks.length) return;
+  var ids=ks.map(function(k){var x=q[k];x.st='send';paint(k);return x.id});
+  dispatch(kind==='unpub'?'unpublish.yml':'restore.yml',{id:ids.join(',')}).then(function(){
+    ks.forEach(function(k){
+      delete q[(kind==='unpub'?'d':'p')+k.slice(1)];
+      var x=q[k]; x.st='done'; paint(k);
+      setTimeout(function(){if(q[k]===x)delete q[k]},180000); // ページに反映されるまでの1〜3分は、押し済みのまま見せる
+    });
+  }).catch(function(e){ks.forEach(function(k){unpaint(k,e.message)})});
+}
+function flush(){
+  leaving=true;
+  Object.keys(q).forEach(function(k){if(q[k]&&q[k].kind!=='unpub'&&q[k].kind!=='restore')send(k)});
+  sendBatch('unpub');sendBatch('restore');
+  leaving=false;
+}
+window.addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
 function safeUrl(u){return /^https?:\/\//.test(u||'')?u:'#';}
@@ -704,11 +756,13 @@ function show(){
   document.getElementById('tab-pub').className=mode==='pub'?'on':'';
   document.getElementById('tab-wd').className=mode==='wd'?'on':'';
   document.getElementById('view').innerHTML=mode==='wait'?renderWait():(mode==='src'?renderSrc():(mode==='pub'?renderPub():(mode==='wd'?renderWd():renderPat())));
+  Object.keys(q).forEach(paint);
 }
 document.getElementById('view').addEventListener('click',function(e){
   var sh=e.target.closest('[data-sort]');
   if(sh&&(mode==='wait'||mode==='pub'||mode==='wd')){var st=sortS[mode],k0=sh.getAttribute('data-sort');
     if(st.k===k0)st.d=-st.d;else{st.k=k0;st.d=1}show();return}
+  var ub=e.target.closest('[data-undo]'); if(ub){undo(ub.getAttribute('data-undo'));return}
   var tg=e.target.closest('.lrow');
   if(tg&&!e.target.closest('button,a')){var tc=tg.closest('.card');tc.classList.remove('edit');tc.classList.toggle('open');return}
   var b=e.target.closest('button[data-k]'); if(!b) return;
