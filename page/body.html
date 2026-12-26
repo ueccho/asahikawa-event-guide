@@ -69,18 +69,40 @@ function cats(e){return(e.getAttribute('data-categories')||'event').split(/\s+/)
 function linksHtml(ls,cls,skip){var isN=function(l){return /^https?:\/\/asahikawa\.keizai\.biz\//.test(l.url||'');};var a=(ls||[]).filter(function(l){return /^https?:\/\//.test(l.url||'')&&l.url!==skip;});a=a.filter(isN).concat(a.filter(function(l){return !isN(l);}));return a.map(function(l){var n=isN(l),c=[cls||'',n?'keg-news':''].join(' ').trim(),lb=n?String(l.label||'').replace(/\s*[↗↑]\s*$/,'')+' →':l.label;return '<a'+(c?' class="'+c+'"':'')+' href="'+esc(l.url)+'" rel="noopener" target="_blank">'+esc(lb)+'</a>';}).join(' ');}
 function newsCard(ev){var c=ev.news_card;if(!c||!/^https:\/\/asahikawa\.keizai\.biz\//.test(c.url||'')||!c.title||!/^https:\/\/images\.keizai\.biz\//.test(c.image||''))return '';return '<a class="keg-newscard" href="'+esc(c.url)+'" rel="noopener" target="_blank"><img alt="" loading="lazy" src="'+esc(c.image)+'"><span class="keg-newscard-body"><span class="keg-newscard-label">旭川経済新聞</span><span class="keg-newscard-title">'+esc(c.title)+'</span><span class="keg-newscard-btn">記事を読む →</span></span></a>';}
 function newBadge(ev){var a=ev.approved_at;if(!a)return '';var ms=Date.parse(a);if(!isFinite(ms))return '';if(iso(ms+9*3600000)<NEW_FROM)return '';return (Date.now()-ms<3*day)?'<span class="keg-badge keg-badge-new">新着</span>':'';}
+/* 印は Tabler Icons（MIT License, Copyright (c) 2020-2026 Paweł Kuna） */
+var ICONS={pin:'<path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0"/>',clock:'<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/>',yen:'<path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12h6"/><path d="M9 15h6"/><path d="M9 8l3 4.5"/><path d="M15 8l-3 4.5v4.5"/>'},
+TAGS={family:'親子',music:'音楽',art:'アート',opening:'新店'};
+function item(k,name,t){return '<span class="keg-item">'+(k?'<svg class="keg-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="'+name+'">'+ICONS[k]+'</svg>':'')+'<span>'+esc(t)+'</span></span>';}
+function tagsHtml(ev){return (ev.categories||[]).map(function(c){return TAGS[c]&&!(c==='opening'&&ev.kind_label)?'<span class="keg-tag">'+TAGS[c]+'</span>':'';}).join('');}
+/* meta「時間｜会場（住所）｜料金」を分ける。3つに分かれないものは null（そのまま表示） */
+function splitMeta(ev){
+  var p=String(ev.meta||'').split(/\s*[｜|]\s*/);if(p.length<3||!p[1].trim())return null;
+  var time=p[0].trim().replace(/^(?:営業|開館|点灯)?時間\s*は?\s*(?=\S)/,''),fee=p.slice(2).join('｜').trim().replace(/^(?:料金|入館料|入場料)\s*は?\s*(?=要確認)/,''),place=p[1].trim(),addr='';
+  var q=place.match(/^([^（]+?)\s*（(.+)）$/);
+  if(q){place=q[1];addr=q[2];var t=addr.match(/(深川市|(?:当麻|愛別|比布|鷹栖|美瑛|東神楽|東川|上川)町)/);if(t&&place.indexOf(t[1].slice(0,-1))<0)place+='（'+t[1]+'）';if(place===p[1].trim())addr='';}
+  return {time:time,place:place,addr:addr,fee:fee};
+}
+function placeHtml(ev,m){
+  if(!m)return '<p class="keg-meta">'+esc(ev.meta)+'</p>';
+  var u='要確認',nt=!m.time||m.time===u,nf=!m.fee||m.fee===u;
+  return '<p class="keg-place">'+item('pin','場所',m.place)+'</p><p class="keg-meta keg-when">'+
+    (nt&&nf?item('clock','時間','時間・料金は要確認'):item('clock','時間',m.time||u)+item(/円|無料|要確認/.test(m.fee)||nf?'yen':'','料金',m.fee||u))+'</p>';
+}
+function moreHtml(ev,m){
+  var a=m&&m.addr;if(!a&&!ev.details)return '';
+  return '<details><summary>'+(a&&ev.details?'住所・内容':a?'住所':'内容')+'</summary>'+(a?'<p>'+(/：/.test(a)?'':/\d|公園|[市町村]/.test(a)?'住所：':'場所：')+esc(a)+'</p>':'')+(ev.details?'<p>'+esc(ev.details)+'</p>':'')+'</details>';
+}
 function build(ev){
   var d=document.createElement('div');d.className='keg-row'+(ev.kind==='opening'?' keg-opening-row':'');
   var at={'data-categories':(ev.categories||['event']).join(' '),'data-start':ev.start,'data-end':ev.end,'data-dates':(ev.dates||[]).join(','),'data-end-at':ev.end_at,'data-open-date':ev.open_date,'data-status':ev.status,'data-kind':(ev.kind==='event'?'':ev.kind),'data-event-id':ev.id,'data-source-url':ev.source_url,'data-area':ev.area==='suburb'?'suburb':'city'};
   for(var k in at){if(at[k])d.setAttribute(k,at[k]);}
-  d.id='ev-'+ev.id;
+  d.id='ev-'+ev.id;var m=splitMeta(ev);
   d.innerHTML='<div class="keg-date">'+esc(ev.date_label).replace(/\n/g,'<br>')+'</div><div>'+
-    '<h3 class="keg-title">'+(ev.kind_label?'<span class="keg-kind">'+esc(ev.kind_label)+'</span> ':'')+esc(ev.title)+newBadge(ev)+'<span class="keg-badge keg-badge-end" hidden>もうすぐ終了</span></h3>'+
-    '<p class="keg-category-tags">'+(ev.categories||[]).map(function(c){return '<span>'+esc(names[c]||c)+'</span>';}).join('')+'</p>'+
-    '<p class="keg-meta">'+esc(ev.meta)+'</p>'+
+    '<h3 class="keg-title">'+(ev.kind_label?'<span class="keg-kind">'+esc(ev.kind_label)+'</span> ':'')+esc(ev.title)+tagsHtml(ev)+newBadge(ev)+'<span class="keg-badge keg-badge-end" hidden>もうすぐ終了</span></h3>'+
+    placeHtml(ev,m)+
     (ev.description?'<p class="keg-description">'+esc(ev.description)+'</p>':'')+
     newsCard(ev)+'<div class="keg-actions">'+linksHtml(ev.links,'',newsCard(ev)?ev.news_card.url:'')+'</div>'+
-    (ev.details?'<details><summary>内容・参加条件</summary><p>'+esc(ev.details)+'</p></details>':'')+'</div>';
+    moreHtml(ev,m)+'</div>';
   return d;
 }
 function buildDetails(ev){
