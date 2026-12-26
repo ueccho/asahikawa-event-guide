@@ -2,9 +2,10 @@
 <!-- ヒーロー画像（任意）：画像をCMSにアップしてsrcを差し替え。不要ならこのままでOK -->
 <!-- <p class="keg-hero"><img alt="旭川イベントガイド｜今日・今週末・直近イベント情報" src="画像のURL" width="1280" height="670"></p> -->
 
-<p class="keg-intro">旭川のまちを楽しむイベント、新しいお店、親子のお出かけ、音楽、地域の挑戦。旭川市を中心に、周辺の情報も紹介します。カテゴリーと時期を組み合わせてご覧ください。開店済みの店・施設は「最近オープン」に掲載しています。</p>
+<p class="keg-intro"><strong>今度の休み、どこに行こう？</strong><br>
+旭川とまわりの町のイベントや、新しくできたお店をまとめました。行きたい日や気になるジャンルで探せます。お出かけの前に、公式の案内もチェックしてくださいね。</p>
 
-<p class="keg-note">最終更新：<span class="keg-updated">読み込み中…</span>｜自社記事・主催者・会場の公式案内をもとに編集</p>
+<p class="keg-note">最終更新：<span class="keg-updated">読み込み中…</span></p>
 
 <div aria-label="カテゴリー" class="keg-categories" role="group" hidden><button aria-pressed="true" data-category="all" type="button">すべて <span class="keg-count">0</span></button><button aria-pressed="false" data-category="opening" type="button">開店 <span class="keg-count">0</span></button><button aria-pressed="false" data-category="family" type="button">親子 <span class="keg-count">0</span></button><button aria-pressed="false" data-category="music" type="button">音楽 <span class="keg-count">0</span></button><button aria-pressed="false" data-category="art" type="button">アート・展示 <span class="keg-count">0</span></button><a class="keg-illumi-jump" href="#keg-illumi" hidden>✨ イルミ ↓</a></div>
 
@@ -51,8 +52,10 @@
 
 <p class="keg-empty" hidden>この条件に該当する掲載情報はありません。別の時期・カテゴリーを選んでご覧ください。</p>
 
-<p class="keg-footer">旭川経済新聞のヘッドライン・フォトフラッシュで紹介した情報、編集部が指定した情報、編集部が承認した推薦情報を掲載しています。同じ催しが複数のカテゴリーに属する場合も、一覧では1件として表示します。<br>
-「今日」「今週末」「直近」は日本時間の閲覧日が基準です。直近は今日を含む30日間。催しは、開催日（期間のあるものは最終日）が終わるまで表示します。連続講座は確認できた開催日のみを掲載し、定期開催のルールだけで次回日程を確定しません。開店済みの情報は開店日を含む45日間「最近オープン」に表示し、開催予定の件数と分けています。営業時間・受付状況・残席・料金・中止等は各公式案内でご確認ください。</p>
+<p class="keg-footer"><strong>掲載について</strong><br>
+旭川経済新聞の記事や、主催者・お店の公式案内、地域の情報サイトなどをもとに、編集部が確認して載せています。<br>
+「直近」は今日から30日間、「最近オープン」は開店から45日間の情報です。<br>
+時間や料金の変更、中止、満席などは、公式の案内でご確認ください。</p>
 </div>
 
 <script>
@@ -141,6 +144,7 @@ if(selected){if(bucket===recent)o++;else if(bucket===upcoming)u++;else if(bucket
 if(view==='near'||view==='all'){var sun=t+((7-dow)%7)*day,lastG='';Array.prototype.forEach.call(events.querySelectorAll('.keg-row'),function(e){if(e.hidden)return;var d=nextDate(e),g=d<=today?'今日・開催中':d<=iso(sun)?'今週':d<=iso(sun+7*day)?'来週':'再来週以降';if(g!==lastG){var h=document.createElement('div');h.className='keg-group';h.textContent=g;events.insertBefore(h,e);lastG=g;}});}
 var iv=0;illumis.forEach(function(d){d.hidden=!areaOk(d);if(!d.hidden)iv++;});r.querySelector('.keg-illumi').hidden=iv===0;r.querySelector('.keg-illumi-jump').hidden=iv===0;
 r.querySelectorAll('button[data-view]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-view')===view));});
+r.querySelectorAll('button[data-tag]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-tag')===category));});
 r.querySelectorAll('button[data-area]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-area')===area));});
 r.querySelectorAll('button[data-category]').forEach(function(b){var k=b.getAttribute('data-category');b.setAttribute('aria-pressed',String(k===category));var count=b.querySelector('.keg-count');if(count)count.textContent=counts[k];else b.textContent=names[k]+' '+counts[k];});
 events.hidden=category==='opening';
@@ -170,7 +174,7 @@ function init(data){
   else r.querySelector('.keg-updated').textContent='—';
   r.querySelectorAll('button[data-view]').forEach(function(b){b.addEventListener('click',function(){view=b.getAttribute('data-view');show();});});
   r.querySelectorAll('button[data-category]').forEach(function(b){b.addEventListener('click',function(){category=b.getAttribute('data-category');show();});});
-  r.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button[data-tag]');if(!b)return;category=b.getAttribute('data-tag');show();r.querySelector('.keg-categories').scrollIntoView({block:'start'});});
+  r.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button[data-tag]');if(!b)return;var k=b.getAttribute('data-tag');category=category===k?'all':k;show();r.querySelector('.keg-categories').scrollIntoView({block:'start'});});
   r.querySelectorAll('button[data-area]').forEach(function(b){b.addEventListener('click',function(){area=b.getAttribute('data-area');show();});});
   r.querySelector('.keg-areas').hidden=!list.some(function(ev){return ev.area==='suburb'&&(ev.end||'9999')>=today;});
   r.querySelector('.keg-bar').hidden=false;r.querySelector('.keg-categories').hidden=false;
