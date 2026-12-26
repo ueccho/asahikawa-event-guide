@@ -41,6 +41,14 @@ def prepare():
     (ADD / "prompt.md").write_text(p, encoding="utf-8")
 
 
+def own_description():
+    """文章に「説明文：〇〇」と書いてあれば、その言葉を取り出す（空行か文章の終わりまで）"""
+    f = ADD / "text.txt"
+    t = f.read_text(encoding="utf-8").replace("\r\n", "\n") if f.exists() else ""
+    m = re.search(r"^[ \t　]*説明文[ \t　]*[：:]\s*(.+?)(?:\n[ \t　]*\n|\Z)", t, re.S | re.M)
+    return "".join(l.strip() for l in m.group(1).splitlines()) if m else ""
+
+
 def create():
     cands = load(CANDS, [])
     if isinstance(cands, dict):
@@ -55,6 +63,9 @@ def create():
         ev["links"] = [l for l in ev.get("links") or [] if isinstance(l, dict) and str(l.get("url", "")).startswith("http")]
         if not str(ev.get("source_url") or "").startswith("http"):
             ev["source_url"] = ""
+    own = own_description()
+    if own and len(cands) == 1:
+        cands[0]["description"] = own  # AIが書き直していても、編集長の言葉に戻す
     save(CANDS, cands)
     r = create_issues.main()
     result = next((k for k in ("made", "dup", "ended") if r[k]), "none")
