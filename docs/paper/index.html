@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>ペーパー版 管理</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;background:#f4f5f7;color:#222}
+header{background:#1769c2;color:#fff;padding:14px 16px}
+h1{margin:0 auto;font-size:18px;max-width:968px}
+main{max-width:1000px;margin:0 auto;padding:14px 16px 60px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:8px;padding:8px 16px;border:1px solid #b9c2cc;background:#fff;white-space:nowrap}
+button.p{background:#1769c2;border-color:#1769c2;color:#fff;font-weight:bold}
+button:disabled{opacity:.5;cursor:default}
+nav{display:flex;gap:22px;border-bottom:1px solid #d5dae0;margin-bottom:14px;overflow-x:auto}
+nav button{border:0;background:none;border-radius:0;padding:8px 2px;color:#5b6673}
+nav button.on{color:#1769c2;font-weight:bold;box-shadow:inset 0 -3px #1769c2}
+.box{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.row{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #e6e8eb}
+.row:first-child{padding-top:0}
+.row img{width:92px;height:64px;object-fit:cover;border-radius:6px;background:#e8eaed;flex:none}
+.row .t{flex:1;min-width:0}.row .t b{display:block;line-height:1.45}
+.g{color:#5b6673}
+.a{display:flex;gap:8px;flex:none}
+.foot{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.foot input{flex:1;min-width:180px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.pv img{width:100%;display:block;border:1px solid #d5dae0}
+.pv .no{border:1px solid #d5dae0;aspect-ratio:210/297;display:flex;align-items:center;justify-content:center;color:#5b6673;background:#fafbfc}
+.sw{display:flex;gap:8px;margin-bottom:10px;align-items:center}
+.sw .on{border-color:#1769c2;color:#1769c2;font-weight:bold}
+.f label.l{display:block;color:#5b6673;margin-bottom:12px}
+.f input:not([type=checkbox]):not([type=file]),.f textarea,.f select,.foot input{display:block;width:100%;color:#222;background:#fff;border:1px solid #c5ccd3;border-radius:8px;padding:8px 10px;min-height:42px}
+.f textarea{resize:vertical;line-height:1.5}
+.c{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.ck{display:flex;gap:8px;align-items:center;margin-bottom:12px}.ck input{width:18px;height:18px;flex:none}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin:0 0 16px}
+.ph button{padding:0;border:0;position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/3;background:#e8eaed}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:.5}
+.ph .on{outline:3px solid #1769c2}.ph .on img{opacity:1}
+.ph span{position:absolute;left:0;top:0;background:#1769c2;color:#fff;font-weight:bold;padding:0 8px;border-radius:0 0 6px 0}
+.msg{border-radius:8px;padding:10px 14px;margin-bottom:14px;background:#e6f0fb;color:#124f92}
+.msg.ng{background:#fde8e8;color:#8a1c1c}.msg.ok{background:#e3f4e6;color:#1b6e2d}
+.tp{width:135px;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#e8eaed;display:block;margin-bottom:8px}
+dl{margin:0}dt{font-weight:bold;margin-top:16px}dt:first-child{margin-top:0}dd{margin:2px 0 0}
+[hidden]{display:none!important}
+@media(max-width:720px){.two{grid-template-columns:1fr;gap:18px}.row{flex-wrap:wrap;gap:8px 12px}.row .t{flex-basis:calc(100% - 110px)}.row .a{width:100%}.row .a button{flex:1}.box{padding:14px}}
+</style>
+</head>
+<body>
+<header><h1>旭川経済新聞ペーパー版</h1></header>
+<main>
+<nav id="nav" hidden><button data-v="list">紙面</button><button data-v="topic">いものこちゃんニュース</button><button data-v="set">設定</button><button data-v="help">ヘルプ</button></nav>
+<div id="msg" class="msg" role="status" hidden></div>
+<div id="view" class="box"></div>
+</main>
+<script>
+(function(){
+'use strict';
+var API='https://api.github.com/repos/ueccho/asahikawa-paper',KEY='paper-admin-token';
+var S={list:[],out:{},topic:null,common:{},v:'',id:0,forms:{},show:20,side:1,busy:null,min:null};
+var $=function(q,e){return (e||document).querySelector(q)},all=function(q,e){return [].slice.call((e||document).querySelectorAll(q))};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}return v||''}
+var token=store(KEY);
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function say(t,k){var m=$('#msg');m.hidden=!t;m.className='msg '+(k||'');m.textContent=t||''}
+function E(t,s){var e=new Error(t);e.status=s;return e}
+
+/* GitHubとのやりとり */
+async function api(path,o){
+  o=o||{};var r;
+  try{r=await fetch(API+path,{method:o.body?'POST':'GET',cache:'no-store',body:o.body?JSON.stringify(o.body):undefined,
+    headers:{Accept:o.raw?'application/vnd.github.raw':'application/vnd.github+json',Authorization:'Bearer '+token}})}
+  catch(e){throw E('GitHubにつながりません。電波の状態を確かめて、もう一度お願いします。',0)}
+  if(r.status===401)throw E('合言葉が使えません。期限が切れているか、貼り間違いです。「設定」で新しいものを入れてください。',401);
+  if(r.status===403)throw E('合言葉の権限が足りないか、GitHubの利用の上限に達しています。',403);
+  if(r.status===404)throw E('見つかりません（合言葉でペーパー版の置き場所を選んでいるか確かめてください）。',404);
+  if(!r.ok)throw E('GitHubがエラーを返しました（'+r.status+'）。',r.status);
+  return o.raw==='blob'?r.blob():r.status===204?null:r.json();
+}
+function file(p,ref,kind){return api('/contents/'+p+'?ref='+(ref||'main'),{raw:kind||'json'})}
+async function none(p,d){try{return await p}catch(e){if(e.status===404)return d;throw e}}
+
+/* GitHubに仕事を頼み、終わるまで待つ */
+async function run(wf,inputs,tick){
+  var tag='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t0=Date.now(),miss=0;inputs.tag=tag;
+  await api('/actions/workflows/'+wf+'/dispatches',{body:{ref:'main',inputs:inputs}});
+  while(Date.now()-t0<600000){
+    await wait(3000);if(tick)tick(Math.round((Date.now()-t0)/1000));
+    var j;try{j=await api('/actions/runs?event=workflow_dispatch&per_page=15');miss=0}catch(e){if(++miss>5||e.status===401)throw e;continue}
+    var r=j.workflow_runs.filter(function(x){return x.display_title.indexOf(tag+' ')===0})[0];
+    if(!r||r.status!=='completed')continue;
+    if(r.conclusion==='success')return tag;
+    if(r.conclusion==='cancelled')throw E('ほかの作業と重なって取り消されました。もう一度押してください。');
+    throw E('GitHubの中で止まりました。もう一度押しても同じなら、Claudeに「'+r.id+' が失敗した」と伝えてください。');
+  }
+  throw E('10分たっても終わりませんでした。少し待ってから、このページを読み込み直してください。');
+}
+async function light(kind,id,payload){
+  var tag=await run('light.yml',{kind:kind,id:String(id||''),payload:JSON.stringify(payload||{})});
+  var l=await none(file('data/last.json'),{});if(l.tag===tag)throw E(l.msg);
+}
+
+/* 読み込み */
+async function load(){
+  var r=await Promise.all([file('data/articles.json'),none(api('/git/trees/out'),{tree:[]}),none(file('data/topic.json'),null),none(file('data/common.json'),{})]);
+  S.list=r[0];S.out={};r[1].tree.forEach(function(x){S.out[x.path]=x.sha});S.topic=r[2];S.common=r[3];
+}
+function art(id){return S.list.filter(function(x){return x.id===id})[0]}
+function made(id){return !!S.out[id+'.pdf']}
+function day(s){var a=s.split('-');return +a[0]+'年'+ +a[1]+'月'+ +a[2]+'日'}
+
+async function update(auto){
+  if(S.up)return;S.up=1;var b=$('#up');if(b)b.disabled=true;
+  if(S.v==='list')say('新しい記事を確かめています（20秒ほど）');
+  try{
+    var n=S.list.length;await light('list');await load();store('paper-updated',String(Date.now()));
+    n=S.list.length-n;S.up=0;
+    if(S.v==='list'){render();say(n>0?'新しい記事を'+n+'本足しました。':auto?'':'新しい記事はありません。','ok')}
+  }catch(e){if(S.v==='list')say('一覧を更新できませんでした。'+e.message,'ng')}
+  S.up=0;b=$('#up');if(b)b.disabled=false;
+}
+
+/* 画面 */
+function go(v,id){S.v=v;S.id=id||0;S.side=1;say('');render();scrollTo(0,0)}
+function render(){
+  $('#nav').hidden=!token;all('#nav button').forEach(function(b){b.className=b.dataset.v===(S.v==='edit'?'list':S.v)?'on':''});
+  ({list:vList,edit:vEdit,topic:vTopic,set:vSet,help:vHelp,token:vToken})[S.v]();
+}
+function vList(){
+  $('#view').innerHTML=S.list.slice(0,S.show).map(function(a){var m=made(a.id);
+    return '<div class="row"><img src="'+esc(a.photo)+'" alt="" loading="lazy"><div class="t"><b>'+esc(a.title)+'</b><span class="g">'+day(a.date)+'</span></div><div class="a">'+
+    (m?'<button data-e="'+a.id+'">直す</button><button class="p" data-d="'+a.id+'">ダウンロード</button>':'<button data-e="'+a.id+'">紙面を作る</button>')+'</div></div>'}).join('')+
+    '<div class="foot">'+(S.list.length>S.show?'<button id="more">もっと見る</button>':'')+'<button id="up"'+(S.up?' disabled':'')+'>一覧を更新</button></div>'+
+    '<div class="foot"><input id="old" placeholder="過去の記事のURLか番号" aria-label="過去の記事のURLか番号"><button id="add">過去の記事を足す</button></div>';
+  if($('#more'))$('#more').onclick=function(){S.show+=20;render()};
+  $('#up').onclick=function(){update()};
+  $('#add').onclick=async function(){
+    var m=/(\d+)\/?\s*$/.exec($('#old').value);if(!m)return say('記事のURLか番号を入れてください。','ng');
+    var id=+m[1];if(art(id))return go('edit',id);
+    var b=this;b.disabled=true;say('記事を読んでいます（20秒ほど）');
+    try{await light('read',id);await load();if(S.v==='list'){if(art(id))go('edit',id);else{render();say('足せませんでした。','ng')}}}catch(e){b.disabled=false;say(e.message,'ng')}
+  };
+}
+async function form(id){   // 書きかけ → 前に作ったときの中身 → 記事からの下書き の順
+  if(S.forms[id])return S.forms[id];
+  var a=art(id),s=made(id)?await none(file('data/settings/'+id+'.json'),null):null,c=s?s.card:a.card;
+  return S.forms[id]={on:!!c,card:Object.assign({name:'',tag:'イベント',start:'',end:'',time:'',note:'',place:'',addr:''},c||a.card||{}),
+    photos:(s?s.photos:a.photos.slice(0,2)).filter(function(u){return a.photos.indexOf(u)>=0}),old:s,fresh:false,touched:false};
+}
+function same(a,b){return JSON.stringify(a||null)===JSON.stringify(b||null)}
+async function vEdit(){
+  var id=S.id,a=art(id),V=$('#view'),F;V.innerHTML='<div class="g">読み込んでいます</div>';
+  try{F=await form(id)}catch(e){return say(e.message,'ng')}
+  if(S.v!=='edit'||S.id!==id)return;
+  var c=F.card,m=made(id),busy=S.busy===id;
+  var tx=function(k,l,r,ph){return '<label class="l">'+l+'<textarea data-k="'+k+'" rows="'+r+'" placeholder="'+(ph||'')+'">'+esc(c[k])+'</textarea></label>'};
+  var diff=F.old&&(!same(F.old.topic,S.topic)||F.old.editor!==S.common.editor);
+  V.innerHTML='<div class="sw"><button id="back">一覧へ戻る</button></div><p style="margin:0 0 14px"><b>'+esc(a.title)+'</b></p><div class="two"><div class="pv"><div class="sw"><button data-s="1">表</button><button data-s="2">裏</button></div><div id="pv"><div class="no">'+(m?'読み込んでいます':'まだ作っていません')+'</div></div></div><div class="f">'+
+    '<label class="ck"><input type="checkbox" id="on"'+(F.on?' checked':'')+'>情報カードを載せる</label><div id="cd"'+(F.on?'':' hidden')+'>'+
+    tx('name','題名',2)+'<label class="l">種類<select data-k="tag">'+['イベント','新店'].map(function(t){return '<option'+(t===c.tag?' selected':'')+'>'+t+'</option>'}).join('')+'</select></label>'+
+    '<div class="c"><label class="l">始まりの日<input type="date" data-k="start" value="'+esc(c.start)+'"></label><label class="l">終わりの日<input type="date" data-k="end" value="'+esc(c.end)+'"></label></div>'+
+    tx('time','時間',2)+tx('note','時間の補足',1,'例：最終日は18時まで')+tx('place','場所',2)+tx('addr','住所',1)+'</div>'+
+    (a.photos.length?'<div class="g" style="margin-bottom:6px">小さい写真（2枚まで）</div><div class="ph">'+a.photos.map(function(u,i){return '<button data-u="'+i+'" aria-label="写真'+(i+1)+'"><img src="'+esc(u)+'" alt="" loading="lazy"></button>'}).join('')+'</div>':'')+
+    (diff?'<label class="ck"><input type="checkbox" id="fr"'+(F.fresh?' checked':'')+'>いものこちゃんニュースと編集人を今のものにする</label>':'')+
+    '<div class="foot"><button class="p" id="make">'+(m?'紙面を作り直す':'紙面を作る')+'</button>'+(m?'<button id="dl">ダウンロード</button>':'')+'<button id="re">記事を読み直す</button></div></div></div>';
+  $('#back').onclick=function(){go('list')};
+  $('#on').onchange=function(){F.on=this.checked;F.touched=true;$('#cd').hidden=!F.on};
+  all('[data-k]').forEach(function(e){e.oninput=e.onchange=function(){c[e.dataset.k]=e.value;F.touched=true}});
+  if($('#fr'))$('#fr').onchange=function(){F.fresh=this.checked};
+  function marks(){all('.ph button').forEach(function(b){var i=F.photos.indexOf(a.photos[+b.dataset.u]),s=$('span',b);b.className=i>=0?'on':'';b.setAttribute('aria-pressed',i>=0);if(s)s.remove();if(i>=0)b.insertAdjacentHTML('beforeend','<span>'+(i+1)+'</span>')})}
+  all('.ph button').forEach(function(b){b.onclick=function(){var u=a.photos[+b.dataset.u],i=F.photos.indexOf(u);if(i>=0)F.photos.splice(i,1);else{if(F.photos.length>1)F.photos.pop();F.photos.push(u)}F.touched=true;marks()}});marks();
+  function side(n){S.side=n;all('[data-s]').forEach(function(b){b.className=+b.dataset.s===n?'on':''});if(m)pic(id,n)}
+  all('[data-s]').forEach(function(b){b.onclick=function(){side(+b.dataset.s)}});side(S.side);
+  if($('#dl'))$('#dl').onclick=function(){down(id,this)};
+  $('#make').disabled=$('#re').disabled=!!S.busy;$('#make').onclick=function(){make(id)};
+  $('#re').onclick=async function(){
+    var b=this;b.disabled=true;say('記事を読み直しています（20秒ほど）');
+    try{await light('read',id);await load();if(!F.touched&&!F.old)delete S.forms[id];else F.photos=F.photos.filter(function(u){return art(id).photos.indexOf(u)>=0});
+      if(S.v==='edit'&&S.id===id){render();say('読み直しました。紙面に反映するには「紙面を作'+(m?'り直す':'る')+'」を押してください。','ok')}}
+    catch(e){b.disabled=false;say(e.message,'ng')}
+  };
+  if(S.busy&&!busy)say('ほかの記事の紙面を作っています。終わると押せるようになります。');
+}
+var urls={};
+async function pic(id,n){
+  var k=id+'-'+n+'.jpg',sha=S.out[k],B;if(!sha)return;
+  try{if(!urls[sha]){B=await file(k,'out','blob');urls[sha]=URL.createObjectURL(B)}
+    if(S.v==='edit'&&S.id===id&&S.side===n)$('#pv').innerHTML='<img src="'+urls[sha]+'" alt="'+(n===1?'表':'裏')+'の見本">'}
+  catch(e){say('見本を読めませんでした。'+e.message,'ng')}
+}
+async function make(id){
+  var F=S.forms[id],c=F.card;
+  if(F.on&&!c.name.trim())return say('情報カードの題名を入れてください。','ng');
+  if(F.on&&!c.start&&!c.end&&!c.time.trim()&&!c.place.trim())return say('情報カードの日・時間・場所のどれかを入れてください。載せないときは「情報カードを載せる」の印を外してください。','ng');
+  if(F.on&&c.start&&c.end&&c.end<c.start)return say('終わりの日が始まりより前になっています。','ng');
+  S.busy=id;$('#make').disabled=$('#re').disabled=true;
+  var here=function(){return S.v==='edit'&&S.id===id},p={card:F.on?c:null,photos:F.photos};if(F.fresh)p.new_common=true;
+  say('紙面を作っています（1分ほど）。ほかの画面を見ていても大丈夫です。');
+  try{
+    await run('make.yml',{id:String(id),payload:JSON.stringify(p)},function(s){if(here())say('紙面を作っています　'+s+'秒（ふつう1分ほど）')});
+    var r=await file(id+'.json','out');if(!r.ok)throw E(r.msg);
+    await load();delete S.forms[id];S.busy=null;
+    if(here()){render();say('できました。見本を確かめて、ダウンロードしてください。','ok')}else{if(S.v!=='topic'&&S.v!=='set')render();say('「'+art(id).title+'」の紙面ができました。','ok')}
+  }catch(e){S.busy=null;if(here())$('#make').disabled=$('#re').disabled=false;say('紙面を作れませんでした。'+e.message,'ng')}
+}
+async function down(id,b){
+  var t=b.textContent;b.disabled=true;b.textContent='準備中';
+  try{var B=await file(id+'.pdf','out','blob'),u=URL.createObjectURL(new Blob([B],{type:'application/pdf'})),l=document.createElement('a');
+    l.href=u;l.download='旭川経済新聞ペーパー版_'+art(id).date.replace(/-/g,'')+'_'+id+'.pdf';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}
+  catch(e){say('ダウンロードできませんでした。'+e.message,'ng')}
+  b.disabled=false;b.textContent=t;
+}
+
+/* いものこちゃんニュース */
+async function shrink(f){   // 紙面で使う大きさ（縦3:4）に切り抜いて軽くする
+  var u=URL.createObjectURL(f),i=new Image();
+  try{i.src=u;await i.decode()}catch(e){throw E('この写真は読めませんでした。JPEGかPNGで試してください。')}
+  var c=document.createElement('canvas');c.width=480;c.height=640;var k=Math.max(480/i.naturalWidth,640/i.naturalHeight),w=i.naturalWidth*k,h=i.naturalHeight*k,x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,480,640);x.imageSmoothingQuality='high';x.drawImage(i,(480-w)/2,(640-h)/2,w,h);URL.revokeObjectURL(u);
+  for(var q=.85;q>.3;q-=.07){var d=c.toDataURL('image/jpeg',q);if(d.length<58000)break}
+  return d;
+}
+function vTopic(){
+  var t=S.topic||{sub:'',title:'',text:'',url:'',label:''},T=S.tform||(S.tform=Object.assign({},t)),i=function(k,l,n){return '<label class="l"><span>'+l+(n?'（<span data-n="'+k+'"></span>／'+n+'字くらいまで）':'')+'</span>'};
+  $('#view').innerHTML='<div class="two f"><div>'+i('sub','見出し（小）')+'<input data-k="sub"></label>'+i('title','見出し（大）',18)+'<input data-k="title"></label>'+i('text','本文',112)+'<textarea data-k="text" rows="7"></textarea></label></div><div>'+
+    '<div class="g">写真（縦長に切り抜きます）</div><img class="tp" id="tp" alt="今の写真"><div class="sw"><button id="pick">写真を替える</button></div><input type="file" id="fl" accept="image/*" hidden>'+
+    i('url','QRコードの行き先')+'<input data-k="url" inputmode="url"></label>'+i('label','QRコードの下の言葉（2行まで）')+'<textarea data-k="label" rows="2"></textarea></label></div></div><div class="foot"><button class="p" id="save">保存する</button></div><p class="g" style="margin:10px 0 0">次に作る紙面から変わります。</p>';
+  function cnt(){all('[data-n]').forEach(function(e){e.textContent=Math.round(T[e.dataset.n].length-(T[e.dataset.n].match(/[ -~]/g)||[]).length/2)})}
+  all('[data-k]').forEach(function(e){e.value=T[e.dataset.k]||'';e.oninput=function(){T[e.dataset.k]=e.value;cnt()}});cnt();
+  if(T.photo_data)$('#tp').src=T.photo_data;else file(t.photo?'data/'+t.photo:'hinagata/topic.jpg','main','blob').then(function(b){if($('#tp')&&!T.photo_data)$('#tp').src=URL.createObjectURL(b)}).catch(function(){});
+  $('#pick').onclick=function(){$('#fl').click()};
+  $('#fl').onchange=async function(){if(!this.files[0])return;try{T.photo_data=await shrink(this.files[0]);$('#tp').src=T.photo_data;say('')}catch(e){say(e.message,'ng')}};
+  $('#save').onclick=async function(){
+    if(!T.title.trim()||!T.text.trim())return say('見出し（大）と本文を入れてください。','ng');
+    if(!/^https?:\/\/\S+$/.test(T.url.trim()))return say('QRコードの行き先は、http から始まるURLにしてください。','ng');
+    var b=this,p={};['sub','title','text','url','label'].forEach(function(k){p[k]=T[k]});if(T.photo_data)p.photo_data=T.photo_data.split(',')[1];
+    b.disabled=true;say('保存しています（20秒ほど）');
+    try{await light('topic','',p);await load();S.tform=null;if(S.v==='topic')render();say('いものこちゃんニュースを保存しました。','ok')}catch(e){b.disabled=false;say(e.message,'ng')}
+  };
+}
+
+/* 設定・ヘルプ */
+async function minutes(){   // GitHubは1回ごとに分へ切り上げて数える
+  var d=new Date(),q=d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-01',n=0,p=1,j;
+  do{j=await api('/actions/runs?created=%3E%3D'+q+'&per_page=100&page='+p);j.workflow_runs.forEach(function(r){if(r.status==='completed')n+=Math.max(1,Math.ceil((new Date(r.updated_at)-new Date(r.run_started_at))/60000))});p++}while(j.workflow_runs.length===100&&p<=10);
+  return n;
+}
+function vSet(){
+  $('#view').innerHTML='<div class="f"><label class="l">編集人の名前<input id="ed" value="'+esc(S.common.editor)+'"></label><div class="foot" style="margin-top:0"><button class="p" id="save">保存する</button></div></div>'+
+    '<dl style="margin-top:24px"><dt>今月使った時間</dt><dd id="mn">数えています</dd><dd class="g">無料で使えるのは月2,000分です（トピックメモと合わせて）。</dd><dt>合言葉</dt><dd>この端末に入っています。<br><button id="out" style="margin-top:8px">合言葉を入れ直す</button></dd></dl>';
+  minutes().then(function(n){if($('#mn'))$('#mn').textContent='ペーパー版で約'+n+'分'}).catch(function(){if($('#mn'))$('#mn').textContent='数えられませんでした'});
+  $('#save').onclick=async function(){var b=this,v=$('#ed').value.trim();if(!v)return say('名前を入れてください。','ng');b.disabled=true;say('保存しています（20秒ほど）');
+    try{await light('common','',{editor:v});await load();if(S.v==='set')render();say('保存しました。次に作る紙面から変わります。','ok')}catch(e){b.disabled=false;say(e.message,'ng')}};
+  $('#out').onclick=function(){go('token')};
+}
+function vHelp(){
+  $('#view').innerHTML='<dl><dt>紙面を作る</dt><dd>一覧で記事を選び、情報カードと小さい写真を確かめて「紙面を作る」を押します。1分ほどで表と裏の見本が出るので、よければダウンロードしてください。</dd>'+
+  '<dt>直す</dt><dd>「直す」から何度でも作り直せます。残るのは最新の1つだけです。</dd>'+
+  '<dt>記事をあとから直した</dt><dd>本文や見出しは、作り直すと今の記事の内容になります。写真を足したり替えたりしたときは、先に「記事を読み直す」を押してください。</dd>'+
+  '<dt>新しい記事が出てこない</dt><dd>このページを開くと一覧を更新します。10分以内に開き直したときは更新しないので、「一覧を更新」を押してください。</dd>'+
+  '<dt>情報カードの日にち</dt><dd>1日だけの催しは「始まりの日」だけ、「～まで」と出したいときは「終わりの日」だけを入れます。</dd>'+
+  '<dt>いものこちゃんニュース</dt><dd>保存すると、次に作る紙面から変わります。前に作った紙面を直すときは当時のままです。変えたいときは、直す画面に出る「今のものにする」に印を付けてください。</dd></dl>';
+}
+function vToken(){
+  $('#view').innerHTML='<div class="f"><label class="l">合言葉<input id="tk" type="password" autocomplete="off" placeholder="github_pat_"></label><div class="foot" style="margin-top:0"><button class="p" id="save">入れる</button>'+(token?'<button id="cl">この端末から消す</button>':'')+'</div><p class="g" style="margin:12px 0 0">この端末にだけ保存します。</p></div>';
+  $('#save').onclick=async function(){var v=$('#tk').value.trim(),o=token;if(!v)return;token=v;this.disabled=true;try{await load();store(KEY,v);go('list');first()}catch(e){token=o;this.disabled=false;say(e.message,'ng')}};
+  if($('#cl'))$('#cl').onclick=function(){store(KEY,'');token='';S.forms={};S.tform=null;go('token')};
+}
+function first(){if(Date.now()-(+store('paper-updated')||0)>600000)update(true)}
+all('#nav button').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-e],[data-d]');if(!b)return;if(b.dataset.e)go('edit',+b.dataset.e);else down(+b.dataset.d,b)});
+addEventListener('beforeunload',function(e){if(S.busy){e.preventDefault();e.returnValue=''}});
+(async function(){
+  if(!token)return go('token');
+  $('#nav').hidden=false;$('#view').innerHTML='<div class="g">読み込んでいます</div>';
+  try{await load();go('list');first()}catch(e){if(e.status===401||e.status===403||e.status===404)go('token');say(e.message,'ng')}
+})();
+})();
+</script>
+</body>
+</html>
