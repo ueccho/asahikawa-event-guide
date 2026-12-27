@@ -47,6 +47,9 @@ nav button.on{color:#1769c2;font-weight:bold;box-shadow:inset 0 -3px #1769c2}
 .msg.ng{background:#fde8e8;color:#8a1c1c}.msg.ok{background:#e3f4e6;color:#1b6e2d}
 .tp{width:135px;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#e8eaed;display:block;margin-bottom:8px}
 dl{margin:0}dt{font-weight:bold;margin-top:16px}dt:first-child{margin-top:0}dd{margin:2px 0 0}ol{margin:4px 0 0;padding-left:1.6em}
+.done{color:#1b6e2d;font-weight:bold;margin-left:12px}
+.mt{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #d5dae0;background:#fafbfc;padding:14px;max-height:640px;overflow:auto}
+.ct{display:flex;gap:14px;align-items:center;padding:5px 0;border-bottom:1px solid #e6e8eb}.ct span{flex:1;min-width:0;overflow-wrap:anywhere}.ct button{padding:3px 12px}
 [hidden]{display:none!important}
 @media(max-width:720px){.two{grid-template-columns:1fr;gap:18px}.row{flex-wrap:wrap;gap:8px 12px}.row .t{flex-basis:calc(100% - 110px)}.row .a{width:100%}.row .a button{flex:1}.box{padding:14px}}
 </style>
@@ -101,15 +104,17 @@ async function run(wf,inputs,tick){
   }
   throw E('10分たっても終わりませんでした。少し待ってから、このページを読み込み直してください。');
 }
-async function light(kind,id,payload){
+var line=Promise.resolve();
+function light(kind,id,payload){var p=line.then(function(){return light1(kind,id,payload)});line=p.catch(function(){});return p}   // 保存は1つずつ順番に頼む
+async function light1(kind,id,payload){
   var tag=await run('light.yml',{kind:kind,id:String(id||''),payload:JSON.stringify(payload||{})});
   var l=await none(file('data/last.json'),{});if(l.tag===tag)throw E(l.msg);
 }
 
 /* 読み込み */
 async function load(){
-  var r=await Promise.all([file('data/articles.json'),none(api('/git/trees/out'),{tree:[]}),none(file('data/topic.json'),null),none(file('data/common.json'),{})]);
-  S.list=r[0];S.out={};r[1].tree.forEach(function(x){S.out[x.path]=x.sha});S.topic=r[2];S.common=r[3];
+  var r=await Promise.all([file('data/articles.json'),none(api('/git/trees/out'),{tree:[]}),none(file('data/topic.json'),null),none(file('data/common.json'),{}),none(file('data/contacts.json'),[]),none(file('data/reports.json'),{}),none(file('data/mail.json'),{subject:'',body:''})]);
+  S.list=r[0];S.out={};r[1].tree.forEach(function(x){S.out[x.path]=x.sha});S.topic=r[2];S.common=r[3];S.people=r[4];S.done=r[5];S.mail=r[6];
 }
 function art(id){return S.list.filter(function(x){return x.id===id})[0]}
 function made(id){return !!S.out[id+'.pdf']}
@@ -129,13 +134,13 @@ async function update(auto){
 /* 画面 */
 function go(v,id){S.v=v;S.id=id||0;S.side=1;say('');render();scrollTo(0,0)}
 function render(){
-  $('#nav').hidden=!token;all('#nav button').forEach(function(b){b.className=b.dataset.v===(S.v==='edit'?'list':S.v)?'on':''});
-  ({list:vList,edit:vEdit,topic:vTopic,set:vSet,help:vHelp,token:vToken})[S.v]();
+  $('#nav').hidden=!token;all('#nav button').forEach(function(b){b.className=b.dataset.v===(S.v==='edit'||S.v==='mail'?'list':S.v)?'on':''});
+  ({list:vList,edit:vEdit,mail:vMail,topic:vTopic,set:vSet,help:vHelp,token:vToken})[S.v]();
 }
 function vList(){
   $('#view').innerHTML=S.list.slice(0,S.show).map(function(a){var m=made(a.id);
-    return '<div class="row"><img src="'+esc(a.photo)+'" alt="" loading="lazy"><div class="t"><b>'+esc(a.title)+'</b><span class="g">'+day(a.date)+'</span></div><div class="a">'+
-    (m?'<button data-e="'+a.id+'">直す</button><button class="p" data-d="'+a.id+'">ダウンロード</button>':'<button data-e="'+a.id+'">紙面を作る</button>')+'</div></div>'}).join('')+
+    return '<div class="row"><img src="'+esc(a.photo)+'" alt="" loading="lazy"><div class="t"><b>'+esc(a.title)+'</b><span class="g">'+day(a.date)+'</span>'+mark(a.id)+'</div><div class="a">'+
+    (m?'<button data-e="'+a.id+'">直す</button><button class="p" data-d="'+a.id+'">ダウンロード</button>':'<button data-e="'+a.id+'">紙面を作る</button>')+'<button data-m="'+a.id+'">報告メール</button></div></div>'}).join('')+
     '<div class="foot">'+(S.list.length>S.show?'<button id="more">もっと見る</button>':'')+'<button id="up"'+(S.up?' disabled':'')+'>一覧を更新</button></div>'+
     '<div class="foot"><input id="old" placeholder="過去の記事のURLか番号" aria-label="過去の記事のURLか番号"><button id="add">過去の記事を足す</button></div>';
   if($('#more'))$('#more').onclick=function(){S.show+=20;render()};
@@ -217,6 +222,53 @@ async function down(id,b){
   b.disabled=false;b.textContent=t;
 }
 
+/* 報告メール */
+function mark(id){var d=S.done[id];return d?'<span class="done">報告済み '+ +d.at.slice(5,7)+'/'+ +d.at.slice(8)+'</span>':''}
+function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function letter(a,M){
+  var n=new Date(),h=n.getHours(),y=new Date(n);y.setDate(y.getDate()-1);
+  var nm=M.name.trim(),v={'お名前':nm?(/(さん|様|さま|先生|御中|ちゃん|くん|氏)$/.test(nm)?nm:nm+'さん'):'','あいさつ':h>=4&&h<11?'おはようございます':h>=11&&h<18?'こんにちは':'こんばんは','最初の一言':M.first.trim(),
+    '掲載日':a.date===ymd(n)?'本日':a.date===ymd(y)?'昨日':+a.date.slice(5,7)+'月'+ +a.date.slice(8)+'日に','見出し':a.title,'記事のURL':'https://asahikawa.keizai.biz/headline/'+a.id+'/','ヤフーのURL':M.yahoo.trim(),'最後の一言':M.last.trim()};
+  var fill=function(s){return s.replace(/\{([^{}\n]+)\}/g,function(z,k){return k in v?v[k]:z})},p=S.mail.body.split(/(\n{2,})/),o='';
+  for(var i=0;i<p.length;i+=2){   // 空の欄だけの行は消す。ヤフーのURLが空なら、そのまとまりごと消す
+    var sep=p[i+1]||'',gone=function(){var t=/\n*$/.exec(o)[0];if(o&&sep.length>t.length)o=o.slice(0,o.length-t.length)+sep};   // 消したあとの行間は広いほうに合わせる
+    if(!v['ヤフーのURL']&&p[i].indexOf('{ヤフーのURL}')>=0){gone();continue}
+    var L=p[i].split('\n').filter(function(s){var m=/^\s*\{([^{}]+)\}\s*$/.exec(s);return !(m&&m[1] in v&&!v[m[1]])});
+    if(L.length)o+=fill(L.join('\n'))+sep;else gone();
+  }
+  return {subject:fill(S.mail.subject),body:o.trim()};
+}
+function vMail(){
+  var id=S.id,a=art(id),K='paper-mail-'+id,M,c=a.card,done=S.done[id];try{M=JSON.parse(store(K))}catch(e){}
+  if(!M)M={name:'',org:'',mail:'',first:'',yahoo:'',last:c&&c.tag==='イベント'&&(c.end||c.start)>=ymd(new Date())?'ご盛会を祈念いたしております':''};
+  var i=function(k,l,x){return '<label class="l">'+l+'<input data-k="'+k+'" '+(x||'')+' value="'+esc(M[k])+'"></label>'};
+  $('#view').innerHTML='<div class="sw"><button id="back">一覧へ戻る</button></div><p style="margin:0 0 14px"><b>'+esc(a.title)+'</b>'+mark(id)+(done?'<span class="g">　'+esc(done.to.join('、'))+'</span>':'')+'</p><div class="two"><div class="f">'+
+    (S.people.length?'<label class="l">登録した相手から選ぶ<select id="who"><option value="">選んでください</option>'+S.people.map(function(p,n){return '<option value="'+n+'">'+esc(p.name+(p.org?'（'+p.org+'）':''))+'</option>'}).join('')+'</select></label>':'')+
+    '<div class="c">'+i('name','お名前（さんは自動で付きます）')+i('org','会社・団体名')+'</div>'+i('mail','メールアドレス','type="email"')+
+    '<label class="l">最初の一言<textarea data-k="first" rows="2" placeholder="例：イラスト展、本日からですね">'+esc(M.first)+'</textarea></label>'+
+    i('yahoo','ヤフーのURL','inputmode="url"')+'<div class="sw"><button id="ya">ヤフーで記事を探す</button></div><label class="l">最後の一言<textarea data-k="last" rows="2">'+esc(M.last)+'</textarea></label></div>'+
+    '<div><div class="g" style="margin-bottom:6px">件名：<span id="sj"></span></div><div class="mt" id="mt"></div></div></div>'+
+    '<div class="foot"><button class="p" id="op">メールで開く</button><button id="cp">本文をコピー</button><button id="dn">'+(done?'この相手にも報告済みにする':'報告済みにする')+'</button>'+(done?'<button id="un">報告済みを取り消す</button>':'')+'</div>';
+  function show(){var x=letter(a,M);$('#sj').textContent=x.subject;$('#mt').textContent=x.body;return x}
+  function keep(){store(K,JSON.stringify(M));show()}
+  show();$('#back').onclick=function(){go('list')};
+  all('[data-k]').forEach(function(e){e.oninput=function(){M[e.dataset.k]=e.value;say('');keep()}});
+  if($('#who'))$('#who').onchange=function(){var p=S.people[this.value];if(!p)return;['name','org','mail'].forEach(function(k){M[k]=p[k];$('[data-k="'+k+'"]').value=p[k]});keep()};
+  $('#ya').onclick=function(){window.open('https://news.yahoo.co.jp/search?ei=utf-8&p='+encodeURIComponent(a.title.split(/[　 ]/)[0]),'_blank','noopener')};
+  function person(){   // 新しい相手や、変わった相手だけ残す
+    var p={name:M.name.trim(),org:M.org.trim(),mail:M.mail.trim()};if(!p.name||S.people.some(function(x){return same(x,p)}))return;
+    var k=function(x){return (x.mail||x.name).toLowerCase()};S.people=[p].concat(S.people.filter(function(x){return k(x)!==k(p)}));
+    light('contact','',p).catch(function(e){S.people=S.people.filter(function(x){return x!==p});say('相手を登録できませんでした。'+e.message,'ng')});
+  }
+  function ok(m){if(!M.name.trim()){say('お名前を入れてください。','ng');return false}if(m&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(M.mail.trim())){say('メールアドレスを確かめてください。','ng');return false}return true}
+  $('#op').onclick=function(){if(!ok(true))return;var x=show(),l=document.createElement('a');
+    l.href='mailto:'+encodeURIComponent(M.mail.trim()).replace(/%40/g,'@')+'?subject='+encodeURIComponent(x.subject)+'&body='+encodeURIComponent(x.body.replace(/\n/g,'\r\n'));l.click();person();say('メールを開きました。送り終わったら「報告済みにする」を押してください。')};
+  $('#cp').onclick=async function(){if(!ok())return;try{await navigator.clipboard.writeText(show().body);person();say('本文をコピーしました。送り終わったら「報告済みにする」を押してください。')}catch(e){say('コピーできませんでした。右の文面を選んでコピーしてください。','ng')}};
+  async function rep(b,p,t){b.disabled=true;say('保存しています（20秒ほど）');try{await light('report',id,p);S.done=await file('data/reports.json');if(S.v==='mail'&&S.id===id)render();else if(S.v==='list')render();say(t,'ok')}catch(e){b.disabled=false;say(e.message,'ng')}}
+  $('#dn').onclick=function(){if(!ok())return;person();rep(this,{to:M.name.trim()},'報告済みにしました。')};
+  if($('#un'))$('#un').onclick=function(){rep(this,{undo:true},'取り消しました。')};
+}
+
 /* いものこちゃんニュース */
 async function shrink(f){   // 紙面で使う大きさ（縦3:4）に切り抜いて軽くする
   var u=URL.createObjectURL(f),i=new Image();
@@ -252,11 +304,16 @@ async function minutes(){   // GitHubは1回ごとに分へ切り上げて数え
   return n;
 }
 function vSet(){
-  $('#view').innerHTML='<div class="f"><label class="l">編集人の名前<input id="ed" value="'+esc(S.common.editor)+'"></label><div class="foot" style="margin-top:0"><button class="p" id="save">保存する</button></div></div>'+
-    '<dl style="margin-top:24px"><dt>今月使った時間</dt><dd id="mn">数えています</dd><dd class="g">無料で使えるのは月2,000分です（トピックメモと合わせて）。</dd><dt>合言葉</dt><dd>この端末に入っています。<br><button id="out" style="margin-top:8px">合言葉を入れ直す</button></dd></dl>';
+  $('#view').innerHTML='<div class="f"><label class="l">編集人の名前<input id="ed" value="'+esc(S.common.editor)+'"></label><div class="foot" style="margin-top:0"><button class="p" id="save">保存する</button></div>'+
+    '<label class="l" style="margin-top:26px">報告メールの件名<input id="ms" value="'+esc(S.mail.subject)+'"></label><label class="l">報告メールの本文（{ }の所は、記事や入れた言葉に置き換わります）<textarea id="mb" rows="12">'+esc(S.mail.body)+'</textarea></label><div class="foot" style="margin-top:0"><button class="p" id="mv">保存する</button></div></div>'+
+    '<dl style="margin-top:24px"><dt>報告メールの相手</dt><dd id="ps">'+(S.people.map(function(p,n){return '<div class="ct"><span>'+esc([p.name,p.org,p.mail].filter(Boolean).join('　'))+'</span><button data-x="'+n+'">消す</button></div>'}).join('')||'まだいません。報告メールを作ると、ここに残ります。')+'</dd><dt>今月使った時間</dt><dd id="mn">数えています</dd><dd class="g">無料で使えるのは月2,000分です（トピックメモと合わせて）。</dd><dt>合言葉</dt><dd>この端末に入っています。<br><button id="out" style="margin-top:8px">合言葉を入れ直す</button></dd></dl>';
   minutes().then(function(n){if($('#mn'))$('#mn').textContent='ペーパー版で約'+n+'分'}).catch(function(){if($('#mn'))$('#mn').textContent='数えられませんでした'});
   $('#save').onclick=async function(){var b=this,v=$('#ed').value.trim();if(!v)return say('名前を入れてください。','ng');b.disabled=true;say('保存しています（20秒ほど）');
     try{await light('common','',{editor:v});await load();if(S.v==='set')render();say('保存しました。次に作る紙面から変わります。','ok')}catch(e){b.disabled=false;say(e.message,'ng')}};
+  $('#mv').onclick=async function(){var b=this,p={subject:$('#ms').value.trim(),body:$('#mb').value.trim()};if(!p.subject||!p.body)return say('件名と本文を入れてください。','ng');b.disabled=true;say('保存しています（20秒ほど）');
+    try{await light('mail','',p);S.mail=p;b.disabled=false;say('報告メールの型を保存しました。','ok')}catch(e){b.disabled=false;say(e.message,'ng')}};
+  all('[data-x]').forEach(function(b){b.onclick=async function(){var p=S.people[+b.dataset.x];b.disabled=true;say('消しています（20秒ほど）');
+    try{await light('contact_del','',p);S.people=S.people.filter(function(x){return x!==p});if(S.v==='set')render();say(p.name+'さんの登録を消しました。','ok')}catch(e){b.disabled=false;say(e.message,'ng')}}});
   $('#out').onclick=function(){go('token')};
 }
 function vHelp(){
@@ -266,6 +323,7 @@ function vHelp(){
   '<dt>新しい記事が出てこない</dt><dd>このページを開くと一覧を更新します。10分以内に開き直したときは更新しないので、「一覧を更新」を押してください。</dd>'+
   '<dt>情報カードの日にち</dt><dd>1日だけの催しは「始まりの日」だけ、「～まで」と出したいときは「終わりの日」だけを入れます。</dd>'+
   '<dt>いものこちゃんニュース</dt><dd>保存すると、次に作る紙面から変わります。前に作った紙面を直すときは当時のままです。変えたいときは、直す画面に出る「今のものにする」に印を付けてください。</dd>'+
+  '<dt>報告メール</dt><dd>一覧の「報告メール」で、相手と一言を入れて「メールで開く」を押します。Macのメールが開くので、確かめて自分で送ってください。送ったら「報告済みにする」を押すと、一覧に印が付きます。PDFを付けるときは、ダウンロードしたものをメールに入れてください。</dd>'+
   '<dt>「合言葉が使えません」と出た</dt><dd>たいていは期限切れです。パソコンで新しい合言葉を作って入れ直します。<ol><li>github.com にログインし、右上の丸いアイコン → Settings を押す</li><li>左の一番下の Developer settings → Personal access tokens → Fine-grained tokens と進む</li><li>右上の Generate new token を押す（パスワードを聞かれたら入れる）</li><li>Token name に paper と日付を入れる（前と同じ名前は使えません）</li><li>Expiration で期限を選ぶ（1年くらいの長めが楽です）</li><li>Repository access で Only select repositories を選び、asahikawa-paper だけを選ぶ</li><li>Permissions で、Actions を Read and write、Contents を Read-only にする</li><li>Generate token を押し、出てきた github_pat_ で始まる文字をコピーする（一度しか出ません）</li><li>このページの「設定」→「合言葉を入れ直す」に貼って「入れる」を押す</li></ol></dd></dl>';
 }
 function vToken(){
@@ -275,7 +333,7 @@ function vToken(){
 }
 function first(){if(Date.now()-(+store('paper-updated')||0)>600000)update(true)}
 all('#nav button').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
-document.addEventListener('click',function(e){var b=e.target.closest('[data-e],[data-d]');if(!b)return;if(b.dataset.e)go('edit',+b.dataset.e);else down(+b.dataset.d,b)});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-e],[data-d],[data-m]');if(!b)return;if(b.dataset.m)return go('mail',+b.dataset.m);if(b.dataset.e)go('edit',+b.dataset.e);else down(+b.dataset.d,b)});
 addEventListener('beforeunload',function(e){if(S.busy){e.preventDefault();e.returnValue=''}});
 (async function(){
   if(!token)return go('token');
