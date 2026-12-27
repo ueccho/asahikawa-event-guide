@@ -150,7 +150,7 @@ function item(x){ // 1件1行：ボタン｜日付｜題と、足りないこと
   const a=s==="passed"?`<span>見送りました</span><button class="u" data-a="back" data-k="${id}">元に戻す</button>`
     :s==="want"?`<span>ドラフトに移しました</span><button class="u" data-a="back" data-k="${id}">取り消す</button>`
     :`${x.category==="情報待ち"?"<span></span>":`<button class="go" data-a="give" data-k="${id}">プロジェクトで書く</button>`}<button data-a="ask" data-k="${id}">見送る</button>`;
-  const n=esc((x.related?"関係あり。":"")+(x.category==="書ける"?x.why:x.hint));
+  const n=esc((x.embargo&&x.embargo>today()?`${sd(x.embargo)}解禁。`:"")+(x.related?"関係あり。":"")+(x.category==="書ける"?x.why:x.hint));
   return `<article class="r"><div class="l"><div class="c">${tag(x.category,cat===x.category,"c")}</div>${title(x)}<span class="n">${n}</span></div>${dates(x)}<div class="a">${a}</div></div>${ask[x.id]?`<div class="x"><label for="r-${id}">見送る理由（書かなくてもよい）</label><input id="r-${id}" placeholder="例：チェーン店の話はいらない"><div class="b"><button class="go" data-a="pass" data-k="${id}">見送る</button><button data-a="no" data-k="${id}">やめる</button></div></div>`:""}${open[x.id]?`<div class="x">${mi?`<p><b>開店${esc(mi.name)}（${sd(mi.date)}）</b>　載せられる期間：${sd(mi.from)}〜${sd(mi.to)}</p>`:""}${detail(x)}</div>`:""}</article>`}
 const V={
 neta(){
