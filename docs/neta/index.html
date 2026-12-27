@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>旭経編集部</title>
+<title>旭川経済新聞 AI編集部</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15181d);--ink:light-dark(#1c1f24,#eceef1);--sub:light-dark(#5a616b,#a9b0ba);--line:light-dark(#d9dde2,#343a43);--blue:light-dark(#1769c2,#7db7f5);--fill:#1769c2;--soft:light-dark(#eef4fb,#1e2935)}
 *{box-sizing:border-box;min-width:0}
@@ -15,7 +15,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 :focus-visible{outline:3px solid #f2a900;outline-offset:2px}
 header{background:var(--fill);color:#fff;padding:14px 0 0}
 .h{display:flex;justify-content:space-between;align-items:center;gap:10px}
-h1{margin:0;font-size:20px;line-height:1.3}
+h1{margin:0;font-size:20px;line-height:1.3;display:flex;align-items:center;gap:10px}h1 img{height:40px;flex:none}
 .h button{background:none;border:0;color:#fff;text-decoration:underline;padding:4px 0}
 nav{display:flex}
 nav button{flex:1;background:none;border:0;border-bottom:4px solid transparent;color:#fff;padding:8px 2px}
@@ -29,28 +29,27 @@ h3{font-size:16px;margin:0}
 .cat button{border:1px solid var(--line);background:var(--bg);border-radius:22px;padding:6px 16px}
 .cat button[aria-pressed=true]{background:var(--soft);border-color:var(--blue);color:var(--blue);font-weight:700}
 .r{padding:0}
-.l{display:grid;grid-template-columns:auto 92px minmax(0,1fr);gap:0 14px;align-items:center;padding:7px 0}
-.l .t{grid-column:3;grid-row:1;background:none;border:0;text-align:left;padding:0;min-height:38px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:center}
+.l{display:grid;grid-template-columns:240px 92px 64px minmax(0,1fr);gap:0 14px;align-items:center;padding:7px 0}
+.l .t{grid-column:4;grid-row:1;background:none;border:0;text-align:left;padding:0;min-height:38px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:center}
 .l h3{font-size:18px;line-height:1.4}.l .t:hover h3{color:var(--blue);text-decoration:underline}
 .l .n{color:var(--sub);font-size:14px;line-height:1.45}
 .l .d{grid-column:2;grid-row:1;font-size:14px;line-height:1.4;white-space:nowrap}
+.l .f{grid-column:3;grid-row:1;font-size:14px;white-space:nowrap}.l .n b{color:var(--ink)}
 .l .a{grid-column:1;grid-row:1;display:flex;gap:6px;width:240px;align-items:center;font-size:14px;justify-content:space-between}
 .l .a button,.l .a a{min-height:36px;border-radius:7px;padding:5px 10px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
 .l .a .go{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:700}
 .l .a a{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
 a.t{color:inherit;text-decoration:none}
-.so{display:flex;gap:18px;margin-bottom:4px}
-.so button{background:none;border:0;padding:0;font-size:14px;color:var(--blue);text-decoration:underline}
-.so button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:none}
-.g{max-width:42em}.g h4{font-size:15px;margin:20px 0 4px;color:var(--blue)}.g .hd{font-size:20px;font-weight:700;line-height:1.5;margin:14px 0 8px}
-.g .p{margin:0 0 12px;line-height:1.85}.g mark{background:light-dark(#fff1a8,#5c4d00);color:inherit}
-summary{cursor:pointer;color:var(--blue);padding:10px 0;margin-top:10px}
+.hd{display:grid;grid-template-columns:240px 92px 64px minmax(0,1fr);gap:0 14px}
+.hd button{background:none;border:0;padding:0;text-align:left;font-size:14px;color:var(--sub);white-space:nowrap}.hd button[aria-pressed=true]{color:var(--blue);font-weight:700}
+.hd button:first-child{grid-column:2}.hd button+button{grid-column:3}.hd .one{grid-column:3!important}
 .l .a .u{border:0;background:none;color:var(--blue);text-decoration:underline;padding:5px 0}
 .x{background:var(--soft);border-radius:8px;padding:4px 16px 14px;margin:0 0 10px}
 @media(max-width:760px){
-.l{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:11px 0 10px}
-.l .t{grid-column:1/-1;grid-row:1;grid-template-columns:minmax(0,1fr);min-height:0}
-.l .d{grid-column:1;grid-row:2}.l .a{grid-column:2;grid-row:2;width:auto;min-height:40px}
+.l{grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:11px 0 10px}
+.l .t{margin-bottom:4px;grid-column:1/-1;grid-row:1;grid-template-columns:minmax(0,1fr);min-height:0}
+.l .d{grid-column:1;grid-row:2;align-self:end}.l .f{grid-column:1;grid-row:3;align-self:start}.l .a{grid-column:2;grid-row:2/4;width:auto;min-height:40px}
+.l [data-l]:not(:empty)::before{content:attr(data-l) " ";color:var(--sub)}.hd{display:flex;gap:20px}
 .l .a button,.l .a a{min-height:40px}.cat{gap:6px}.cat button{padding:6px 12px;font-size:15px}}
 article p{margin:2px 0 0}.s{color:var(--sub)}
 .b{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
@@ -69,7 +68,7 @@ dl{margin:8px 0 0}dt{font-weight:700;margin-top:8px}dd{margin:0}
 </head>
 <body>
 <header><div class="w">
-<div class="h"><h1>旭経編集部</h1><button id="help">ヘルプ</button></div>
+<div class="h"><h1><img src="pinbird.svg" alt="">旭川経済新聞　AI編集部</h1><button id="help">ヘルプ</button></div>
 <nav role="tablist"><button role="tab" data-t="draft">ドラフト</button><button role="tab" data-t="neta">ネタ帳</button><button role="tab" data-t="news">新聞の見出し</button></nav>
 </div></header>
 <main class="w" id="m"></main>
@@ -80,7 +79,7 @@ const REPO="ueccho/asahikawa-neta",API="https://api.github.com/repos/"+REPO,K="n
 const m=document.getElementById("m"),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const url=u=>/^https?:\/\//.test(u)?esc(u):"#";
-let tab="neta",cat="書ける",paper="",say="",mat=null,sort=store.get("neta_sort")==="new"?"new":"day",text={},D=null,err="",note="",ask={},open={},ops=[];
+let tab="neta",cat="",paper="",say="",mat=null,sort=/^(day|got)-?$/.test(store.get("neta_sort"))?store.get("neta_sort"):"day",nsort="got-",D=null,err="",note="",ask={},open={},ops=[];
 try{ops=JSON.parse(store.get(Q)||"[]")}catch{}
 const ST={pass:"passed",want:"want",back:"open",done:"done"};
 const gh=(p,o={})=>fetch(API+p,{cache:"no-store",...o,headers:{Authorization:"Bearer "+store.get(K),Accept:"application/vnd.github.raw+json","X-GitHub-Api-Version":"2022-11-28",...o.headers}});
@@ -89,8 +88,8 @@ async function load(quiet){
   if(!store.get(K)){draw();return}
   try{
     const neta=await file("neta.json");D=D||{};
-    const [news,patrol,stats,drafts]=await Promise.all([file("news.json",[]),file("patrol.json",{sources:[]}),file("stats.json",[]),file("drafts/index.json",{})]);
-    D={neta,news,patrol,stats,drafts};err="";
+    const [news,patrol,stats]=await Promise.all([file("news.json",[]),file("patrol.json",{sources:[]}),file("stats.json",[])]);
+    D={neta,news,patrol,stats};err="";
     // もう書きこまれた操作は、待ちの列から外す
     ops=ops.filter(o=>{const x=neta.find(y=>y.id===o.id);return x&&x.status!==ST[o.do]&&!(o.do==="back"&&x.status==="rest")});store.set(Q,JSON.stringify(ops));
   }catch(e){if(!quiet)err=e.code===401?"合言葉が違うか、期限が切れています。":e.code===403||e.code===404?"この合言葉では、ネタ帳を開けません。合言葉を作るときに asahikawa-neta を選んだか、確かめてください。":"読みこめませんでした。電波の具合を見て、開き直してください。";if(!D||!D.neta)D=null}
@@ -111,11 +110,6 @@ function give(id){
   if(now(x)==="want")draw();else act(id,"want");
 }
 let timer=0,tries=0;
-async function word(id){
-  const g=D.drafts[id];note="Wordを取り出しています";draw();
-  try{const r=await gh("/contents/"+g.file);if(!r.ok)throw 0;const u=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})),a=document.createElement("a");a.href=u;a.download=g.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);note=""}
-  catch{note="Wordを取り出せませんでした。もう一度押してください。"}
-  draw()}
 async function send(){ // まだ書きこまれていない操作を全部まとめて送る（続けて押しても抜けない）
   if(!ops.length)return;
   note="";
@@ -136,56 +130,41 @@ function detail(x){
   const li=a=>`<ul>${a.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`,row=(t,h)=>h?`<dt>${t}</dt><dd>${h}</dd>`:"";
   return `<dl>${row("どこが面白いか",esc(x.why))}${row("いつ",esc(x.when))}${row("どこで",esc(x.where))}${row("分かっていること",x.facts?.length?li(x.facts.map(f=>f.t+(f.image?"（画像から読んだもの。要確認）":""))):"")}${row("足りないこと",x.missing?.length?li(x.missing):"")}${row("食い違い",x.conflicts?.length?li(x.conflicts):"")}${row("電話",x.phone?`<a href="tel:${esc(x.phone.replace(/[^\d+]/g,""))}">${esc(x.phone)}</a>`:"")}${row("自社記事との重なり",esc(x.overlap))}${row("出典",`<ul>${(x.sources||[]).map(s=>`<li>${esc(s.kind)}：<a href="${url(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name||"開く")}</a></li>`).join("")}${(x.sns||[]).map(u=>`<li>公式SNSらしいもの：<a href="${url(u)}" target="_blank" rel="noopener noreferrer">開く</a></li>`).join("")}</ul>`)}</dl>`}
 const sd=d=>d?`${+d.slice(5,7)}/${+d.slice(8)}`:"";
-// 日付の欄：開催日・開店日。開店の節目で再び出たものだけは、載せられる期限
+// 日付の欄：開催日・開店日。開店の節目で再び出たものだけは、載せられる期限。並べるときも、欄に見えている日付を使う
 const day=x=>{if(x.mile)return `<b>${esc(x.mile.name)}</b> ${sd(x.mile.to)}まで`;const a=x.start||x.opened||"",z=x.end||"";return !a?(z?`〜${sd(z)}`:""):!z||a===z?sd(a):a<today()?`〜${sd(z)}`:`${sd(a)}〜${sd(z)}`};
-// 近い順：これから始まるものは始まる日、始まっているものは終わる日。もう開いていて終わりのないもの、日付のないものは後ろ
-const near=x=>{const t=today(),a=x.start||x.opened||"";return x.mile?"0"+x.mile.to:a>=t?"0"+a:x.end>=t?"0"+x.end:a?"1":"2"};
+const dkey=x=>{const a=x.start||x.opened||"";return x.mile?x.mile.to:!a||(x.end&&a<today())?x.end||"":a};
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
+const dates=x=>`<div class="d"${x.mile?"":' data-l="開催"'}>${day(x)}</div><div class="f" data-l="取得">${sd(x.first)}</div>`;
+// 見出しを押すと並べ替え、もう一度押すと逆順。日付のないものは、いつも最後
+const head=(L=[["day","開催日"],["got","取得日"]],by=sort)=>`<div class="hd">${L.map(([k,t])=>{const on=by.replace("-","")===k||L.length<2,up=!by.endsWith("-");return `<button data-s="${k}" aria-pressed="${on}" aria-label="${t}で並べ替え${on?up?"（今は古い順）":"（今は新しい順）":""}"${L.length<2?' class="one"':""}>${t}${on?up?" ▲":" ▼":""}</button>`}).join("")}</div>`;
+const order=(L,k)=>{const f=k==="got"?x=>x.first||"":dkey,v=sort.endsWith("-")?-1:1;return [...L].sort((a,b)=>!f(a)!==!f(b)?(f(a)?-1:1):cmp(f(a),f(b))*v||cmp(dkey(a)||"9",dkey(b)||"9")||cmp(a.id,b.id))};
 const chips=(L,on,at)=>`<div class="cat">${L.map(([v,t,n])=>`<button data-${at}="${esc(v)}" aria-pressed="${v===on}">${esc(t)} ${n}</button>`).join("")}</div>`;
-function read(x){ // ドラフトをこのページで読む
-  const g=text[x.id],q=t=>esc(t).replace(/【.*?】/g,"<mark>$&</mark>"),li=a=>`<ul>${a.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
-  if(!g||g.wait)return `<p>読みこんでいます</p>`;
-  if(g.bad)return `<p>読みこめませんでした。一度閉じて、もう一度「読む」を押してください。</p>`;
-  const d=g.d,s=d.sheet||{},nt=[...(d.title_note?[`見出しを地名で始めなかった理由：${d.title_note}`]:[]),...(d.notes||[])];
-  return `<div class="g"><p class="hd">${q(d.title)}</p>${d.art.map(p=>`<p class="p">　${q(p)}</p>`).join("")}
-${nt.length?`<h4>デスクからの注意</h4>${li(nt)}`:""}
-<h4>電話取材シート</h4><p><b>${esc(s.name||x.title)}</b>　${s.tel?`<a href="tel:${esc(s.tel.replace(/[^\d+]/g,""))}">${esc(s.tel)}</a>`:"電話番号は見つかっていません"}</p>${s.sub?`<p>${esc(s.sub.includes("つながらない")?s.sub:"つながらないとき　"+s.sub)}</p>`:""}
-${s.comments?.length?`<p><b>コメントを取る</b></p>${li(s.comments.slice(0,3).map(c=>`${c.q}（${c.to||""}）`))}`:""}
-${s.yes?.length||s.ask?.length?`<p><b>事実を確認する</b></p>${li([...(s.yes||[]).slice(0,3),...(s.ask||[]).slice(0,5)])}`:""}</div>`}
-async function fetchText(id){
-  const at=D.drafts[id]?.at;if(text[id]?.at===at&&!text[id].bad)return;
-  text[id]={at,wait:1};
-  try{const r=await gh(`/contents/drafts/files/${id}.json`);if(!r.ok)throw 0;text[id]={at,d:(await r.json()).draft}}catch{text[id]={at,bad:1}}
-  draw()}
 function item(x){ // 1件1行：ボタン｜日付｜題と、足りないこと
   const s=now(x),id=esc(x.id),mi=x.mile;
   const a=s==="passed"?`<span>見送りました</span><button class="u" data-a="back" data-k="${id}">元に戻す</button>`
     :s==="want"?`<span>ドラフトに移しました</span><button class="u" data-a="back" data-k="${id}">取り消す</button>`
     :`${x.category==="情報待ち"?"<span></span>":`<button class="go" data-a="give" data-k="${id}">プロジェクトで書く</button>`}<button data-a="ask" data-k="${id}">見送る</button>`;
-  const n=(x.related?"関係あり。":"")+(x.category==="書ける"?x.why:x.hint);
-  return `<article class="r"><div class="l"><button class="t" data-a="open" data-k="${id}" aria-expanded="${!!open[x.id]}"><h3>${esc(x.title)}</h3><span class="n">${esc(n)}</span></button><div class="d">${day(x)}</div><div class="a">${a}</div></div>${ask[x.id]?`<div class="x"><label for="r-${id}">見送る理由（書かなくてもよい）</label><input id="r-${id}" placeholder="例：チェーン店の話はいらない"><div class="b"><button class="go" data-a="pass" data-k="${id}">見送る</button><button data-a="no" data-k="${id}">やめる</button></div></div>`:""}${open[x.id]?`<div class="x">${mi?`<p><b>開店${esc(mi.name)}（${md(mi.date)}）</b>　載せられる期間：${md(mi.from)}〜${md(mi.to)}</p>`:""}${detail(x)}</div>`:""}</article>`}
+  const n=(cat?"":`<b>${esc(x.category)}</b>　`)+esc((x.related?"関係あり。":"")+(x.category==="書ける"?x.why:x.hint));
+  return `<article class="r"><div class="l"><button class="t" data-a="open" data-k="${id}" aria-expanded="${!!open[x.id]}"><h3>${esc(x.title)}</h3><span class="n">${n}</span></button>${dates(x)}<div class="a">${a}</div></div>${ask[x.id]?`<div class="x"><label for="r-${id}">見送る理由（書かなくてもよい）</label><input id="r-${id}" placeholder="例：チェーン店の話はいらない"><div class="b"><button class="go" data-a="pass" data-k="${id}">見送る</button><button data-a="no" data-k="${id}">やめる</button></div></div>`:""}${open[x.id]?`<div class="x">${mi?`<p><b>開店${esc(mi.name)}（${md(mi.date)}）</b>　載せられる期間：${md(mi.from)}〜${md(mi.to)}</p>`:""}${detail(x)}</div>`:""}</article>`}
 const V={
 neta(){
   const all=D.neta.filter(x=>now(x)==="open"||ops.some(o=>o.id===x.id));
   const n=c=>all.filter(x=>x.category===c&&now(x)==="open").length;
-  if(!all.some(x=>x.category===cat))cat=(CAT.find(([c])=>n(c))||CAT[0])[0];
-  const l=all.filter(x=>x.category===cat).sort((a,b)=>sort==="new"?cmp(b.first,a.first)||cmp(b.id,a.id):cmp(near(a),near(b)));
-  const h=all.length?`${chips(CAT.map(([c])=>[c,c,n(c)]),cat,"c")}<div class="so">${[["day","日付が近い順"],["new","新しく拾った順"]].map(([v,t])=>`<button data-s="${v}" aria-pressed="${v===sort}">${t}</button>`).join("")}</div>${l.map(item).join("")}`:"";
+  if(!all.some(x=>x.category===cat))cat="";
+  const l=order(all.filter(x=>!cat||x.category===cat),sort.replace("-",""));
+  const h=all.length?`${chips([["","すべて",all.filter(x=>now(x)==="open").length],...CAT.map(([c])=>[c,c,n(c)])],cat,"c")}${head()}${l.map(item).join("")}`:"";
   const bad=(D.patrol.sources||[]).filter(s=>!s.ok).map(s=>s.name),st=D.stats.slice(-7).reverse(),ps=D.neta.filter(x=>x.status==="passed"&&!ops.some(o=>o.id===x.id)).slice(-10).reverse();
   return (h||`<p>今はネタがありません。夜の自動の作業で増えます。</p>`)
    +(ps.length?`<section><h2>最近見送ったもの</h2>${ps.map(x=>`<article><h3>${esc(x.title)}</h3><p>${esc(x.reason||"理由なし")}</p><button class="lk" data-a="back" data-k="${esc(x.id)}">元に戻す</button></article>`).join("")}</section>`:"")
    +`<section><h2>夜の作業の記録</h2>${st.length?`<ul>${st.map(s=>`<li>${md(s.date)}：新しい見出し${s.new||0}件、調べた話${s.picked||0}件、次に回した話${s.later||0}件、約${s.yen}円</li>`).join("")}</ul>`:"<p>まだありません</p>"}${bad.length?`<p>読めなかったサイト：${esc(bad.join("、"))}</p>`:""}</section>`},
 draft(){
-  const L=D.neta.filter(x=>now(x)==="want").sort((a,b)=>cmp(near(a),near(b))),has=x=>D.drafts[x.id]?.state==="ok";
-  const row=x=>{const id=esc(x.id),g=has(x)?D.drafts[x.id]:null;return `<article class="r"><div class="l"><button class="t" data-a="open" data-k="${id}" aria-expanded="${!!open[x.id]}"><h3>${esc(g?g.title:x.title)}</h3><span class="n">${g?`本文${g.chars}字${g.notes?`、デスクからの注意${g.notes}件`:""}`:esc(x.why)}</span></button><div class="d">${day(x)}</div><div class="a">${g?`<button class="go" data-a="open" data-k="${id}">${open[x.id]?"閉じる":"読む"}</button><button data-a="word" data-k="${id}">Wordを開く</button>`:`<button class="go" data-a="give" data-k="${id}">プロジェクトで書く</button><button data-a="done" data-k="${id}">済みにする</button>`}</div></div>${open[x.id]?`<div class="x"><div class="b">${g?`<button data-a="give" data-k="${id}">プロジェクトで書く</button><button data-a="done" data-k="${id}">済みにする</button>`:""}<button data-a="back" data-k="${id}">ネタ帳に戻す</button></div>${g?read(x)+`<details><summary>ネタ帳の内容と出典</summary>${detail(x)}</details>`:detail(x)}</div>`:""}</article>`};
-  const a=L.filter(x=>!has(x)),b=L.filter(has);
-  return (a.length?`<section><h2>プロジェクトで書いているもの（${a.length}件）</h2><p>載せたら「済みにする」を押すと、ここから消えます</p>${a.map(row).join("")}</section>`:"")
-   +(b.length?`<section><h2>自動で作ったドラフト（${b.length}件）</h2>${b.map(row).join("")}</section>`:"")
-   ||`<p>まだありません。ネタ帳で「プロジェクトで書く」を押すと、ここに出ます。</p>`},
+  const L=order(D.neta.filter(x=>now(x)==="want"),sort.replace("-",""));
+  return L.length?`<section><h2>プロジェクトで書いているもの（${L.length}件）</h2><p>載せたら「済みにする」を押すと、ここから消えます</p>${head()}${L.map(x=>{const id=esc(x.id);return `<article class="r"><div class="l"><button class="t" data-a="open" data-k="${id}" aria-expanded="${!!open[x.id]}"><h3>${esc(x.title)}</h3><span class="n">${esc(x.why)}</span></button>${dates(x)}<div class="a"><button class="go" data-a="give" data-k="${id}">プロジェクトで書く</button><button data-a="done" data-k="${id}">済みにする</button></div></div>${open[x.id]?`<div class="x"><div class="b"><button data-a="back" data-k="${id}">ネタ帳に戻す</button></div>${detail(x)}</div>`:""}</article>`}).join("")}</section>`
+   :`<p>まだありません。ネタ帳で「プロジェクトで書く」を押すと、ここに出ます。</p>`},
 news(){
   const N=D.news,P=[...new Set(N.map(n=>n.src))];if(!N.length)return "<p>まだありません</p>";if(paper&&!P.includes(paper))paper="";
-  return chips([["","すべて",N.length],...P.map(p=>[p,p,N.filter(n=>n.src===p).length])],paper,"p")+N.filter(n=>!paper||n.src===paper).map(n=>{const at=`href="${url(n.u)}" target="_blank" rel="noopener noreferrer"`;return `<article class="r"><div class="l"><a class="t" ${at}><h3>${esc(n.t)}</h3><span class="n">${esc(n.src)}</span></a><div class="d">${sd(n.first)}</div><div class="a"><a ${at}>記事を開く</a><span></span></div></div></article>`}).join("")},
-help(){return `<section><h2>使い方</h2><ul><li>毎晩1時すぎに、新しい話を自動で拾います。遅れることもあります</li><li>「プロジェクトで書く」を押すと、材料がコピーされ、Claudeの旭川経済新聞プロジェクトが開きます。新しいチャットに貼って送ると、記事と電話取材シートができます。Wordが要るときは、そのチャットで頼んでください</li><li>渡した話は「ドラフト」に移ります。もう一度「プロジェクトで書く」を押せば、同じ材料をまたコピーできます</li><li>日付は、開催日か開店日です。「〜1/28」は、もう始まっていて1/28に終わるもの。「1カ月 1/22まで」は、節目の記事を載せられる期限です</li><li>「見送る」に理由を書くと、次からの選び方に使います</li><li>題を押すと、分かっていることと出典が出ます</li><li>書ける：公式発表だけで記事になる／電話すれば書ける：足りない点や食い違いがある／電話で化ける：公式発表はないが、本当ならニュース／情報待ち：続報が出たら上の区分に上がる</li><li>店の開店は、1カ月、2カ月、3カ月、半年、1年の節目の3週間前にもう一度出ます。載せられるのは節目の前後10日です</li><li>「分かっていること」はAIが拾ったものです。記事にする前に、出典を開いて確かめてください</li></ul><h2>合言葉</h2><p>この端末にだけ保存しています</p><div class="b"><button data-a="out">この端末から合言葉を消す</button></div></section>`},
+  return chips([["","すべて",N.length],...P.map(p=>[p,p,N.filter(n=>n.src===p).length])],paper,"p")+head([["got","取得日"]],nsort)+[...N.filter(n=>!paper||n.src===paper)].sort((a,b)=>cmp(a.first,b.first)*(nsort.endsWith("-")?-1:1)).map(n=>{const at=`href="${url(n.u)}" target="_blank" rel="noopener noreferrer"`;return `<article class="r"><div class="l"><a class="t" ${at}><h3>${esc(n.t)}</h3><span class="n">${esc(n.src)}</span></a><div class="f" data-l="取得">${sd(n.first)}</div><div class="a"><a ${at}>記事を開く</a><span></span></div></div></article>`}).join("")},
+help(){return `<section><h2>使い方</h2><ul><li>毎晩1時すぎに、新しい話を自動で拾います。遅れることもあります</li><li>「プロジェクトで書く」を押すと、材料がコピーされ、Claudeの旭川経済新聞プロジェクトが開きます。新しいチャットに貼って送ると、記事と電話取材シートができます。Wordが要るときは、そのチャットで頼んでください</li><li>渡した話は「ドラフト」に移ります。もう一度「プロジェクトで書く」を押せば、同じ材料をまたコピーできます</li><li>「開催日」「取得日」を押すと並べ替え、もう一度押すと逆順になります。取得日は、ネタ帳に入った日です</li><li>開催日の欄には、開店日も入ります。「〜1/28」は、もう始まっていて1/28に終わるもの。「1カ月 1/22まで」は、節目の記事を載せられる期限です</li><li>「見送る」に理由を書くと、次からの選び方に使います</li><li>題を押すと、分かっていることと出典が出ます</li><li>書ける：公式発表だけで記事になる／電話すれば書ける：足りない点や食い違いがある／電話で化ける：公式発表はないが、本当ならニュース／情報待ち：続報が出たら上の区分に上がる</li><li>店の開店は、1カ月、2カ月、3カ月、半年、1年の節目の3週間前にもう一度出ます。載せられるのは節目の前後10日です</li><li>「分かっていること」はAIが拾ったものです。記事にする前に、出典を開いて確かめてください</li></ul><h2>合言葉</h2><p>この端末にだけ保存しています</p><div class="b"><button data-a="out">この端末から合言葉を消す</button></div></section>`},
 key(){return `<section><h2>最初に1回だけ</h2><p>GitHubで作った合言葉を貼ってください。この端末にだけ保存します</p><form id="f"><label for="k">合言葉</label><input id="k" type="password" autocomplete="off" placeholder="github_pat_ で始まる文字"><div class="b"><button class="go">開く</button></div></form></section>`}};
 function draw(){
   const keep=document.activeElement?.id?.startsWith("r-")?[document.activeElement.id,document.activeElement.value]:null;
@@ -197,11 +176,10 @@ function draw(){
 document.querySelector("nav").addEventListener("click",e=>{const t=e.target.dataset.t;if(t){tab=t;say="";draw();scrollTo(0,0)}});
 document.getElementById("help").addEventListener("click",()=>{tab="help";draw();scrollTo(0,0)});
 m.addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("k").value.trim();if(v){store.set(K,v);err="";D=null;draw();load()}});
-m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const {a,k,c,s,p}=b.dataset;if(c){cat=c;draw();return}if(s){sort=s;store.set("neta_sort",s);draw();return}if(p!==undefined){paper=p;draw();return}if(!a)return;
+m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const {a,k,c,s,p}=b.dataset;if(c!==undefined){cat=c;draw();return}if(s&&tab==="news"){nsort=nsort===s?s+"-":s;draw();return}if(s){sort=sort===s?s+"-":s;store.set("neta_sort",s);draw();return}if(p!==undefined){paper=p;draw();return}if(!a)return;
   if(a==="out"){store.del(K);D=null;err="";tab="neta";draw()}
   else if(a==="give")give(k);
-  else if(a==="word")word(k);
-  else if(a==="open"){open[k]=!open[k];draw();if(open[k]&&D.drafts[k]?.state==="ok")fetchText(k)}
+  else if(a==="open"){open[k]=!open[k];draw()}
   else if(a==="ask"){ask={[k]:1};draw();document.getElementById("r-"+k)?.focus()}
   else if(a==="no"){delete ask[k];draw()}
   else act(k,a,a==="pass"?document.getElementById("r-"+k)?.value.trim():"")});
