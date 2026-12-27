@@ -45,13 +45,15 @@ h3{font-size:16px;margin:0}
 .hd button{background:none;border:0;padding:0;text-align:left;font-size:14px;color:var(--sub);white-space:nowrap}.hd button[aria-pressed=true]{color:var(--blue);font-weight:700}
 .hd button:first-child{grid-column:2}.hd button+button{grid-column:3}.hd .one{grid-column:3!important}.hd span{grid-column:4;grid-row:1;align-self:center;font-size:14px;color:var(--sub)}
 .nc .l,.nc .hd{grid-template-columns:240px 108px 64px minmax(0,1fr)}.nc .l .t{grid-column:4}
+.vv .l,.vv .hd{grid-template-columns:240px 108px 64px 52px 128px minmax(0,1fr)}.vv .l .v{grid-column:4;grid-row:1}.vv .l .c{grid-column:5}.vv .l .t{grid-column:6}.vv .hd button+button+button{grid-column:4}.vv .hd span{grid-column:5}
 .l .a .u{border:0;background:none;color:var(--blue);text-decoration:underline;padding:5px 0}
 .l .w1{grid-template-columns:minmax(0,1fr);cursor:auto}
 .x{background:var(--soft);border-radius:8px;padding:4px 16px 14px;margin:0 0 10px}
 @media(max-width:1100px){.l .t{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
 .l,.nc .l{grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:11px 0 10px}
-.l .c{grid-column:1/-1;grid-row:1;margin-bottom:4px}.l .t,.nc .l .t{margin-bottom:4px;grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,1fr);min-height:0}
+.l .c{grid-column:1/-1;grid-row:1;margin-bottom:4px}.vv .l{grid-template-columns:auto minmax(0,1fr) auto;gap:0 8px}.vv .l .v{grid-column:1;grid-row:1;margin-bottom:4px}.vv .l .c{grid-column:2/-1}.vv .l .d,.vv .l .f{grid-column:1/3}.vv .l .a{grid-column:3}
+.l .t,.nc .l .t,.vv .l .t{margin-bottom:4px;grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,1fr);min-height:0}
 .l .d{grid-column:1;grid-row:3;align-self:end}.l .f{grid-column:1;grid-row:4;align-self:start}.l .a{grid-column:2;grid-row:3/5;width:auto;min-height:40px}
 .l [data-l]:not(:empty)::before{content:attr(data-l) " ";color:var(--sub)}.hd{display:flex;gap:20px}.hd span{display:none}
 .l .a button,.l .a a{min-height:40px}.cat{gap:6px}}
@@ -83,7 +85,7 @@ const REPO="ueccho/asahikawa-neta",API="https://api.github.com/repos/"+REPO,K="n
 const m=document.getElementById("m"),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const url=u=>/^https?:\/\//.test(u)?esc(u):"#";
-let tab="neta",cat="",paper="",say="",mat=null,sort=/^(day|got)-?$/.test(store.get("neta_sort"))?store.get("neta_sort"):"day",nsort="got-",D=null,err="",note="",ask={},open={},ops=[];
+let tab="neta",cat="",val="",paper="",say="",mat=null,sort=/^(day|got|val)-?$/.test(store.get("neta_sort"))?store.get("neta_sort"):"day",nsort="got-",D=null,err="",note="",ask={},open={},ops=[];
 try{ops=JSON.parse(store.get(Q)||"[]")}catch{}
 const ST={pass:"passed",want:"want",back:"open",done:"done"};
 const gh=(p,o={})=>fetch(API+p,{cache:"no-store",...o,headers:{Authorization:"Bearer "+store.get(K),Accept:"application/vnd.github.raw+json","X-GitHub-Api-Version":"2022-11-28",...o.headers}});
@@ -138,11 +140,12 @@ const sd=d=>d?`${d.slice(5,7)}/${d.slice(8,10)}`:"";
 const day=x=>{if(x.mile)return `<b>${esc(x.mile.name)}</b> ${sd(x.mile.to)}まで`;const a=x.start||x.opened||"",z=x.end||"";return !a?(z?`〜${sd(z)}`:""):!z||a===z?sd(a):a<today()?`〜${sd(z)}`:`${sd(a)}〜${sd(z)}`};
 const dkey=x=>{const a=x.start||x.opened||"";return x.mile?x.mile.to:!a||(x.end&&a<today())?x.end||"":a};
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
+const VAL={"高い":"高","中間":"中","低い":"低"};
 const dates=x=>`<div class="d"${x.mile?"":' data-l="開催"'}>${day(x)}</div><div class="f" data-l="取得">${sd(x.first)}</div>`;
 // 見出しを押すと並べ替え、もう一度押すと逆順。日付のないものは、いつも最後
-const head=(L=[["day","開催日"],["got","取得日"]],by=sort,c="区分")=>`<div class="hd">${L.map(([k,t])=>{const on=by.replace("-","")===k||L.length<2,up=!by.endsWith("-");return `<button data-s="${k}" aria-pressed="${on}" aria-label="${t}で並べ替え${on?up?"（今は古い順）":"（今は新しい順）":""}"${L.length<2?' class="one"':""}>${t}${on?up?" ▲":" ▼":""}</button>`}).join("")}${c?`<span>${c}</span>`:""}</div>`;
-const order=(L,k)=>{const f=k==="got"?x=>x.first||"":dkey,v=sort.endsWith("-")?-1:1;return [...L].sort((a,b)=>!f(a)!==!f(b)?(f(a)?-1:1):cmp(f(a),f(b))*v||cmp(dkey(a)||"9",dkey(b)||"9")||cmp(a.id,b.id))};
-const tag=(v,on,at)=>`<button class="tag" data-${at}="${on?"":esc(v)}" aria-pressed="${on}" title="${on?"絞り込みをやめる":esc(v)+"で絞り込む"}">${esc(v)}</button>`;
+const head=(L=[["day","開催日"],["got","取得日"]],by=sort,c="区分")=>`<div class="hd">${L.map(([k,t])=>{const on=by.replace("-","")===k||L.length<2,up=!by.endsWith("-");return `<button data-s="${k}" aria-pressed="${on}" aria-label="${t}で並べ替え${on?k==="val"?up?"（今は高い順）":"（今は低い順）":up?"（今は古い順）":"（今は新しい順）":""}"${L.length<2?' class="one"':""}>${t}${on?up?" ▲":" ▼":""}</button>`}).join("")}${c?`<span>${c}</span>`:""}</div>`;
+const order=(L,by)=>{const k=by.replace("-",""),f=k==="got"?x=>x.first||"":k==="val"?x=>({"高い":"1","中間":"2","低い":"3"})[x.value]||"":dkey,v=by.endsWith("-")?-1:1;return [...L].sort((a,b)=>!f(a)!==!f(b)?(f(a)?-1:1):cmp(f(a),f(b))*v||cmp(dkey(a)||"9",dkey(b)||"9")||cmp(a.id,b.id))};
+const tag=(v,on,at,t=v)=>`<button class="tag" data-${at}="${on?"":esc(v)}" aria-pressed="${on}" title="${on?"絞り込みをやめる":at==="v"?`価値が「${esc(v)}」だけにする`:esc(v)+"で絞り込む"}">${esc(t)}</button>`;
 const title=x=>`<div class="t" data-a="open" data-k="${esc(x.id)}"><h3><a href="#" role="button" data-a="open" data-k="${esc(x.id)}" aria-expanded="${!!open[x.id]}">${esc(x.title)}</a></h3>`;
 const chips=(L,on,at)=>`<div class="cat">${L.map(([v,t,n])=>`<button data-${at}="${esc(v)}" aria-pressed="${v===on}">${esc(t)} <small>${n}</small></button>`).join("")}</div>`;
 function item(x){ // 1件1行：ボタン｜日付｜題と、足りないこと
@@ -151,26 +154,26 @@ function item(x){ // 1件1行：ボタン｜日付｜題と、足りないこと
     :s==="want"?`<span>ドラフトに移しました</span><button class="u" data-a="back" data-k="${id}">取り消す</button>`
     :`${x.category==="情報待ち"?"<span></span>":`<button class="go" data-a="give" data-k="${id}">プロジェクトで書く</button>`}<button data-a="ask" data-k="${id}">見送る</button>`;
   const n=esc((x.embargo&&x.embargo>today()?`${sd(x.embargo)}解禁。`:"")+(x.related?"関係あり。":"")+(x.category==="書ける"?x.why:x.hint));
-  return `<article class="r"><div class="l"><div class="c">${tag(x.category,cat===x.category,"c")}</div>${title(x)}<span class="n">${n}</span></div>${dates(x)}<div class="a">${a}</div></div>${ask[x.id]?`<div class="x"><label for="r-${id}">見送る理由（書かなくてもよい）</label><input id="r-${id}" placeholder="例：チェーン店の話はいらない"><div class="b"><button class="go" data-a="pass" data-k="${id}">見送る</button><button data-a="no" data-k="${id}">やめる</button></div></div>`:""}${open[x.id]?`<div class="x">${mi?`<p><b>開店${esc(mi.name)}（${sd(mi.date)}）</b>　載せられる期間：${sd(mi.from)}〜${sd(mi.to)}</p>`:""}${detail(x)}</div>`:""}</article>`}
+  return `<article class="r"><div class="l"><div class="v">${VAL[x.value]?tag(x.value,val===x.value,"v",VAL[x.value]):""}</div><div class="c">${tag(x.category,cat===x.category,"c")}</div>${title(x)}<span class="n">${n}</span></div>${dates(x)}<div class="a">${a}</div></div>${ask[x.id]?`<div class="x"><label for="r-${id}">見送る理由（書かなくてもよい）</label><input id="r-${id}" placeholder="例：チェーン店の話はいらない"><div class="b"><button class="go" data-a="pass" data-k="${id}">見送る</button><button data-a="no" data-k="${id}">やめる</button></div></div>`:""}${open[x.id]?`<div class="x">${mi?`<p><b>開店${esc(mi.name)}（${sd(mi.date)}）</b>　載せられる期間：${sd(mi.from)}〜${sd(mi.to)}</p>`:""}${detail(x)}</div>`:""}</article>`}
 const V={
 neta(){
   const all=D.neta.filter(x=>now(x)==="open"||ops.some(o=>o.id===x.id));
-  const n=c=>all.filter(x=>x.category===c&&now(x)==="open").length;
+  const fit=x=>!val||x.value===val,n=c=>all.filter(x=>x.category===c&&now(x)==="open"&&fit(x)).length;
   if(!all.some(x=>x.category===cat))cat="";
-  const l=order(all.filter(x=>!cat||x.category===cat),sort.replace("-",""));
-  const h=all.length?`${chips([["","すべて",all.filter(x=>now(x)==="open").length],...CAT.map(([c])=>[c,c,n(c)])],cat,"c")}${head()}${l.map(item).join("")}`:"";
+  const l=order(all.filter(x=>(!cat||x.category===cat)&&fit(x)),sort);
+  const h=all.length?`${chips([["","すべて",all.filter(x=>now(x)==="open"&&fit(x)).length],...CAT.map(([c])=>[c,c,n(c)])],cat,"c")}<section class="vv">${head([["day","開催日"],["got","取得日"],["val","価値"]])}${l.map(item).join("")}</section>`:"";
   const bad=(D.patrol.sources||[]).filter(s=>!s.ok).map(s=>s.name),st=D.stats.slice(-7).reverse(),ps=D.neta.filter(x=>x.status==="passed"&&!ops.some(o=>o.id===x.id)).slice(-10).reverse();
   return (h||`<p>今はネタがありません。夜の自動の作業で増えます。</p>`)
    +(ps.length?`<section><h2>最近見送ったもの</h2>${ps.map(x=>`<article><h3>${esc(x.title)}</h3><p>${esc(x.reason||"理由なし")}</p><button class="lk" data-a="back" data-k="${esc(x.id)}">元に戻す</button></article>`).join("")}</section>`:"")
    +`<section><h2>夜の作業の記録</h2>${st.length?`<ul>${st.map(s=>`<li>${sd(s.date)}：新しい見出し${s.new||0}件、調べた話${s.picked||0}件、次に回した話${s.later||0}件、約${s.yen}円</li>`).join("")}</ul>`:"<p>まだありません</p>"}${bad.length?`<p>読めなかったサイト：${esc(bad.join("、"))}</p>`:""}</section>`},
 draft(){
-  const L=order(D.neta.filter(x=>now(x)==="want"),sort.replace("-",""));
-  return L.length?`<section class="nc"><h2>プロジェクトで書いているもの（${L.length}件）</h2><p>載せたら「済みにする」を押すと、ここから消えます</p>${head(undefined,sort,"")}${L.map(x=>{const id=esc(x.id);return `<article class="r"><div class="l">${title(x)}<span class="n">${esc(x.why)}</span></div>${dates(x)}<div class="a"><button class="go" data-a="give" data-k="${id}">プロジェクトで書く</button><button data-a="done" data-k="${id}">済みにする</button></div></div>${open[x.id]?`<div class="x"><div class="b"><button data-a="back" data-k="${id}">ネタ帳に戻す</button></div>${detail(x)}</div>`:""}</article>`}).join("")}</section>`
+  const by=sort.startsWith("val")?"day":sort,L=order(D.neta.filter(x=>now(x)==="want"),by);
+  return L.length?`<section class="nc"><h2>プロジェクトで書いているもの（${L.length}件）</h2><p>載せたら「済みにする」を押すと、ここから消えます</p>${head(undefined,by,"")}${L.map(x=>{const id=esc(x.id);return `<article class="r"><div class="l">${title(x)}<span class="n">${esc(x.why)}</span></div>${dates(x)}<div class="a"><button class="go" data-a="give" data-k="${id}">プロジェクトで書く</button><button data-a="done" data-k="${id}">済みにする</button></div></div>${open[x.id]?`<div class="x"><div class="b"><button data-a="back" data-k="${id}">ネタ帳に戻す</button></div>${detail(x)}</div>`:""}</article>`}).join("")}</section>`
    :`<p>まだありません。ネタ帳で「プロジェクトで書く」を押すと、ここに出ます。</p>`},
 news(){
   const N=D.news,P=[...new Set(N.map(n=>n.src))];if(!N.length)return "<p>まだありません</p>";if(paper&&!P.includes(paper))paper="";
   return chips([["","すべて",N.length],...P.map(p=>[p,p,N.filter(n=>n.src===p).length])],paper,"p")+head([["got","取得日"]],nsort,"新聞")+[...N.filter(n=>!paper||n.src===paper)].sort((a,b)=>cmp(a.first,b.first)*(nsort.endsWith("-")?-1:1)).map(n=>{const at=`href="${url(n.u)}" target="_blank" rel="noopener noreferrer"`;return `<article class="r"><div class="l"><div class="t w1"><h3><a ${at}>${esc(n.t)}</a></h3></div><div class="c">${tag(n.src,paper===n.src,"p")}</div><div class="f" data-l="取得">${sd(n.first)}</div><div class="a"><a ${at}>記事を開く</a><span></span></div></div></article>`}).join("")},
-help(){return `<section><h2>使い方</h2><ul><li>毎晩1時すぎに、新しい話を自動で拾います。遅れることもあります</li><li>「プロジェクトで書く」を押すと、材料がコピーされ、Claudeの旭川経済新聞プロジェクトが開きます。新しいチャットに貼って送ると、記事と電話取材シートができます。Wordが要るときは、そのチャットで頼んでください</li><li>渡した話は「ドラフト」に移ります。もう一度「プロジェクトで書く」を押せば、同じ材料をまたコピーできます</li><li>「開催日」「取得日」を押すと並べ替え、もう一度押すと逆順になります。取得日は、ネタ帳に入った日です</li><li>開催日の欄には、開店日も入ります。「〜01/28」は、もう始まっていて01/28に終わるもの。「1カ月 01/22まで」は、節目の記事を載せられる期限です</li><li>「見送る」に理由を書くと、次からの選び方に使います</li><li>題を押すと、分かっていることと出典が出ます。「書ける」などの区分を押すと、その区分だけになり、もう一度押すと戻ります</li><li>書ける：公式発表だけで記事になる／電話すれば書ける：足りない点や食い違いがある／電話で化ける：公式発表はないが、本当ならニュース／情報待ち：続報が出たら上の区分に上がる</li><li>店の開店は、1カ月、2カ月、3カ月、半年、1年の節目の3週間前にもう一度出ます。載せられるのは節目の前後10日です</li><li>「分かっていること」はAIが拾ったものです。記事にする前に、出典を開いて確かめてください</li></ul><h2>合言葉</h2><p>この端末にだけ保存しています</p><div class="b"><button data-a="out">この端末から合言葉を消す</button></div></section>`},
+help(){return `<section><h2>使い方</h2><ul><li>毎晩1時すぎに、新しい話を自動で拾います。遅れることもあります</li><li>「プロジェクトで書く」を押すと、材料がコピーされ、Claudeの旭川経済新聞プロジェクトが開きます。新しいチャットに貼って送ると、記事と電話取材シートができます。Wordが要るときは、そのチャットで頼んでください</li><li>渡した話は「ドラフト」に移ります。もう一度「プロジェクトで書く」を押せば、同じ材料をまたコピーできます</li><li>「開催日」「取得日」を押すと並べ替え、もう一度押すと逆順になります。取得日は、ネタ帳に入った日です</li><li>開催日の欄には、開店日も入ります。「〜01/28」は、もう始まっていて01/28に終わるもの。「1カ月 01/22まで」は、節目の記事を載せられる期限です</li><li>「価値」は、話の面白さをAIが高・中・低に分けた目安です。「価値」を押すと高い順に並び、「高」を押すと高いものだけになります。もう一度「高」を押すか、「すべて」を押すと戻ります。何も押さなければ、並びは変わりません</li><li>「見送る」に理由を書くと、次からの選び方に使います</li><li>題を押すと、分かっていることと出典が出ます。「書ける」などの区分を押すと、その区分だけになり、もう一度押すと戻ります</li><li>書ける：公式発表だけで記事になる／電話すれば書ける：足りない点や食い違いがある／電話で化ける：公式発表はないが、本当ならニュース／情報待ち：続報が出たら上の区分に上がる</li><li>店の開店は、1カ月、2カ月、3カ月、半年、1年の節目の3週間前にもう一度出ます。載せられるのは節目の前後10日です</li><li>「分かっていること」はAIが拾ったものです。記事にする前に、出典を開いて確かめてください</li></ul><h2>合言葉</h2><p>この端末にだけ保存しています</p><div class="b"><button data-a="out">この端末から合言葉を消す</button></div></section>`},
 key(){return `<section><h2>最初に1回だけ</h2><p>GitHubで作った合言葉を貼ってください。この端末にだけ保存します</p><form id="f"><label for="k">合言葉</label><input id="k" type="password" autocomplete="off" placeholder="github_pat_ で始まる文字"><div class="b"><button class="go">開く</button></div></form></section>`}};
 function draw(){
   const keep=document.activeElement?.id?.startsWith("r-")?[document.activeElement.id,document.activeElement.value]:null;
@@ -182,7 +185,7 @@ function draw(){
 document.querySelector("nav").addEventListener("click",e=>{const t=e.target.dataset.t;if(t){tab=t;say="";draw();scrollTo(0,0)}});
 document.getElementById("help").addEventListener("click",()=>{tab="help";draw();scrollTo(0,0)});
 m.addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("k").value.trim();if(v){store.set(K,v);err="";D=null;draw();load()}});
-m.addEventListener("click",e=>{const b=e.target.closest("button,a,[data-a]");if(!b)return;if(b.getAttribute("href")==="#")e.preventDefault();const {a,k,c,s,p}=b.dataset;if(c!==undefined){cat=c;draw();if(b.className==="tag")scrollTo(0,0);return}if(s&&tab==="news"){nsort=nsort===s?s+"-":s;draw();return}if(s){sort=sort===s?s+"-":s;store.set("neta_sort",s);draw();return}if(p!==undefined){paper=p;draw();if(b.className==="tag")scrollTo(0,0);return}if(!a)return;
+m.addEventListener("click",e=>{const b=e.target.closest("button,a,[data-a]");if(!b)return;if(b.getAttribute("href")==="#")e.preventDefault();const {a,k,c,s,p,v}=b.dataset;if(v!==undefined){val=v;draw();scrollTo(0,0);return}if(c!==undefined){cat=c;if(!c&&b.className!=="tag")val="";draw();if(b.className==="tag")scrollTo(0,0);return}if(s&&tab==="news"){nsort=nsort===s?s+"-":s;draw();return}if(s){sort=sort===s?s+"-":s;store.set("neta_sort",s);draw();return}if(p!==undefined){paper=p;draw();if(b.className==="tag")scrollTo(0,0);return}if(!a)return;
   if(a==="out"){store.del(K);D=null;err="";tab="neta";draw()}
   else if(a==="give")give(k);
   else if(a==="open"){open[k]=!open[k];draw()}
