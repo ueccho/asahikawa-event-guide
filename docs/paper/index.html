@@ -46,7 +46,7 @@ nav button.on{color:#1769c2;font-weight:bold;box-shadow:inset 0 -3px #1769c2}
 .msg{border-radius:8px;padding:10px 14px;margin-bottom:14px;background:#e6f0fb;color:#124f92}
 .msg.ng{background:#fde8e8;color:#8a1c1c}.msg.ok{background:#e3f4e6;color:#1b6e2d}
 .tp{width:135px;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#e8eaed;display:block;margin-bottom:8px}
-dl{margin:0}dt{font-weight:bold;margin-top:16px}dt:first-child{margin-top:0}dd{margin:2px 0 0}
+dl{margin:0}dt{font-weight:bold;margin-top:16px}dt:first-child{margin-top:0}dd{margin:2px 0 0}ol{margin:4px 0 0;padding-left:1.6em}
 [hidden]{display:none!important}
 @media(max-width:720px){.two{grid-template-columns:1fr;gap:18px}.row{flex-wrap:wrap;gap:8px 12px}.row .t{flex-basis:calc(100% - 110px)}.row .a{width:100%}.row .a button{flex:1}.box{padding:14px}}
 </style>
@@ -265,7 +265,8 @@ function vHelp(){
   '<dt>記事をあとから直した</dt><dd>本文や見出しは、作り直すと今の記事の内容になります。写真を足したり替えたりしたときは、先に「記事を読み直す」を押してください。</dd>'+
   '<dt>新しい記事が出てこない</dt><dd>このページを開くと一覧を更新します。10分以内に開き直したときは更新しないので、「一覧を更新」を押してください。</dd>'+
   '<dt>情報カードの日にち</dt><dd>1日だけの催しは「始まりの日」だけ、「～まで」と出したいときは「終わりの日」だけを入れます。</dd>'+
-  '<dt>いものこちゃんニュース</dt><dd>保存すると、次に作る紙面から変わります。前に作った紙面を直すときは当時のままです。変えたいときは、直す画面に出る「今のものにする」に印を付けてください。</dd></dl>';
+  '<dt>いものこちゃんニュース</dt><dd>保存すると、次に作る紙面から変わります。前に作った紙面を直すときは当時のままです。変えたいときは、直す画面に出る「今のものにする」に印を付けてください。</dd>'+
+  '<dt>「合言葉が使えません」と出た</dt><dd>たいていは期限切れです。パソコンで新しい合言葉を作って入れ直します。<ol><li>github.com にログインし、右上の丸いアイコン → Settings を押す</li><li>左の一番下の Developer settings → Personal access tokens → Fine-grained tokens と進む</li><li>右上の Generate new token を押す（パスワードを聞かれたら入れる）</li><li>Token name に paper と日付を入れる（前と同じ名前は使えません）</li><li>Expiration で期限を選ぶ（1年くらいの長めが楽です）</li><li>Repository access で Only select repositories を選び、asahikawa-paper だけを選ぶ</li><li>Permissions で、Actions を Read and write、Contents を Read-only にする</li><li>Generate token を押し、出てきた github_pat_ で始まる文字をコピーする（一度しか出ません）</li><li>このページの「設定」→「合言葉を入れ直す」に貼って「入れる」を押す</li></ol></dd></dl>';
 }
 function vToken(){
   $('#view').innerHTML='<div class="f"><label class="l">合言葉<input id="tk" type="password" autocomplete="off" placeholder="github_pat_"></label><div class="foot" style="margin-top:0"><button class="p" id="save">入れる</button>'+(token?'<button id="cl">この端末から消す</button>':'')+'</div><p class="g" style="margin:12px 0 0">この端末にだけ保存します。</p></div>';
