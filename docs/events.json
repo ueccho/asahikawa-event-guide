@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T21:33:02+09:00",
+  "updated_at": "2026-12-27T18:58:42+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -2364,6 +2364,30 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca8-12.pdf",
       "source_name": "大雪クリスタルホール",
       "approved_at": "2026-12-06T15:33:16+09:00"
+    },
+    {
+      "id": "mafuyu-kaimonokouen-matsuri-20270131",
+      "kind": "event",
+      "title": "第4回 真冬の買物公園まつり",
+      "categories": [
+        "event"
+      ],
+      "start": "2027-01-31",
+      "end": "2027-01-31",
+      "date_label": "1/31（日）",
+      "date_text": "2027/01/31 (日)",
+      "meta": "10:00〜（最長17:00） ｜ フィール旭川4階（旭川市1条通8丁目） ｜ 要確認",
+      "description": "買物公園の商店街の賞品が当たる抽選会。当たりは700本で、賞品がなくなり次第終了する。",
+      "details": "抽選補助券は1/25（月）〜31（日）16:00まで、対象店舗で500円につき1枚配布（1会計最大30枚、配布枚数に達し次第終了）。KOKO HOTELは1/30（土）のみ、イオンモール旭川駅前は1/31（日）9:00〜15:00のみで一部除外店舗あり。補助券3枚で1回抽選でき、1回の受付につき最大10回まで。",
+      "links": [
+        {
+          "label": "公式サイト ↗",
+          "url": "https://www.kaimonokouen.com/event/8831"
+        }
+      ],
+      "source_url": "https://www.kaimonokouen.com/event/8831",
+      "source_name": "旭川平和通商店街振興組合",
+      "approved_at": "2026-12-27T18:58:42+09:00"
     },
     {
       "id": "fav-lux-asahikawa-20270201",
