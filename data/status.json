@@ -1,26 +1,26 @@
 {
- "checked": "2026-12-28 00:00",
+ "checked": "2026-12-29 00:00",
  "sources": [
   {
    "no": 1,
    "name": "旭川市 イベントカレンダー",
    "url": "https://www.city.asahikawa.hokkaido.jp/event/event.html",
    "ok": true,
-   "chars": 46192
+   "chars": 45980
   },
   {
    "no": 2,
    "name": "旭川市 イベントカレンダー（翌月分）",
    "url": "https://www.city.asahikawa.hokkaido.jp/event/event202701.html",
    "ok": true,
-   "chars": 45005
+   "chars": 44815
   },
   {
    "no": 3,
    "name": "旭川市 祭り・催し",
    "url": "https://www.city.asahikawa.hokkaido.jp/event/category-01/event.html",
    "ok": true,
-   "chars": 10511
+   "chars": 10403
   },
   {
    "no": 4,
@@ -41,14 +41,14 @@
    "name": "旭山動物園 イベント一覧",
    "url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event.html",
    "ok": true,
-   "chars": 7442
+   "chars": 7228
   },
   {
    "no": 8,
    "name": "旭川市科学館サイパル イベント一覧",
    "url": "https://www.city.asahikawa.hokkaido.jp/science/20/d072584.html",
    "ok": true,
-   "chars": 10368
+   "chars": 9957
   },
   {
    "no": 9,
@@ -62,21 +62,21 @@
    "name": "旭川経済新聞 ヘッドライン（自社記事）",
    "url": "https://asahikawa.keizai.biz/headline/archives/1/",
    "ok": true,
-   "chars": 14534
+   "chars": 14511
   },
   {
    "no": 11,
    "name": "asatan 新店",
    "url": "https://asatan.com/keyword/247",
    "ok": true,
-   "chars": 11746
+   "chars": 11753
   },
   {
    "no": 12,
    "name": "asatan イベント",
    "url": "https://asatan.com/event",
    "ok": true,
-   "chars": 11970
+   "chars": 11977
   },
   {
    "no": 13,
@@ -90,7 +90,7 @@
    "name": "PR TIMES「旭川」検索",
    "url": "https://prtimes.jp/main/action.php?run=html&page=searchkey&search_word=%E6%97%AD%E5%B7%9D",
    "ok": true,
-   "chars": 10287
+   "chars": 10295
   },
   {
    "no": 15,
@@ -118,7 +118,7 @@
    "name": "イオンモール旭川駅前 イベント",
    "url": "https://asahikawaekimae.aeonmall.jp/event",
    "ok": true,
-   "chars": 3450
+   "chars": 3843
   },
   {
    "no": 19,
@@ -141,7 +141,7 @@
    "name": "リアルエコノミー（北海道経済のニュースサイト）",
    "url": "https://hre-net.com/",
    "ok": true,
-   "chars": 10750
+   "chars": 10600
   },
   {
    "no": 22,
@@ -156,14 +156,14 @@
    "name": "東川町 トップページ（お知らせ・イベント）",
    "url": "https://higashikawa-town.jp/",
    "ok": true,
-   "chars": 7865
+   "chars": 7850
   },
   {
    "no": 24,
    "name": "鷹栖町 イベントカレンダー",
    "url": "https://www.town.takasu.hokkaido.jp/calendar/",
    "ok": true,
-   "chars": 2271
+   "chars": 2261
   },
   {
    "no": 25,
