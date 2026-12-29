@@ -206,7 +206,8 @@ function renew(){ // 今の記事を見せている間に、次からの順番�
  const at=q=>NEWS.findIndex(n=>n.id===q),now=at(id),neu=NEWS.findIndex(n=>!old.has(n.id));idx=Math.max(0,now);cur.i=idx;want=neu>=0?neu:at(nid)>=0?at(nid):mod(idx+1,N);drop(nxt);nxt=null;
  if(now<0)want=neu>=0?neu:0}
 setInterval(()=>{if(!document.hidden)load().then(j=>{if(JSON.stringify(j.items.map(n=>[n.id,n.t,n.l]))!==JSON.stringify(NEWS.map(n=>[n.id,n.t,n.l])))fresh=j.items}).catch(()=>{})},6e5);
-function go(d){if(ph<0){T=Math.max(T,2.4);return}if(rush){want=mod(want+d,N);return}want=mod(idx+d,N);leave();if(d>0&&last1()){title(1);return}ready(want);const x=mod(ph,P),l=P-x;rush={a:x,l,t:0,d:Math.min(2.3,l)}}
+function go(d){if(ph<0){T=Math.max(T,2.4);return}if(rush){if(rush.logo||rush.d-rush.t<1.2)return;want=mod(want+d,N);ready(want);return} // 次の見出しがもう近づいているときは入れ替えない
+ want=mod(idx+d,N);leave();if(d>0&&last1()){title(1);return}ready(want);const x=mod(ph,P),l=P-x;rush={a:x,l,t:0,d:Math.min(2.3,l)}}
 function tick(dt){
  if(upq.length){const t=upq.shift();if(t.image)ren.initTexture(t)}
  rate+=((run?1:0)-rate)*Math.min(1,dt*3);if(rate<.002)rate=0;const d=dt*rate;T+=d;bgT+=dt*(still?0:1);
