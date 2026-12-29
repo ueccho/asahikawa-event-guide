@@ -130,10 +130,15 @@ const plane=(w,h,m,o)=>{const x=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);x
 
 // ===== 奥を流れる見出しの列：細い列が7本、カメラのまわりを回る =====
 const FAR=25,CW=4.6,COLS=7,STEP=TAU/COLS,cols=[];
-function makeCols(){for(let k=0;k<COLS;k++){const[c,x]=canvas(384,2048),rows=k%2?58:74,fs=k%2?17:14;x.font=`400 ${fs}px ${FONT}`;x.fillStyle='#fff';x.textBaseline='middle';
-  for(let i=0;i<rows;i++){x.globalAlpha=.35+rnd()*.65;x.fillText(NEWS[Math.floor(rnd()*N)].t.slice(0,8+Math.floor(rnd()*30)),4,(i+.5)*2048/rows)}
+// 1本の列に書く。見出しは切らず、入りきらないものは折り返す。順番に並べ、列ごとに始まりをずらす
+function drawCol(x,k){const rows=k%2?58:74,fs=k%2?17:14,A=[];M.font=x.font=`400 ${fs}px ${FONT}`;x.fillStyle='#fff';x.textBaseline='middle';x.globalAlpha=1;x.clearRect(0,0,384,2048);
+ let used=0;const s=Math.floor(k*N/COLS);for(let i=0;i<rows;i++){const L=wrap(words(NEWS[mod(s+i,N)].t),376);if(used+L.length>rows)break;A.push(L);used+=L.length}
+ if(A.length>N&&A.length%N===1&&N>1)used-=A.pop().length; // つなぎ目で同じ見出しが続かないように
+ const h=2048/rows,gap=(rows-used)*h/A.length;let y=(h+gap)/2;for(const L of A){x.globalAlpha=.35+rnd()*.65;for(const q of L){x.fillText(q,4,y);y+=h}y+=gap}}
+const redraw=()=>cols.forEach(c=>c.old=1); // 書き直しは、列が画面の外にいるあいだに1本ずつ
+function makeCols(){for(let k=0;k<COLS;k++){const[c,x]=canvas(384,2048);drawCol(x,k);
   const t=tex(c);t.wrapT=THREE.RepeatWrapping;const u={m:{value:t},off:{value:0},op:{value:0},yc:{value:0},yh:{value:-1}},m=plane(CW,24.5,new THREE.ShaderMaterial({uniforms:u,transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:'varying vec2 v;varying float y;void main(){v=uv;y=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-   fragmentShader:'precision highp float;varying vec2 v;varying float y;uniform sampler2D m;uniform float off,op,yc,yh;void main(){float g=yh<0.?1.:smoothstep(yh,yh+.12,abs(y-yc));gl_FragColor=vec4(.66,.91,1.,texture2D(m,vec2(v.x,v.y+off)).a*op*g);}'}),0);m.visible=true;cols.push({m,t,u,o:.50+rnd()*.20,v:(k%2?1:-1)*(.002+rnd()*.002)})}}
+   fragmentShader:'precision highp float;varying vec2 v;varying float y;uniform sampler2D m;uniform float off,op,yc,yh;void main(){float g=yh<0.?1.:smoothstep(yh,yh+.12,abs(y-yc));gl_FragColor=vec4(.66,.91,1.,texture2D(m,vec2(v.x,v.y+off)).a*op*g);}'}),0);m.visible=true;cols.push({m,t,u,x,old:0,o:.50+rnd()*.20,v:(k%2?1:-1)*(.002+rnd()*.002)})}}
 // 列の進み。読む間はゆっくり、切れ目で速い。1記事でちょうど2本ぶん進み、見出しが出る瞬間に必ず1本が真ん中に来る
 const S0=.079,A=(2*STEP-S0*P)/(P*.3125);
 const spin=x=>{const F=z=>(10*z+15*Math.sin(z)+3*Math.sin(2*z)+Math.sin(3*z)/3)/32,o=TAU*.35/P;return S0*x+A*P/TAU*(F(TAU*x/P+o)-F(o))};
@@ -224,7 +229,7 @@ const last1=()=>idx===N-1&&want===0,TITLE=9.0;
 function title(lag){if(logo)logo.forEach(kill);makeLogo();ready(0);const x=mod(ph,P);rush={a:x,l:P-x,t:0,d:INTRO+lag,lag,logo:1}}
 let fresh=null;
 function renew(){ // 今の記事を見せている間に、次からの順番だけを新しくする
- const id=NEWS[idx].id,old=new Set(NEWS.map(n=>n.id)),nid=NEWS[want].id;NEWS=fresh;fresh=null;N=NEWS.length;fill();stock();
+ const id=NEWS[idx].id,old=new Set(NEWS.map(n=>n.id)),nid=NEWS[want].id;NEWS=fresh;fresh=null;N=NEWS.length;fill();stock();redraw();
  const at=q=>NEWS.findIndex(n=>n.id===q),now=at(id),neu=NEWS.findIndex(n=>!old.has(n.id));idx=Math.max(0,now);cur.i=idx;want=neu>=0?neu:at(nid)>=0?at(nid):mod(idx+1,N);drop(nxt);nxt=null;
  if(now<0)want=neu>=0?neu:0}
 setInterval(()=>{if(!document.hidden)load().then(j=>{if(JSON.stringify(j.items.map(n=>[n.id,n.t,n.l,n.f]))!==JSON.stringify(NEWS.map(n=>[n.id,n.t,n.l,n.f])))fresh=j.items}).catch(()=>{})},6e5);
@@ -243,6 +248,7 @@ function tick(dt){
  if((ph>=0&&!logo)!==mark)$('mark').classList.toggle('on',mark=!mark);
  // 奥の列と、そこから生まれる見出し
  const turn=still?0:spin(ph),al=still?.35:cyc*2*STEP+turn,tt=ph<0?ph:rush?rush.t-rush.d:ph-P,up=!still&&nxt&&tt>(rush&&rush.logo?-7:-3)&&(rush||ph<0||!last1())&&(ph<0||nxt.i===want)?nxt:null,pick=mod(ph<0?0:cyc*2+2,COLS),mine=mod(cyc*2,COLS);
+ {const k=cols.findIndex(c=>c.old&&(still||!c.m.visible));if(k>=0){const c=cols[k];c.old=0;drawCol(c.x,k);c.t.needsUpdate=true}}
  cols.forEach((c,k)=>{const a=mod(al-k*STEP+Math.PI,TAU)-Math.PI;onWall(c.m,a,0);c.m.visible=Math.abs(a)<1.1;c.u.off.value=still?0:mod(bgT*c.v,1);c.u.op.value=c.o*(port?.75:1);
   const h=k===pick&&up?up:k===mine&&cur&&ph>=0&&age<5?cur:null;if(h){c.u.yc.value=h.sy;c.u.yh.value=h.hn*WL/2}else if(Math.abs(a)>.9)c.u.yh.value=-1});
  if(up){up.wa=ph<0?turn:turn-2*STEP;up.rows.forEach(r=>{if(r.kind!='h')return;const o=head(r.m,r,tt,-1,up.wa);r.m.material.opacity=o;r.m.visible=Math.abs(up.wa)<1.1})}
@@ -287,9 +293,9 @@ load().then(async j=>{NEWS=j.items;N=NEWS.length;fill();
  const fonts=document.fonts?Promise.race([Promise.all([F(400,ui+txt(NEWS[0])),j.logo?0:F(900,MEDIA)]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):0;
  if(NEWS[0].f)blob(NEWS[0].f);
  if(j.logo)LOGO=await pic(encodeURIComponent(j.logo));if(LOGO){$('mark').src=LOGO.src;$('mark').hidden=false}await fonts;
- (async()=>{for(const n of NEWS.slice(1))if(document.fonts)await F(400,txt(n)).catch(()=>{})})();stock();
+ (async()=>{for(const n of NEWS.slice(1))if(document.fonts)await F(400,txt(n)).catch(()=>{});redraw()})();stock();
  fit();makeCols();makeLogo();addEventListener('resize',fit);
- self.viz={tick,go,mem:()=>[ren.info.memory.textures,ren.info.memory.geometries,store.size],feed:x=>{fresh=x},ids:()=>[NEWS.map(n=>n.id).join(),NEWS[idx]&&NEWS[idx].id]};if(!self.noloop)requestAnimationFrame(loop)}).catch(sorry);
+ self.viz={tick,go,cols,mem:()=>[ren.info.memory.textures,ren.info.memory.geometries,store.size],feed:x=>{fresh=x},ids:()=>[NEWS.map(n=>n.id).join(),NEWS[idx]&&NEWS[idx].id]};if(!self.noloop)requestAnimationFrame(loop)}).catch(sorry);
 }
 }
 </script></body></html>
