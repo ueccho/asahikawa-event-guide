@@ -16,6 +16,7 @@ import json
 import os
 import pathlib
 import re
+import struct
 import sys
 import time
 import urllib.request
@@ -32,7 +33,7 @@ COUNT = ROOT / "data" / "headline_count.txt"
 DEFAULT_COUNT, MAX_COUNT = 20, 60
 JST = datetime.timezone(datetime.timedelta(hours=9))
 LINK_RE = re.compile(r"^https://asahikawa\.keizai\.biz/headline/(\d+)/?$")
-IMG_RE = re.compile(os.environ.get("HEADLINE_IMG_RE", r"^https://images\.keizai\.biz/\S+$"))
+IMG_RE = re.compile(os.environ.get("HEADLINE_IMG_RE", r"^https://images\.keizai\.biz/\S+/headline/\S+$"))
 
 
 def get(url, limit):
@@ -124,6 +125,11 @@ def credit(page, i):
     return " ".join(out)
 
 
+def small(url):
+    """記事ページの大きい写真（〇〇_photo.jpg）の名前を、RSSの小さい写真の名前に直す"""
+    return re.sub(r"_photo(\.\w+)$", r"\1", url)
+
+
 def page_of(i):
     return get(ARTICLE.format(i), 5_000_000).decode("utf-8", "replace")
 
@@ -134,11 +140,10 @@ def article(i):
     if not title:
         raise RuntimeError(f"記事 {i} の見出しが見つかりません")
     d = re.search(r"<time[^>]*>\s*(\d{4})\.(\d{1,2})\.(\d{1,2})", page)
-    # RSSと同じ大きさの写真にそろえる（記事ページの写真は、名前の終わりが _photo の大きいもの）
-    img = re.sub(r"_photo(\.\w+)$", r"\1", meta(page, "og:image"))
+    big = meta(page, "og:image")
     return {"id": i, "t": title, "l": strip_tag(meta(page, "og:description")),
-            "date": "%04d-%02d-%02d" % tuple(map(int, d.groups())) if d else "", "img": img,
-            "c": credit(page, i)}
+            "date": "%04d-%02d-%02d" % tuple(map(int, d.groups())) if d else "",
+            "src": small(big), "big": big, "c": credit(page, i)}
 
 
 def older(items, want, saved):
@@ -187,30 +192,89 @@ def parse(xml):
             date = email.utils.parsedate_to_datetime(it.findtext("pubDate")).astimezone(JST).isoformat()
         except (TypeError, ValueError):
             date = ""
-        items.append({"id": int(m.group(1)), "t": title, "l": lead, "date": date, "img": img})
+        items.append({"id": int(m.group(1)), "t": title, "l": lead, "date": date, "src": img})
     return items
 
 
+def image_size(b):
+    """写真の横と縦（ピクセル）。読めなければ 4:3 とみなす"""
+    try:
+        if b[:2] == b"\xff\xd8":
+            i = 2
+            while i < len(b) - 9:
+                if b[i] != 0xFF:
+                    i += 1
+                    continue
+                m = b[i + 1]
+                if m == 0xFF:
+                    i += 1
+                elif 0xC0 <= m <= 0xCF and m not in (0xC4, 0xC8, 0xCC):
+                    h, w = struct.unpack(">HH", b[i + 5:i + 9])
+                    return (w, h) if w and h else (4, 3)
+                elif m == 0x01 or 0xD0 <= m <= 0xD9:
+                    i += 2
+                else:
+                    i += 2 + struct.unpack(">H", b[i + 2:i + 4])[0]
+        elif b[:8] == b"\x89PNG\r\n\x1a\n":
+            return struct.unpack(">II", b[16:24])
+        elif b[12:16] == b"VP8X":
+            return (1 + int.from_bytes(b[24:27], "little"), 1 + int.from_bytes(b[27:30], "little"))
+        elif b[12:16] == b"VP8 ":
+            w, h = struct.unpack("<HH", b[26:30])
+            return (w & 0x3FFF, h & 0x3FFF)
+    except (struct.error, IndexError):
+        pass
+    return (4, 3)
+
+
 def photo(url):
-    """写真を保存してファイル名を返す。取れなければ None（次の回にまた試す）"""
-    if url and "/" not in url and (OUT / "p" / url).exists():  # 前に保存したもの
-        return url
-    if not IMG_RE.match(url):
+    """写真を保存して（ファイル名, 横, 縦）を返す。取れなければ None"""
+    if not url or not IMG_RE.match(url):
         return None
     key = hashlib.sha256(url.encode()).hexdigest()[:16]
     for f in (OUT / "p").glob(key + ".*"):
-        return f.name
+        return (f.name, *image_size(f.read_bytes()))
     try:
         body = get(url, 5_000_000)
     except RuntimeError as e:
-        print(f"::warning::写真を取れませんでした（記事は写真なしで出します）: {e}")
+        print(f"::warning::写真を取れませんでした: {e}")
         return None
     ext = image_ext(body)
     if not ext:
         print(f"::warning::写真の形式がわかりません: {url}")
         return None
     (OUT / "p" / f"{key}.{ext}").write_bytes(body)
-    return f"{key}.{ext}"
+    return (f"{key}.{ext}", *image_size(body))
+
+
+PIC = ("img", "w", "h", "c")
+
+
+def add_photo(i, old):
+    """写真と提供元の表記をそろえる。前に読んだ記事で、写真が変わっていなければ読み直さない"""
+    if "img" in i:
+        return
+    if old and old["src"] == i["src"]:
+        i.update({k: old[k] for k in PIC})
+        return
+    i.update(img=None, w=4, h=3, c="")
+    if not i["src"]:
+        return
+    if "big" not in i:
+        try:
+            page = page_of(i["id"])
+            i["big"], i["c"] = meta(page, "og:image"), credit(page, i["id"])
+            time.sleep(float(os.environ.get("HEADLINE_WAIT", "1")))
+        except RuntimeError as e:
+            # 提供元がわからないまま写真を出さない。次の回にまた読む
+            print(f"::warning::提供元の表記を読めないので、今回は写真を替えません: {e}")
+            if old:
+                i.update({k: old[k] for k in PIC}, src=old["src"])
+            return
+    # 大きい写真が別物だったり取れなかったりしたら、小さい写真を使う
+    got = (photo(i["big"]) if small(i["big"]) == i["src"] else None) or photo(i["src"])
+    if got:
+        i["img"], i["w"], i["h"] = got
 
 
 def write(path, data):
@@ -252,26 +316,16 @@ def main():
     except (OSError, ValueError, KeyError):
         saved = {}
     # 写真を取り損ねた記事は、記事ページから読み直す
-    saved = {i: n for i, n in saved.items() if n.get("img") and (OUT / "p" / n["img"]).exists()}
+    saved = {i: n for i, n in saved.items()
+             if n.get("img") and {"src", *PIC} <= n.keys() and (OUT / "p" / n["img"]).exists()}
     want = count()
     items = items[:want]
     if len(items) < want:
         items = older(items, want, saved)
     for i in items:
-        i["img"] = photo(i["img"])
-        if "c" in i or not i["img"]:
-            continue
-        old = saved.get(i["id"], {})
-        if "c" in old and old["img"] == i["img"]:  # 同じ写真なら読み直さない
-            i["c"] = old["c"]
-            continue
-        try:
-            i["c"] = credit(page_of(i["id"]), i["id"])
-            time.sleep(float(os.environ.get("HEADLINE_WAIT", "1")))
-        except RuntimeError as e:
-            # 提供元がわからないまま写真を出さない。次の回にまた読む
-            print(f"::warning::提供元の表記を読めないので、今回は写真なしで出します: {e}")
-            i["img"] = None
+        i["c"] = i.get("c", "")
+        add_photo(i, saved.get(i["id"]))
+        i.pop("big", None)
     logo = next((f.name for f in sorted(OUT.glob("logo.*")) if f.suffix in (".png", ".webp", ".svg")), None)
     changed = write(OUT / "news.json", {"logo": logo, "items": items})
     used = {i["img"] for i in items}

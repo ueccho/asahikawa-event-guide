@@ -12,6 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0018c0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a3be0'/%3E%3Cpath d='M7 10h18M7 16h18M7 22h11' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;900&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -22,9 +23,13 @@ body{font:400 16px/1.5 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans CJK JP",
 button,nav a{font:inherit;color:#fff;background:none;border:0;min-width:48px;height:44px;cursor:pointer;border-radius:8px;padding:0;text-decoration:none}
 button:focus-visible,nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #clock{position:fixed;display:flex;align-items:center;justify-content:center;border-radius:8px;pointer-events:none;right:4vw;bottom:4vh;background:#00000073;width:clamp(96px,14vw,230px);height:clamp(44px,6.6vh,72px);font-size:clamp(18px,3.6vh,38px);font-variant-numeric:tabular-nums}
-nav{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:#000a4ad9;border-radius:12px;padding:4px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+nav{position:fixed;left:50%;width:max-content;max-width:94vw;bottom:4vh;transform:translateX(-50%);display:grid;justify-items:center;background:#000a4ad9;border-radius:12px;padding:4px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 nav.on,nav:focus-within{opacity:1;visibility:visible}
 nav a{padding:0 16px;line-height:44px;white-space:nowrap}
+nav div{display:flex;align-items:center;gap:2px}
+#keep{width:100%;padding:0 16px;white-space:nowrap;border-top:1px solid #ffffff40;border-radius:0}
+#keep[aria-pressed=true]{background:#fff;color:#0a2a90;border-radius:8px}
+body.keep.idle #stage{cursor:none}
 nav svg{width:20px;height:20px;fill:#fff;display:block;margin:auto}
 @media(max-aspect-ratio:1/1){#clock{right:16px;bottom:14px}nav{bottom:70px}}
 #mark{position:fixed;top:3.2vh;right:4vw;height:clamp(52px,13vh,120px);opacity:0;transition:opacity 1s;pointer-events:none}
@@ -37,11 +42,12 @@ nav svg{width:20px;height:20px;fill:#fff;display:block;margin:auto}
 </style></head><body>
 <div id="stage"></div>
 <div id="list"></div>
-<nav id="nav">
+<nav id="nav"><div>
 <button id="prev" aria-label="前の記事"><svg viewBox="0 0 24 24"><path d="M16 4 7 12l9 8z"/></svg></button>
 <button id="pause" aria-label="止める"><svg viewBox="0 0 24 24"><path id="pp" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
 <button id="next" aria-label="次の記事"><svg viewBox="0 0 24 24"><path d="m8 4 9 8-9 8z"/></svg></button>
-<a id="open" target="_blank" rel="noopener" href="https://asahikawa.keizai.biz/">記事を読む</a>
+<a id="open" target="_blank" rel="noopener" href="https://asahikawa.keizai.biz/">記事を読む</a></div>
+<button id="keep" aria-pressed="false" hidden></button>
 </nav>
 <img id="mark" alt="" hidden>
 <div id="clock"></div>
@@ -58,12 +64,17 @@ const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:
 const mod=(a,n)=>((a%n)+n)%n,cl=x=>Math.min(1,Math.max(0,x)),ss=x=>(x=cl(x),x*x*(3-2*x));
 const url=n=>`https://asahikawa.keizai.biz/headline/${n.id}/`;
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-function fill(){$('list').textContent='';NEWS.forEach(n=>{const h=document.createElement('h2'),a=document.createElement('a'),p=document.createElement('p');a.href=url(n);a.textContent=n.t;a.target='_blank';a.rel='noopener';a.tabIndex=-1;h.append(a);p.textContent=n.l+(n.c&&n.img?'（'+n.c+'）':'');$('list').append(h,p)})}
+function fill(){$('list').textContent='';NEWS.forEach(n=>{const h=document.createElement('h2'),a=document.createElement('a'),p=document.createElement('p');a.href=url(n);a.textContent=n.t;a.target='_blank';a.rel='noopener';a.tabIndex=-1;h.append(a);p.textContent=n.l+(n.c&&n.f?'（'+n.c+'）':'');$('list').append(h,p)})}
 const pic=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
-async function load(){ // 記事と写真をそろえてから返す
+// 写真は1枚ずつ裏で取り、手元に持っておく（あとからネットが切れても流し続けられる）
+const store=new Map();
+function blob(f){if(!store.has(f))store.set(f,fetch('p/'+encodeURIComponent(f)).then(q=>{if(!q.ok)throw 0;return q.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>{store.delete(f);return null}));return store.get(f)}
+async function stock(){for(const n of [...NEWS])if(n.f)await blob(n.f);const use=new Set(NEWS.map(n=>n.f));for(const[f,u]of[...store])if(!use.has(f)){store.delete(f);u.then(x=>x&&setTimeout(()=>URL.revokeObjectURL(x),6e4))}}
+async function fetchPhoto(f){const u=await blob(f);if(!u)return null;const i=await pic(u);if(i&&i.decode)await i.decode().catch(()=>{});return i}
+async function load(){ // 記事の一覧だけを読む
  const q=await fetch('news.json?'+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(!q.ok)throw 0;const j=await q.json();
  const L=j.items.filter(n=>n.id&&n.t);if(!L.length)throw 0;
- await Promise.all(L.map(async n=>{n.l=n.l||'';n.img=n.img?await pic('p/'+encodeURIComponent(n.img)):null}));
+ L.forEach(n=>{n.l=n.l||'';n.f=n.img||null;if(!(n.w>0&&n.h>0)){n.w=4;n.h=3}});
  return{items:L,logo:j.logo}}
 
 // ===== 改行（言葉の途中で切らず、行の長さをそろえる） =====
@@ -142,11 +153,11 @@ function kill(r){[r.m,...r.g].forEach(m=>{scene.remove(m);m.geometry.dispose();m
 let W=17.8,port=false;const upq=[]; // 画像の転送は1コマに1枚ずつ
 function make(i){ // 記事1本ぶんの板を用意
  const n=NEWS[i],px=ren.getPixelRatio()*innerHeight/10,HS=port?W*.083:.57,LS=port?W*.0445:.375,GS=port?LS*.95:.33;
- const x0=port?-W/2+W*.06:n.img&&!n.none?-W/2+W*.268:-W/2+W*.16,tw=port?W*.88:W*.66,q=s=>Math.min(150,Math.max(30,Math.round(s*px*1.15)));
+ const x0=port?-W/2+W*.06:n.f?-W/2+W*.268:-W/2+W*.16,tw=port?W*.88:W*.66,q=s=>Math.min(150,Math.max(30,Math.round(s*px*1.15)));
  const hp=q(HS),lp=q(LS),gp=q(GS);M.font=`400 ${hp}px ${FONT}`;const hl=n.t.split(' ').flatMap(p=>even(p,tw/HS*hp));M.font=`400 ${lp}px ${FONT}`;const ll=even(n.l,tw/LS*lp);
  const guide=touch?'画面をタップすると全文が読めます':`全文を読むには"${(i+1)%10}"キーを押してください`;
  const hh=HS*(port?1.4:1.62),lh=LS*(port?1.66:1.95),th=hl.length*hh+.12+ll.length*lh+LS*(port?.7:1.1)+LS*1.7+GS*1.4;
- const noimg=!n.img;if(noimg){const[c,x]=canvas(4,1);n.img=c;n.none=1;n.c=''}const rat=n.none?.01:n.img.height/n.img.width,CS=port?W*.036:.235,CH=CS*1.45;let pw=port?W*.80:Math.min(W*.245,4.6),ph=pw*rat;if(!port&&ph>4.2){ph=4.2;pw=ph/rat} // 縦長の写真は高さでそろえる
+ n.none=!n.f;if(n.none)n.c='';const rat=n.none?.01:n.h/n.w,CS=port?W*.036:.235,CH=CS*1.45;let pw=port?W*.80:Math.min(W*.245,4.6),ph=pw*rat;if(!port&&ph>4.2){ph=4.2;pw=ph/rat} // 縦長の写真は高さでそろえる
  // 写真の提供元。写真の左端にそろえる
  const cp=q(CS),cl_=n.c?(M.font=`400 ${cp}px ${FONT}`,wrap(words(n.c),(port?W*.86:Math.max(pw*.84,3))/CS*cp)):[],ch=cl_.length?cl_.length*CH+.12:0;
  if(port&&!n.none){const room=9.0-th-ch;if(ph>room){ph=Math.max(1.6,room);pw=ph/rat}}
@@ -156,13 +167,14 @@ function make(i){ // 記事1本ぶんの板を用意
  let k=0;rows.forEach(r=>{r.on=r.kind=='h'?0:r.kind=='l'?.70+.13*k++:r.kind=='m'?1.25:1.45});
  k=0;[...rows].reverse().forEach(r=>{r.off=r.kind=='h'?.30+.07*ll.length:.07*k++;});const hOff=.30+.07*ll.length;
  {let cy=port?top+.3+ch-.1:top-.12-ph-.1;cl_.forEach(s=>{const o=line(s,CS,cp),cx=-W/2;rows.push(Object.assign(row(o,cx,cy-CH/2,4),{kind:'c',on:1.0,off:hOff}));cy-=CH})}
- const pt=new THREE.Texture(n.img);pt.needsUpdate=true;pt.minFilter=THREE.LinearFilter;pt.generateMipmaps=false;
+ const pt=new THREE.Texture();pt.anisotropy=aniso;
  const photo=plane(pw,ph,new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{m:{value:pt},c:{value:0},o:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:'precision highp float;varying vec2 v;uniform sampler2D m;uniform float c,o;void main(){vec3 a=texture2D(m,v).rgb;float l=dot(a,vec3(.3,.59,.11));gl_FragColor=vec4(mix(vec3(.0,.16,.80)+l*vec3(.08,.50,.22),a,c),o);}'}),2);
  const ob={i,none:n.none,rows,photo,px:-W/2+pw/2,py:port?top+.3+ch+ph/2:top-.12-ph/2,hOff,hn:hl.length,wa:0,sy:(rows[0].y+rows[hl.length-1].y)/2*FAR/DIST};
  rows.forEach((r,j)=>{if(r.kind=='h'){r.sc=WS/HS;r.wy=ob.sy+((hl.length-1)/2-j)*WL;r.wx=-CW/2+.06+(r.w-r.pad*2)*r.sc/2;r.j=j}});
- [...rows.map(r=>r.m.material.map),pt].forEach(t=>upq.push(t));return ob}
-function drop(o){if(!o)return;upq.length=0;o.rows.forEach(kill);scene.remove(o.photo);o.photo.geometry.dispose();o.photo.material.uniforms.m.value.dispose();o.photo.material.dispose()}
+ rows.forEach(r=>upq.push(r.m.material.map));
+ if(n.f)fetchPhoto(n.f).then(im=>{if(!im||ob.gone)return;pt.image=im;pt.needsUpdate=true;ren.initTexture(pt);ob.got=1});return ob}
+function drop(o){if(!o)return;o.gone=1;upq.length=0;o.rows.forEach(kill);scene.remove(o.photo);o.photo.geometry.dispose();o.photo.material.uniforms.m.value.dispose();o.photo.material.dispose()}
 
 // ひと筋の光
 const flare=(()=>{const[c,x]=canvas(256,64),g=x.createRadialGradient(128,128,0,128,128,128);x.setTransform(1,0,0,.25,0,0);g.addColorStop(0,'#ffffffff');g.addColorStop(.25,'#8fe4ff88');g.addColorStop(1,'#3aa8ff00');x.fillStyle=g;x.fillRect(0,0,256,256);return plane(9,2.0,flatMat(tex(c),true),1)})();
@@ -186,11 +198,12 @@ function pose(m,r,a,ex,wa){ // a=出てからの秒、ex=退場してからの�
   const h=r.w/2-r.pad,kx=5/DIST*W/10,d=(W*(port?.02:.009)-kx*(DIST-m.position.z-h*s)-m.position.x+h*c)/(c+kx*s);if(d>0){m.position.x+=d*c;m.position.z-=d*s}}
  return o}
 function draw(o,a,ex){
- o.rows.forEach(r=>{const op=pose(r.m,r,a,ex,o.wa);r.m.material.opacity=op;r.m.visible=op>.004;
-  const fast=!still&&(ex>r.off||r.kind!='h'&&a-r.on<.7&&a>r.on);r.g.forEach((g,i)=>{const d=.034*(i+1);let v=0;if(fast)v=pose(g,r,a-d,ex-d,o.wa)*[.34,.2,.1][i]*(ex>r.off?cl((ex-r.off)*3):1-cl((a-r.on)/.7));g.material.opacity=v;g.visible=v>.004})});
+ if(o.got&&o.at==null)o.at=a;const pa=o.got?a-Math.max(0,o.at-.45):-1,cr=ss((pa-.9)/.6); // 写真が遅れて届いたら、届いてから浮かび上がらせる
+ o.rows.forEach(r=>{const op=pose(r.m,r,a,ex,o.wa)*(r.kind=='c'?cr:1);r.m.material.opacity=op;r.m.visible=op>.004;
+  const fast=!still&&(ex>r.off||r.kind!='h'&&a-r.on<.7&&a>r.on);r.g.forEach((g,i)=>{const d=.034*(i+1);let v=0;if(fast)v=pose(g,r,a-d,ex-d,o.wa)*[.34,.2,.1][i]*(r.kind=='c'?cr:1)*(ex>r.off?cl((ex-r.off)*3):1-cl((a-r.on)/.7));g.material.opacity=v;g.visible=v>.004})});
  const r={x:o.px,y:o.py,on:0,off:o.hOff,kind:'p'},u=o.photo.material.uniforms,p=Math.max(0,(ex-o.hOff)/1.05);pose(o.photo,r,Math.max(a,0)+9,-1);
  {const q=still?0:Math.pow(p,2.5),th=drift(a)-(still?0:.75*p*p),c=Math.cos(th),s=Math.sin(th);o.photo.position.set(o.px*c-.4*q,o.py-9.5*q,-o.px*s+2*q);o.photo.rotation.set(0,th,-.06*p*p)}
- u.c.value=ss((a-1.05)/1.25)*(1-ss((p-.25)/.5));u.o.value=(.62*ss((a-.45)/.8)+.38*ss((a-1.0)/1.0))*(still?1-ss((ex-.2)/.8):1-ss((p-.55)/.5)*.9);o.photo.visible=!o.none&&u.o.value>.004&&p<1.25}
+ u.c.value=ss((pa-1.05)/1.25)*(1-ss((p-.25)/.5));u.o.value=(.62*ss((pa-.45)/.8)+.38*ss((pa-1.0)/1.0))*(still?1-ss((ex-.2)/.8):1-ss((p-.55)/.5)*.9);o.photo.visible=!o.none&&u.o.value>.004&&p<1.25}
 
 // ===== 冒頭の題字 =====
 let logo=null;
@@ -211,10 +224,10 @@ const last1=()=>idx===N-1&&want===0,TITLE=9.0;
 function title(lag){if(logo)logo.forEach(kill);makeLogo();ready(0);const x=mod(ph,P);rush={a:x,l:P-x,t:0,d:INTRO+lag,lag,logo:1}}
 let fresh=null;
 function renew(){ // 今の記事を見せている間に、次からの順番だけを新しくする
- const id=NEWS[idx].id,old=new Set(NEWS.map(n=>n.id)),nid=NEWS[want].id;NEWS=fresh;fresh=null;N=NEWS.length;fill();
+ const id=NEWS[idx].id,old=new Set(NEWS.map(n=>n.id)),nid=NEWS[want].id;NEWS=fresh;fresh=null;N=NEWS.length;fill();stock();
  const at=q=>NEWS.findIndex(n=>n.id===q),now=at(id),neu=NEWS.findIndex(n=>!old.has(n.id));idx=Math.max(0,now);cur.i=idx;want=neu>=0?neu:at(nid)>=0?at(nid):mod(idx+1,N);drop(nxt);nxt=null;
  if(now<0)want=neu>=0?neu:0}
-setInterval(()=>{if(!document.hidden)load().then(j=>{if(JSON.stringify(j.items.map(n=>[n.id,n.t,n.l,n.c||'']))!==JSON.stringify(NEWS.map(n=>[n.id,n.t,n.l,n.c||''])))fresh=j.items}).catch(()=>{})},6e5);
+setInterval(()=>{if(!document.hidden)load().then(j=>{if(JSON.stringify(j.items.map(n=>[n.id,n.t,n.l,n.f]))!==JSON.stringify(NEWS.map(n=>[n.id,n.t,n.l,n.f])))fresh=j.items}).catch(()=>{})},6e5);
 function go(d){if(ph<0){T=Math.max(T,2.4);return}if(rush){if(rush.logo||rush.d-rush.t<1.2)return;want=mod(want+d,N);ready(want);return} // 次の見出しがもう近づいているときは入れ替えない
  want=mod(idx+d,N);leave();if(d>0&&last1()){title(1);return}ready(want);const x=mod(ph,P),l=P-x;rush={a:x,l,t:0,d:Math.min(2.3,l)}}
 function tick(dt){
@@ -245,21 +258,38 @@ let asp=0,rz;function fit(){const w=innerWidth,h=innerHeight;if(!w||!h)return;re
 let last=0,sm=1/60;function loop(t){requestAnimationFrame(loop);const d=Math.min(.05,(t-last)/1000||.016);last=t;sm+=(d-sm)*.25;tick(sm)}
 
 // ===== 操作（ふだんは隠れていて、触ると出る） =====
-let hide;function wake(){$('nav').classList.add('on');clearTimeout(hide);hide=setTimeout(()=>$('nav').classList.remove('on'),3000)}
+let hide;function wake(){document.body.classList.remove('idle');$('nav').classList.add('on');clearTimeout(hide);hide=setTimeout(()=>{$('nav').classList.remove('on');document.body.classList.add('idle')},3000)}
 function setRun(v){run=v;$('pp').setAttribute('d',v?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');$('pause').setAttribute('aria-label',v?'止める':'動かす')}
 for(const e of['pointermove','pointerdown'])addEventListener(e,wake);
 $('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);$('pause').onclick=()=>setRun(!run);
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key===' '&&e.target===document.body)setRun(!run);else if(/^\d$/.test(e.key)){let n=null;for(let k=0;k<N&&!n;k++){const q=mod(idx-k,N);if((q+1)%10===+e.key)n=NEWS[q]}if(n){$('open').href=url(n);$('open').click()}}});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key==='f')$('keep').click();else if(e.key===' '&&e.target===document.body)setRun(!run);else if(/^\d$/.test(e.key)){let n=null;for(let k=0;k<N&&!n;k++){const q=mod(idx-k,N);if((q+1)%10===+e.key)n=NEWS[q]}if(n){$('open').href=url(n);$('open').click()}}});
 let sx=null;$('stage').addEventListener('pointerdown',e=>{sx=[e.clientX,e.clientY]});$('stage').addEventListener('pointercancel',()=>sx=null);
 $('stage').addEventListener('pointerup',e=>{if(!sx)return;const d=e.clientX-sx[0],v=e.clientY-sx[1];sx=null;if(Math.abs(d)>40&&Math.abs(d)>Math.abs(v))go(d<0?1:-1);else if(Math.hypot(d,v)<10&&cur)$('open').click()});
 
+// ===== 流しっぱなし：全画面にして、画面が自動で消えないようにする =====
+let keep=false,lock=null,full=false;const doc=document,root=doc.documentElement,isFull=()=>!!(doc.fullscreenElement||doc.webkitFullscreenElement),canFull=!!(root.requestFullscreen||root.webkitRequestFullscreen),canLock='wakeLock'in navigator;
+function face2(t){const b=$('keep');b.setAttribute('aria-pressed',keep);b.textContent=t||(keep?(lock||!canLock?'流しっぱなし中（押すと終わる）':'全画面中（押すと終わる）'):'流しっぱなしにする');doc.body.classList.toggle('keep',keep)}
+async function hold(){if(!canLock)return;try{lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}catch(e){lock=null}}
+async function keepOn(){keep=true;const a=canFull?Promise.resolve((root.requestFullscreen||root.webkitRequestFullscreen).call(root)).catch(()=>{}):0;await Promise.all([a,hold()]);full=isFull();
+ if(!lock&&!full){keep=false;face2('この端末ではできませんでした');setTimeout(face2,4000);return}face2()}
+function keepOff(){keep=false;if(lock)lock.release().catch(()=>{});lock=null;if(isFull())(doc.exitFullscreen||doc.webkitExitFullscreen).call(doc);full=false;face2()}
+if(canFull||canLock){$('keep').hidden=false;face2()}
+$('keep').onclick=()=>keep?keepOff():keepOn();
+for(const e of['fullscreenchange','webkitfullscreenchange'])doc.addEventListener(e,()=>{if(isFull())full=true;else if(full&&keep)keepOff()});
+doc.addEventListener('visibilitychange',async()=>{if(keep&&!doc.hidden&&!lock){await hold();face2()}});
+// 長く流しているうちに描画が止まったら、開き直して復帰する
+ren.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();const f=()=>navigator.onLine?location.reload():setTimeout(f,3e4);setTimeout(f,3000)});
+
 // ===== 開始 =====
 load().then(async j=>{NEWS=j.items;N=NEWS.length;fill();
- const all=NEWS.map(n=>n.t+n.l+(n.c||'')).join('')+MEDIA+'　.全文を読むには"0123456789"キーを押してください画面をタップすると全文が読めますヘッドライン';
- const fonts=document.fonts?Promise.race([Promise.all([document.fonts.load(`400 40px "Zen Kaku Gothic New"`,all),document.fonts.load(`900 40px "Zen Kaku Gothic New"`,MEDIA)]),new Promise(r=>setTimeout(r,4000))]).catch(()=>{}):0;
+ // 題字と1本目に要るものだけを待って始める。残りの文字と写真は、流しながら裏で読む
+ const F=(w,t)=>document.fonts.load(`${w} 40px "Zen Kaku Gothic New"`,t),txt=n=>n.t+n.l+(n.c||''),ui=MEDIA+'　.0123456789"全文を読むにはキーを押してください画面をタップすると全文が読めますヘッドライン写真提供＝';
+ const fonts=document.fonts?Promise.race([Promise.all([F(400,ui+txt(NEWS[0])),j.logo?0:F(900,MEDIA)]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):0;
+ if(NEWS[0].f)blob(NEWS[0].f);
  if(j.logo)LOGO=await pic(encodeURIComponent(j.logo));if(LOGO){$('mark').src=LOGO.src;$('mark').hidden=false}await fonts;
+ (async()=>{for(const n of NEWS.slice(1))if(document.fonts)await F(400,txt(n)).catch(()=>{})})();stock();
  fit();makeCols();makeLogo();addEventListener('resize',fit);
- self.viz={tick,go,feed:x=>{fresh=x},ids:()=>[NEWS.map(n=>n.id).join(),NEWS[idx]&&NEWS[idx].id]};if(!self.noloop)requestAnimationFrame(loop)}).catch(sorry);
+ self.viz={tick,go,mem:()=>[ren.info.memory.textures,ren.info.memory.geometries,store.size],feed:x=>{fresh=x},ids:()=>[NEWS.map(n=>n.id).join(),NEWS[idx]&&NEWS[idx].id]};if(!self.noloop)requestAnimationFrame(loop)}).catch(sorry);
 }
 }
 </script></body></html>

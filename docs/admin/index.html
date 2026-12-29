@@ -290,6 +290,34 @@ details.view dl{margin:6px 0 2px}details.view dt{font-size:11px;color:#666;margi
         <li>同じ催しがもう載っていると、重複として止まります。パネルを付けたいときは、「掲載中」の「直す」でAIに「このフォトフラッシュをリンクに追加」とURLを付けて頼みます。</li>
       </ul>
     </details>
+    <details><summary>11. 見出しページ（記事が画面を流れるページ）</summary>
+      <p><a href="../headline/" target="_blank" rel="noopener">見出しページを開く</a>。旭川経済新聞の新しい記事が、自動で入れ替わります。ふだんの作業はありません。AIは使わないので、使用枠は減りません。</p>
+      <h3>流す件数を変える</h3>
+      <ol>
+        <li>GitHubにログインしたブラウザで、<a href="https://github.com/ueccho/asahikawa-event-guide/edit/main/data/headline_count.txt" target="_blank" rel="noopener">件数のファイル</a>を開きます。</li>
+        <li>いちばん上の数字を書き換えます（1〜60）。</li>
+        <li>右上の「Commit changes...」を押し、出てきた画面でもう一度「Commit changes」を押します。数分で変わります。</li>
+      </ol>
+      <h3>記事を外す</h3>
+      <ol>
+        <li><a href="https://github.com/ueccho/asahikawa-event-guide/edit/main/data/headline_skip.txt" target="_blank" rel="noopener">外す記事のファイル</a>を開きます。</li>
+        <li>いちばん下の行に、記事の番号を書きます。記事のURLが <code>…/headline/483/</code> なら <code>483</code> です。1行に1つです。</li>
+        <li>件数のときと同じように「Commit changes」で保存します。番号を消すと、元に戻ります。</li>
+      </ol>
+      <h3>写真の提供元</h3>
+      <p>記事の写真説明に「写真提供＝〇〇」や「©〇〇」と書いてあれば、写真の下に自動で出ます。</p>
+      <h3>お店などで流しっぱなしにする</h3>
+      <p>見出しページで画面にさわるとボタンが出ます。「流しっぱなしにする」を押すと、全画面になり、画面が自動で消えなくなります。もう一度押すか、Escキーで終わります。機種によっては、どちらか片方だけになります。</p>
+      <h3>新しい記事が出てこないとき</h3>
+      <p>1時間ごとに見に行く予約ですが、GitHubの都合で遅れることがあります。すぐ入れ替えたいときは、<a href="https://github.com/ueccho/asahikawa-event-guide/actions/workflows/headline.yml" target="_blank" rel="noopener">ここ</a>を開き、「Run workflow」を押して、出てきた緑の「Run workflow」を押します。</p>
+      <p>遅れをなくすには、cron-job.org にもう1つ登録します。やり方は上の9番のBと同じで、合言葉も同じものが使えます。違うのは次の4つだけです。</p>
+      <ul>
+        <li>Title：見出しページ</li>
+        <li>URL：<br><code style="overflow-wrap:anywhere">https://api.github.com/repos/ueccho/asahikawa-event-guide/actions/workflows/headline.yml/dispatches</code></li>
+        <li>実行する時刻：1時間ごと</li>
+        <li>Request body：<br><code>{"ref":"main"}</code></li>
+      </ul>
+    </details>
   </div>
   <div class="tabs">
     <button id="tab-wait" class="on">判断待ち</button>
