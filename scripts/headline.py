@@ -2,6 +2,7 @@
 """見出しページ（docs/headline/）の記事を、旭川経済新聞のRSSに合わせて入れ替える。AIは使わない。
 
 - 見出し・リード・写真を docs/headline/ に保存する。変わりがなければ何も書かない
+- 写真の提供元（「写真提供＝〇〇」や©）は、記事ページの写真の説明から読み取って一緒に保存する
 - 流す件数は data/headline_count.txt の数字。RSSは最新10件までなので、足りない分は記事一覧と記事ページから補う
   （一度読んだ記事は news.json に残っているものを使い、読み直さない）
 - RSSが読めないときは、前の記事をそのまま残す
@@ -107,8 +108,28 @@ def meta(page, prop):
     return clean(html.unescape(m.group(1))) if m else ""
 
 
+def credit(page, i):
+    """写真の説明から、提供元と©の表記だけを取り出す（なければ空）"""
+    at = page.find('id="mainImage"')
+    m = re.search(r"<h2[^>]*>(.*?)</h2>", page[at:at + 5000], re.S) if at >= 0 else None
+    if not m:
+        print(f"::warning::記事 {i} の写真の説明が見つかりません。提供元の表記があるか確認してください")
+        return ""
+    cap = clean(html.unescape(re.sub(r"<[^>]+>", "", m.group(1))))
+    out = []
+    c = re.search(r"(?:©|\([Cc]\)|（[CcＣ]）).*?(?=（(?!C|c|Ｃ)|$)", cap)
+    if c:
+        out.append(clean(c.group(0)))
+    out += [clean(x) for x in re.findall(r"[（(]([^（）()]*(?:提供|撮影)\s*[＝=:：][^（）()]*)[）)]", cap)]
+    return " ".join(out)
+
+
+def page_of(i):
+    return get(ARTICLE.format(i), 5_000_000).decode("utf-8", "replace")
+
+
 def article(i):
-    page = get(ARTICLE.format(i), 5_000_000).decode("utf-8", "replace")
+    page = page_of(i)
     title = meta(page, "og:title")
     if not title:
         raise RuntimeError(f"記事 {i} の見出しが見つかりません")
@@ -116,7 +137,8 @@ def article(i):
     # RSSと同じ大きさの写真にそろえる（記事ページの写真は、名前の終わりが _photo の大きいもの）
     img = re.sub(r"_photo(\.\w+)$", r"\1", meta(page, "og:image"))
     return {"id": i, "t": title, "l": strip_tag(meta(page, "og:description")),
-            "date": "%04d-%02d-%02d" % tuple(map(int, d.groups())) if d else "", "img": img}
+            "date": "%04d-%02d-%02d" % tuple(map(int, d.groups())) if d else "", "img": img,
+            "c": credit(page, i)}
 
 
 def older(items, want, saved):
@@ -237,6 +259,19 @@ def main():
         items = older(items, want, saved)
     for i in items:
         i["img"] = photo(i["img"])
+        if "c" in i or not i["img"]:
+            continue
+        old = saved.get(i["id"], {})
+        if "c" in old and old["img"] == i["img"]:  # 同じ写真なら読み直さない
+            i["c"] = old["c"]
+            continue
+        try:
+            i["c"] = credit(page_of(i["id"]), i["id"])
+            time.sleep(float(os.environ.get("HEADLINE_WAIT", "1")))
+        except RuntimeError as e:
+            # 提供元がわからないまま写真を出さない。次の回にまた読む
+            print(f"::warning::提供元の表記を読めないので、今回は写真なしで出します: {e}")
+            i["img"] = None
     logo = next((f.name for f in sorted(OUT.glob("logo.*")) if f.suffix in (".png", ".webp", ".svg")), None)
     changed = write(OUT / "news.json", {"logo": logo, "items": items})
     used = {i["img"] for i in items}
