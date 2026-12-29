@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "37 * * * *"   # 毎時37分ごろ（予備。GitHub側で遅れることがある。本番は外の定時サービスから）
   workflow_dispatch:
+  push:                    # 件数・外す記事・ロゴを変えたら、すぐ反映する
+    branches: [main]
+    paths:
+      - data/headline_count.txt
+      - data/headline_skip.txt
+      - docs/headline/logo.*
 
 permissions:
   contents: write

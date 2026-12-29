@@ -58,7 +58,7 @@ function fill(){$('list').textContent='';NEWS.forEach(n=>{const h=document.creat
 const pic=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 async function load(){ // 記事と写真をそろえてから返す
  const q=await fetch('news.json?'+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(!q.ok)throw 0;const j=await q.json();
- const L=j.items.filter(n=>n.id&&n.t).slice(0,10);if(!L.length)throw 0;
+ const L=j.items.filter(n=>n.id&&n.t);if(!L.length)throw 0;
  await Promise.all(L.map(async n=>{n.l=n.l||'';n.img=n.img?await pic('p/'+encodeURIComponent(n.img)):null}));
  return{items:L,logo:j.logo}}
 
@@ -235,7 +235,7 @@ let hide;function wake(){$('nav').classList.add('on');clearTimeout(hide);hide=se
 function setRun(v){run=v;$('pp').setAttribute('d',v?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');$('pause').setAttribute('aria-label',v?'止める':'動かす')}
 for(const e of['pointermove','pointerdown'])addEventListener(e,wake);
 $('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);$('pause').onclick=()=>setRun(!run);
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key===' '&&e.target===document.body)setRun(!run);else if(/^\d$/.test(e.key)){const n=NEWS[(+e.key+9)%10];if(n){$('open').href=url(n);$('open').click()}}});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key===' '&&e.target===document.body)setRun(!run);else if(/^\d$/.test(e.key)){let n=null;for(let k=0;k<N&&!n;k++){const q=mod(idx-k,N);if((q+1)%10===+e.key)n=NEWS[q]}if(n){$('open').href=url(n);$('open').click()}}});
 let sx=null;$('stage').addEventListener('pointerdown',e=>{sx=[e.clientX,e.clientY]});$('stage').addEventListener('pointercancel',()=>sx=null);
 $('stage').addEventListener('pointerup',e=>{if(!sx)return;const d=e.clientX-sx[0],v=e.clientY-sx[1];sx=null;if(Math.abs(d)>40&&Math.abs(d)>Math.abs(v))go(d<0?1:-1);else if(Math.hypot(d,v)<10&&cur)$('open').click()});
 

@@ -2,12 +2,15 @@
 """見出しページ（docs/headline/）の記事を、旭川経済新聞のRSSに合わせて入れ替える。AIは使わない。
 
 - 見出し・リード・写真を docs/headline/ に保存する。変わりがなければ何も書かない
+- 流す件数は data/headline_count.txt の数字。RSSは最新10件までなので、足りない分は記事一覧と記事ページから補う
+  （一度読んだ記事は news.json に残っているものを使い、読み直さない）
 - RSSが読めないときは、前の記事をそのまま残す
 - 24時間以上読めないままなら、1日1回だけ失敗にして、GitHubの失敗メールで知らせる
 """
 import datetime
 import email.utils
 import hashlib
+import html
 import json
 import os
 import pathlib
@@ -22,7 +25,10 @@ OUT = ROOT / "docs" / "headline"
 SKIP = ROOT / "data" / "headline_skip.txt"
 STATUS = ROOT / "data" / "headline_status.json"
 RSS = os.environ.get("HEADLINE_RSS", "https://asahikawa.keizai.biz/rss.xml")
-MAX_ITEMS = 10
+ARCHIVE = os.environ.get("HEADLINE_ARCHIVE", "https://asahikawa.keizai.biz/headline/archives/{}/")
+ARTICLE = os.environ.get("HEADLINE_ARTICLE", "https://asahikawa.keizai.biz/headline/{}/")
+COUNT = ROOT / "data" / "headline_count.txt"
+DEFAULT_COUNT, MAX_COUNT = 20, 60
 JST = datetime.timezone(datetime.timedelta(hours=9))
 LINK_RE = re.compile(r"^https://asahikawa\.keizai\.biz/headline/(\d+)/?$")
 IMG_RE = re.compile(os.environ.get("HEADLINE_IMG_RE", r"^https://images\.keizai\.biz/\S+$"))
@@ -66,6 +72,85 @@ def skips():
             if (m := re.match(r"\s*(?:https://asahikawa\.keizai\.biz/headline/)?(\d+)", line))}
 
 
+def count():
+    """流す件数。数字が読めないときは20件にする"""
+    text = COUNT.read_text(encoding="utf-8") if COUNT.exists() else ""
+    m = re.search(r"^\s*(\d+)", text.translate(str.maketrans("０１２３４５６７８９", "0123456789")), re.M)
+    if not m:
+        print(f"::warning::data/headline_count.txt に数字がないので、{DEFAULT_COUNT}件にします")
+        return DEFAULT_COUNT
+    n = min(MAX_COUNT, max(1, int(m.group(1))))
+    if n != int(m.group(1)):
+        print(f"::warning::件数は1〜{MAX_COUNT}です。{n}件にします")
+    return n
+
+
+def strip_tag(s):
+    return re.sub(r"(\s*#旭川経済新聞)+$", "", clean(s))
+
+
+def archive_ids(page):
+    """記事一覧のページから、本体の一覧の番号だけを取る（横のランキングなどは入れない）"""
+    ids = []
+    for m in re.finditer(r"/headline/(\d+)/", page):
+        i = int(m.group(1))
+        if ids and i >= ids[-1]:
+            if i == ids[-1]:
+                continue
+            break
+        ids.append(i)
+    return ids
+
+
+def meta(page, prop):
+    m = re.search(r'<meta[^>]+property="%s"[^>]+content="([^"]*)"' % re.escape(prop), page)
+    return clean(html.unescape(m.group(1))) if m else ""
+
+
+def article(i):
+    page = get(ARTICLE.format(i), 5_000_000).decode("utf-8", "replace")
+    title = meta(page, "og:title")
+    if not title:
+        raise RuntimeError(f"記事 {i} の見出しが見つかりません")
+    d = re.search(r"<time[^>]*>\s*(\d{4})\.(\d{1,2})\.(\d{1,2})", page)
+    # RSSと同じ大きさの写真にそろえる（記事ページの写真は、名前の終わりが _photo の大きいもの）
+    img = re.sub(r"_photo(\.\w+)$", r"\1", meta(page, "og:image"))
+    return {"id": i, "t": title, "l": strip_tag(meta(page, "og:description")),
+            "date": "%04d-%02d-%02d" % tuple(map(int, d.groups())) if d else "", "img": img}
+
+
+def older(items, want, saved):
+    """RSSより古い記事を、要る件数まで足す。読めないものがあっても、読めた分で出す"""
+    skip, have, out, page = skips(), {i["id"] for i in items}, [], 1
+    floor = min(have)
+    while len(items) + len(out) < want and page <= 8:
+        try:
+            ids = archive_ids(get(ARCHIVE.format(page), 5_000_000).decode("utf-8", "replace"))
+        except RuntimeError as e:
+            print(f"::warning::記事一覧を読めませんでした: {e}")
+            # 一覧が読めないときは、前に読んだ記事でつなぐ
+            out += [saved[i] for i in sorted(saved, reverse=True) if i < floor and i not in have and str(i) not in skip]
+            break
+        if not ids:
+            break
+        for i in ids:
+            if len(items) + len(out) >= want:
+                break
+            if i in have or i >= floor or str(i) in skip:
+                continue
+            have.add(i)
+            if i in saved:
+                out.append(saved[i])
+                continue
+            try:
+                out.append(article(i))
+                time.sleep(float(os.environ.get("HEADLINE_WAIT", "1")))
+            except RuntimeError as e:
+                print(f"::warning::{e}")
+        page += 1
+    return (items + out)[:want]
+
+
 def parse(xml):
     items, skip = [], skips()
     for it in ET.fromstring(xml).iter("item"):
@@ -73,7 +158,7 @@ def parse(xml):
         title = clean(it.findtext("title"))
         if not m or not title or m.group(1) in skip:
             continue
-        lead = re.sub(r"(\s*#旭川経済新聞)+$", "", clean(it.findtext("description")))
+        lead = strip_tag(it.findtext("description"))
         enc = it.find("enclosure")
         img = clean(enc.get("url")) if enc is not None else ""
         try:
@@ -81,13 +166,13 @@ def parse(xml):
         except (TypeError, ValueError):
             date = ""
         items.append({"id": int(m.group(1)), "t": title, "l": lead, "date": date, "img": img})
-        if len(items) == MAX_ITEMS:
-            break
     return items
 
 
 def photo(url):
     """写真を保存してファイル名を返す。取れなければ None（次の回にまた試す）"""
+    if url and "/" not in url and (OUT / "p" / url).exists():  # 前に保存したもの
+        return url
     if not IMG_RE.match(url):
         return None
     key = hashlib.sha256(url.encode()).hexdigest()[:16]
@@ -140,6 +225,16 @@ def main():
         return failed(str(e))
     if not items:
         return failed("RSSに記事が見つかりません")
+    try:
+        saved = {n["id"]: n for n in json.loads((OUT / "news.json").read_text(encoding="utf-8"))["items"]}
+    except (OSError, ValueError, KeyError):
+        saved = {}
+    # 写真を取り損ねた記事は、記事ページから読み直す
+    saved = {i: n for i, n in saved.items() if n.get("img") and (OUT / "p" / n["img"]).exists()}
+    want = count()
+    items = items[:want]
+    if len(items) < want:
+        items = older(items, want, saved)
     for i in items:
         i["img"] = photo(i["img"])
     logo = next((f.name for f in sorted(OUT.glob("logo.*")) if f.suffix in (".png", ".webp", ".svg")), None)
