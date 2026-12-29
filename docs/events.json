@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T02:26:34+09:00",
+  "updated_at": "2026-12-30T02:28:45+09:00",
   "events": [
     {
       "id": "yukinowa-asahikawa-20261030",
@@ -2467,6 +2467,32 @@
       "approved_at": "2026-12-30T02:26:32+09:00"
     },
     {
+      "id": "crystalhall-takahashi-piano-little-20270207",
+      "kind": "event",
+      "title": "髙橋幸恵ピアノ教室 リトルコンサート",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2027-02-07",
+      "end": "2027-02-07",
+      "end_at": "2027-02-07T17:00:00+09:00",
+      "date_label": "2/7（日）",
+      "date_text": "2月7日（日）",
+      "meta": "14:00開演 ｜ 大雪クリスタルホール音楽堂（旭川市神楽3条7丁目） ｜ 無料",
+      "description": "ピアノ独奏や連弾、2台ピアノ、全員合唱に、道内で活躍するソプラノ歌手の歌声も加わる教室のコンサート。",
+      "details": "終演時刻は予定。",
+      "links": [
+        {
+          "label": "公式案内（大雪クリスタルホール CADENZA） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca9-1.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca9-1.pdf",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-30T02:28:36+09:00"
+    },
+    {
       "id": "cypal-kids-radio-20270207",
       "kind": "event",
       "title": "キッズ電子工作「ワイドFMラジオを作ろう」",
@@ -2517,6 +2543,134 @@
       "source_url": "https://www.city.asahikawa.hokkaido.jp/science/20/d084371.html",
       "source_name": "旭川市科学館サイパル イベント一覧",
       "approved_at": "2026-12-30T02:26:34+09:00"
+    },
+    {
+      "id": "crystalhall-yukinofurumachi-final-20270214",
+      "kind": "event",
+      "title": "第26回 旭川「雪の降る街を」音楽祭 中田喜直記念ファイナル演奏会",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2027-02-14",
+      "end": "2027-02-14",
+      "end_at": "2027-02-14T16:00:00+09:00",
+      "date_label": "2/14（日）",
+      "date_text": "2月14日（日）",
+      "meta": "14:00開演 ｜ 大雪クリスタルホール音楽堂（旭川市神楽3条7丁目） ｜ 一般1,000円",
+      "description": "作曲家・中田喜直の作品を演奏する、音楽祭のファイナルコンサート。",
+      "links": [
+        {
+          "label": "公式案内（大雪クリスタルホール CADENZA） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca9-1.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca9-1.pdf",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-30T02:28:38+09:00"
+    },
+    {
+      "id": "crystalhall-civic-wind-23-20270221",
+      "kind": "event",
+      "title": "旭川シビックウインドオーケストラ 第23回定期演奏会",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2027-02-21",
+      "end": "2027-02-21",
+      "end_at": "2027-02-21T16:00:00+09:00",
+      "date_label": "2/21（日）",
+      "date_text": "2月21日（日）",
+      "meta": "14:00開演 ｜ 大雪クリスタルホール音楽堂（旭川市神楽3条7丁目） ｜ 一般1,000円・中学生以下無料",
+      "description": "「宇宙の旅」をテーマに、宇宙にちなんだ名曲を届ける吹奏楽の定期演奏会。",
+      "details": "全席自由。座席を使わない未就学児の膝上鑑賞は入場券不要。",
+      "links": [
+        {
+          "label": "公式案内（大雪クリスタルホール CADENZA） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca9-1.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca9-1.pdf",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-30T02:28:40+09:00"
+    },
+    {
+      "id": "crystalhall-shiho-joint-concert-20270223",
+      "kind": "event",
+      "title": "ジョイントコンサート2027（旭川志峯高校吹奏楽部と卒業生）",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2027-02-23",
+      "end": "2027-02-23",
+      "end_at": "2027-02-23T19:00:00+09:00",
+      "date_label": "2/23（火・祝）",
+      "date_text": "2月23日（火祝）",
+      "meta": "17:00開演 ｜ 大雪クリスタルホール音楽堂（旭川市神楽3条7丁目） ｜ 一般1,000円・高校生以下500円",
+      "description": "旭川志峯高校の吹奏楽部と、吹奏楽部の卒業生が共演するコンサート。",
+      "details": "全席自由。当日券あり。未就学児は無料。",
+      "links": [
+        {
+          "label": "公式案内（大雪クリスタルホール CADENZA） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca9-1.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca9-1.pdf",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-30T02:28:41+09:00"
+    },
+    {
+      "id": "crystalhall-jsdf-band2-ensemble-14-20270227",
+      "kind": "event",
+      "title": "陸上自衛隊第2音楽隊 第14回室内楽演奏会",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2027-02-27",
+      "end": "2027-02-27",
+      "end_at": "2027-02-27T16:00:00+09:00",
+      "date_label": "2/27（土）",
+      "date_text": "2月27日（土）",
+      "meta": "14:00開演 ｜ 大雪クリスタルホール音楽堂（旭川市神楽3条7丁目） ｜ 無料（要応募）",
+      "description": "第2音楽隊の隊員がソロやアンサンブルを披露する演奏会。",
+      "details": "インターネットまたは専用用紙で応募が必要。",
+      "links": [
+        {
+          "label": "公式案内（大雪クリスタルホール CADENZA） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca9-1.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca9-1.pdf",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-30T02:28:43+09:00"
+    },
+    {
+      "id": "crystalhall-minami-kanako-flute-20270228",
+      "kind": "event",
+      "title": "南加奈子 フルートリサイタル",
+      "categories": [
+        "event",
+        "music"
+      ],
+      "start": "2027-02-28",
+      "end": "2027-02-28",
+      "end_at": "2027-02-28T15:30:00+09:00",
+      "date_label": "2/28（日）",
+      "date_text": "2月28日（日）",
+      "meta": "14:00開演 ｜ 大雪クリスタルホール音楽堂（旭川市神楽3条7丁目） ｜ 一般3,000円・学生2,000円・小学生以下無料",
+      "description": "フルート奏者・南加奈子さんの1枚目のCDリリースを記念するリサイタル。",
+      "links": [
+        {
+          "label": "公式案内（大雪クリスタルホール CADENZA） ↗",
+          "url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca9-1.pdf"
+        }
+      ],
+      "source_url": "https://www.city.asahikawa.hokkaido.jp/kurashi/329/348/crystalhall/zyouhoushi/d083195_d/fil/ca9-1.pdf",
+      "source_name": "大雪クリスタルホール",
+      "approved_at": "2026-12-30T02:28:45+09:00"
     }
   ]
 }
