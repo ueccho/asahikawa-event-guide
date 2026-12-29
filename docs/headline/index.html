@@ -54,7 +54,7 @@ const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:
 const mod=(a,n)=>((a%n)+n)%n,cl=x=>Math.min(1,Math.max(0,x)),ss=x=>(x=cl(x),x*x*(3-2*x));
 const url=n=>`https://asahikawa.keizai.biz/headline/${n.id}/`;
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-function fill(){$('list').textContent='';NEWS.forEach(n=>{const h=document.createElement('h2'),a=document.createElement('a'),p=document.createElement('p');a.href=url(n);a.textContent=n.t;a.target='_blank';a.rel='noopener';a.tabIndex=-1;h.append(a);p.textContent=n.l;$('list').append(h,p)})}
+function fill(){$('list').textContent='';NEWS.forEach(n=>{const h=document.createElement('h2'),a=document.createElement('a'),p=document.createElement('p');a.href=url(n);a.textContent=n.t;a.target='_blank';a.rel='noopener';a.tabIndex=-1;h.append(a);p.textContent=n.l+(n.c&&n.img?'（'+n.c+'）':'');$('list').append(h,p)})}
 const pic=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 async function load(){ // 記事と写真をそろえてから返す
  const q=await fetch('news.json?'+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(!q.ok)throw 0;const j=await q.json();
@@ -142,17 +142,20 @@ function make(i){ // 記事1本ぶんの板を用意
  const hp=q(HS),lp=q(LS),gp=q(GS);M.font=`400 ${hp}px ${FONT}`;const hl=n.t.split(' ').flatMap(p=>even(p,tw/HS*hp));M.font=`400 ${lp}px ${FONT}`;const ll=even(n.l,tw/LS*lp);
  const guide=touch?'画面をタップすると全文が読めます':`全文を読むには"${(i+1)%10}"キーを押してください`;
  const hh=HS*(port?1.4:1.62),lh=LS*(port?1.66:1.95),th=hl.length*hh+.12+ll.length*lh+LS*(port?.7:1.1)+LS*1.7+GS*1.4;
- const noimg=!n.img;if(noimg){const[c,x]=canvas(4,1);n.img=c;n.none=1}const rat=n.none?.01:n.img.height/n.img.width;let pw=port?W*.80:Math.min(W*.245,4.6),ph=pw*rat;if(!port&&ph>4.2){ph=4.2;pw=ph/rat} // 縦長の写真は高さでそろえる
- if(port&&!n.none){const room=9.0-th;if(ph>room){ph=Math.max(1.6,room);pw=ph/rat}}
- const top=port?(ph+.3+th)/2+.25-ph-.3:Math.max(1.75,th-4.45);let y=top;const rows=[];
+ const noimg=!n.img;if(noimg){const[c,x]=canvas(4,1);n.img=c;n.none=1;n.c=''}const rat=n.none?.01:n.img.height/n.img.width,CS=port?W*.036:.235,CH=CS*1.45;let pw=port?W*.80:Math.min(W*.245,4.6),ph=pw*rat;if(!port&&ph>4.2){ph=4.2;pw=ph/rat} // 縦長の写真は高さでそろえる
+ // 写真の提供元。横長の画面では写真の右端にそろえる（左が手前に来る間も切れにくい）
+ const cp=q(CS),cl_=n.c?(M.font=`400 ${cp}px ${FONT}`,wrap(words(n.c),(port?W*.86:Math.max(pw*.84,3))/CS*cp)):[],ch=cl_.length?cl_.length*CH+.12:0;
+ if(port&&!n.none){const room=9.0-th-ch;if(ph>room){ph=Math.max(1.6,room);pw=ph/rat}}
+ const top=port?(ph+ch+.3+th)/2+.25-ph-ch-.3:Math.max(1.75,th-4.45);let y=top;const rows=[];
  const put=(s,size,p,h,kind)=>{rows.push(Object.assign(row(line(s,size,p),x0,y-h/2,4),{kind,on:0,off:0}));y-=h};
  hl.forEach(s=>put(s,HS,hp,hh,'h'));y-=.12;ll.forEach(s=>put(s,LS,lp,lh,'l'));y-=LS*(port?.7:1.1);put(MEDIA+(n.date?'　'+n.date.slice(0,10).replace(/-/g,'.'):''),LS,lp,LS*1.7,'m');put(guide,GS,gp,GS*1.4,'g');
  let k=0;rows.forEach(r=>{r.on=r.kind=='h'?0:r.kind=='l'?.70+.13*k++:r.kind=='m'?1.25:1.45});
  k=0;[...rows].reverse().forEach(r=>{r.off=r.kind=='h'?.30+.07*ll.length:.07*k++;});const hOff=.30+.07*ll.length;
+ {let cy=port?top+.3+ch-.1:top-.12-ph-.1;cl_.forEach(s=>{const o=line(s,CS,cp),cx=port?x0:-W/2+Math.max(pw,3.2)-(o.w-o.pad*2);rows.push(Object.assign(row(o,cx,cy-CH/2,4),{kind:'c',on:1.0,off:hOff}));cy-=CH})}
  const pt=new THREE.Texture(n.img);pt.needsUpdate=true;pt.minFilter=THREE.LinearFilter;pt.generateMipmaps=false;
  const photo=plane(pw,ph,new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{m:{value:pt},c:{value:0},o:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:'precision highp float;varying vec2 v;uniform sampler2D m;uniform float c,o;void main(){vec3 a=texture2D(m,v).rgb;float l=dot(a,vec3(.3,.59,.11));gl_FragColor=vec4(mix(vec3(.0,.16,.80)+l*vec3(.08,.50,.22),a,c),o);}'}),2);
- const ob={i,none:n.none,rows,photo,px:-W/2+pw/2,py:port?top+.3+ph/2:top-.12-ph/2,hOff,hn:hl.length,wa:0,sy:(rows[0].y+rows[hl.length-1].y)/2*FAR/DIST};
+ const ob={i,none:n.none,rows,photo,px:-W/2+pw/2,py:port?top+.3+ch+ph/2:top-.12-ph/2,hOff,hn:hl.length,wa:0,sy:(rows[0].y+rows[hl.length-1].y)/2*FAR/DIST};
  rows.forEach((r,j)=>{if(r.kind=='h'){r.sc=WS/HS;r.wy=ob.sy+((hl.length-1)/2-j)*WL;r.wx=-CW/2+.06+(r.w-r.pad*2)*r.sc/2;r.j=j}});
  [...rows.map(r=>r.m.material.map),pt].forEach(t=>upq.push(t));return ob}
 function drop(o){if(!o)return;upq.length=0;o.rows.forEach(kill);scene.remove(o.photo);o.photo.geometry.dispose();o.photo.material.uniforms.m.value.dispose();o.photo.material.dispose()}
@@ -175,7 +178,7 @@ function pose(m,r,a,ex,wa){ // a=出てからの秒、ex=退場してからの�
  const e=Math.max(0,a-r.on),k=still?0:Math.exp(-e/.36),p=still?0:Math.max(0,(ex-r.off)/1.05),q=Math.pow(p,2.5);
  const th=drift(a)+1.02*k-(1.0*p*p),c=Math.cos(th),s=Math.sin(th),x=r.x;
  m.position.set(x*c-1.6*q,r.y-9.5*q,-x*s-1.75*k+4.6*q);m.rotation.set(0,th,-.11*p*p);
- let o=a<r.on?0:ss(e/.6)*(still?1-ss((ex-.2)/.8):1-ss((p-.72)/.4));if(r.kind=='g')o*=.45;return o}
+ let o=a<r.on?0:ss(e/.6)*(still?1-ss((ex-.2)/.8):1-ss((p-.72)/.4));if(r.kind=='g')o*=.45;if(r.kind=='c')o*=.85;return o}
 function draw(o,a,ex){
  o.rows.forEach(r=>{const op=pose(r.m,r,a,ex,o.wa);r.m.material.opacity=op;r.m.visible=op>.004;
   const fast=!still&&(ex>r.off||r.kind!='h'&&a-r.on<.7&&a>r.on);r.g.forEach((g,i)=>{const d=.034*(i+1);let v=0;if(fast)v=pose(g,r,a-d,ex-d,o.wa)*[.34,.2,.1][i]*(ex>r.off?cl((ex-r.off)*3):1-cl((a-r.on)/.7));g.material.opacity=v;g.visible=v>.004})});
@@ -205,7 +208,7 @@ function renew(){ // 今の記事を見せている間に、次からの順番�
  const id=NEWS[idx].id,old=new Set(NEWS.map(n=>n.id)),nid=NEWS[want].id;NEWS=fresh;fresh=null;N=NEWS.length;fill();
  const at=q=>NEWS.findIndex(n=>n.id===q),now=at(id),neu=NEWS.findIndex(n=>!old.has(n.id));idx=Math.max(0,now);cur.i=idx;want=neu>=0?neu:at(nid)>=0?at(nid):mod(idx+1,N);drop(nxt);nxt=null;
  if(now<0)want=neu>=0?neu:0}
-setInterval(()=>{if(!document.hidden)load().then(j=>{if(JSON.stringify(j.items.map(n=>[n.id,n.t,n.l]))!==JSON.stringify(NEWS.map(n=>[n.id,n.t,n.l])))fresh=j.items}).catch(()=>{})},6e5);
+setInterval(()=>{if(!document.hidden)load().then(j=>{if(JSON.stringify(j.items.map(n=>[n.id,n.t,n.l,n.c||'']))!==JSON.stringify(NEWS.map(n=>[n.id,n.t,n.l,n.c||''])))fresh=j.items}).catch(()=>{})},6e5);
 function go(d){if(ph<0){T=Math.max(T,2.4);return}if(rush){if(rush.logo||rush.d-rush.t<1.2)return;want=mod(want+d,N);ready(want);return} // 次の見出しがもう近づいているときは入れ替えない
  want=mod(idx+d,N);leave();if(d>0&&last1()){title(1);return}ready(want);const x=mod(ph,P),l=P-x;rush={a:x,l,t:0,d:Math.min(2.3,l)}}
 function tick(dt){
@@ -245,7 +248,7 @@ $('stage').addEventListener('pointerup',e=>{if(!sx)return;const d=e.clientX-sx[0
 
 // ===== 開始 =====
 load().then(async j=>{NEWS=j.items;N=NEWS.length;fill();
- const all=NEWS.map(n=>n.t+n.l).join('')+MEDIA+'全文を読むには"0123456789"キーを押してください画面をタップすると全文が読めますヘッドライン';
+ const all=NEWS.map(n=>n.t+n.l+(n.c||'')).join('')+MEDIA+'　.全文を読むには"0123456789"キーを押してください画面をタップすると全文が読めますヘッドライン';
  const fonts=document.fonts?Promise.race([Promise.all([document.fonts.load(`400 40px "Zen Kaku Gothic New"`,all),document.fonts.load(`900 40px "Zen Kaku Gothic New"`,MEDIA)]),new Promise(r=>setTimeout(r,4000))]).catch(()=>{}):0;
  if(j.logo)LOGO=await pic(encodeURIComponent(j.logo));await fonts;
  fit();makeCols();makeLogo();addEventListener('resize',fit);
