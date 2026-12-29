@@ -146,7 +146,7 @@ function make(i){ // 記事1本ぶんの板を用意
  if(port&&!n.none){const room=9.0-th;if(ph>room){ph=Math.max(1.6,room);pw=ph/rat}}
  const top=port?(ph+.3+th)/2+.25-ph-.3:Math.max(1.75,th-4.45);let y=top;const rows=[];
  const put=(s,size,p,h,kind)=>{rows.push(Object.assign(row(line(s,size,p),x0,y-h/2,4),{kind,on:0,off:0}));y-=h};
- hl.forEach(s=>put(s,HS,hp,hh,'h'));y-=.12;ll.forEach(s=>put(s,LS,lp,lh,'l'));y-=LS*(port?.7:1.1);put(MEDIA,LS,lp,LS*1.7,'m');put(guide,GS,gp,GS*1.4,'g');
+ hl.forEach(s=>put(s,HS,hp,hh,'h'));y-=.12;ll.forEach(s=>put(s,LS,lp,lh,'l'));y-=LS*(port?.7:1.1);put(MEDIA+(n.date?'　'+n.date.slice(0,10).replace(/-/g,'.'):''),LS,lp,LS*1.7,'m');put(guide,GS,gp,GS*1.4,'g');
  let k=0;rows.forEach(r=>{r.on=r.kind=='h'?0:r.kind=='l'?.70+.13*k++:r.kind=='m'?1.25:1.45});
  k=0;[...rows].reverse().forEach(r=>{r.off=r.kind=='h'?.30+.07*ll.length:.07*k++;});const hOff=.30+.07*ll.length;
  const pt=new THREE.Texture(n.img);pt.needsUpdate=true;pt.minFilter=THREE.LinearFilter;pt.generateMipmaps=false;
@@ -197,25 +197,28 @@ let T=0,bgT=30,ph=-INTRO,cur=null,old=null,nxt=null,idx=-1,want=0,age=0,ex=-1,ol
 function ready(i){if(!nxt||nxt.i!==i){drop(nxt);nxt=make(i)}}
 function leave(){if(!cur)return;drop(old);old=cur;oldA=age;oldX=0;cur=null}
 function born(){drop(cur);cur=null;ready(want);cur=nxt;nxt=null;idx=want;age=0;want=mod(idx+1,N);ph=0;cyc++;rush=null;$('open').href=url(NEWS[idx]);$('open').setAttribute('aria-label','記事を読む：'+NEWS[idx].t)}
+// 一巡：最後の記事が落ちるのと入れ替わりに題字を出し、そのあいだに列を1本目の見出しまで進める
+const last1=()=>idx===N-1&&want===0,TITLE=9.0;
+function title(lag){if(logo)logo.forEach(kill);makeLogo();ready(0);const x=mod(ph,P);rush={a:x,l:P-x,t:0,d:INTRO+lag,lag,logo:1}}
 let fresh=null;
 function renew(){ // 今の記事を見せている間に、次からの順番だけを新しくする
  const id=NEWS[idx].id,old=new Set(NEWS.map(n=>n.id)),nid=NEWS[want].id;NEWS=fresh;fresh=null;N=NEWS.length;fill();
  const at=q=>NEWS.findIndex(n=>n.id===q),now=at(id),neu=NEWS.findIndex(n=>!old.has(n.id));idx=Math.max(0,now);cur.i=idx;want=neu>=0?neu:at(nid)>=0?at(nid):mod(idx+1,N);drop(nxt);nxt=null;
  if(now<0)want=neu>=0?neu:0}
 setInterval(()=>{if(!document.hidden)load().then(j=>{if(JSON.stringify(j.items.map(n=>[n.id,n.t,n.l]))!==JSON.stringify(NEWS.map(n=>[n.id,n.t,n.l])))fresh=j.items}).catch(()=>{})},6e5);
-function go(d){if(ph<0){T=Math.max(T,2.4);return}if(rush){want=mod(want+d,N);return}want=mod(idx+d,N);leave();ready(want);const x=mod(ph,P),l=P-x;rush={a:x,l,t:0,d:Math.min(2.3,l)}}
+function go(d){if(ph<0){T=Math.max(T,2.4);return}if(rush){want=mod(want+d,N);return}want=mod(idx+d,N);leave();if(d>0&&last1()){title(1);return}ready(want);const x=mod(ph,P),l=P-x;rush={a:x,l,t:0,d:Math.min(2.3,l)}}
 function tick(dt){
  if(upq.length){const t=upq.shift();if(t.image)ren.initTexture(t)}
  rate+=((run?1:0)-rate)*Math.min(1,dt*3);if(rate<.002)rate=0;const d=dt*rate;T+=d;bgT+=dt*(still?0:1);
  if(logo&&ph<0){drawLogo(T);ph=T-INTRO;if(T>.5&&!nxt)ready(0);if(ph>=0){logo.forEach(kill);logo=null;want=0;const r=ph;born();ph=r;age=r-d}}
- else if(rush){rush.t+=d;const e=cl(rush.t/rush.d);ph=rush.a+rush.l*e*e*(3-2*e)+rush.d*(e*(1-e)*(1-e)-e*e*(1-e));if(e>=1){const r=rush.t-rush.d;born();ph=r;age=r-d}}
- else{ph+=d;if(ph>=P){const r=ph-P;born();ph=r;age=r-d}}
+ else if(rush){rush.t+=d;if(logo)drawLogo(Math.max(0,rush.t-rush.lag));const e=cl(rush.t/rush.d);ph=rush.a+rush.l*e*e*(3-2*e)+rush.d*(e*(1-e)*(1-e)-e*e*(1-e));if(e>=1){const r=rush.t-rush.d;if(logo){logo.forEach(kill);logo=null}born();ph=r;age=r-d}}
+ else{ph+=d;if(last1()&&ph>=TITLE&&ph<P)title(0);else if(ph>=P){const r=ph-P;born();ph=r;age=r-d}}
  if(cur){if(!rush)age+=d;if(age>=READ)leave();else if(age>4&&!nxt)ready(want)}
  if(old){oldX+=d;oldA+=d;draw(old,oldA,oldX);if(oldX>2.4){drop(old);old=null}}
  if(fresh&&cur&&!rush&&age>2.5&&age<3.8&&!nxt)renew();
  if(cur){if(age<2)cur.wa=still?0:spin(ph);draw(cur,age,-1)}
  // 奥の列と、そこから生まれる見出し
- const turn=still?0:spin(ph),al=still?.35:cyc*2*STEP+turn,tt=ph<0?ph:rush?rush.t-rush.d:ph-P,up=!still&&nxt&&tt>-3&&(ph<0||nxt.i===want)?nxt:null,pick=mod(ph<0?0:cyc*2+2,COLS),mine=mod(cyc*2,COLS);
+ const turn=still?0:spin(ph),al=still?.35:cyc*2*STEP+turn,tt=ph<0?ph:rush?rush.t-rush.d:ph-P,up=!still&&nxt&&tt>(rush&&rush.logo?-7:-3)&&(rush||ph<0||!last1())&&(ph<0||nxt.i===want)?nxt:null,pick=mod(ph<0?0:cyc*2+2,COLS),mine=mod(cyc*2,COLS);
  cols.forEach((c,k)=>{const a=mod(al-k*STEP+Math.PI,TAU)-Math.PI;onWall(c.m,a,0);c.m.visible=Math.abs(a)<1.1;c.u.off.value=still?0:mod(bgT*c.v,1);c.u.op.value=c.o*(port?.75:1);
   const h=k===pick&&up?up:k===mine&&cur&&ph>=0&&age<5?cur:null;if(h){c.u.yc.value=h.sy;c.u.yh.value=h.hn*WL/2}else if(Math.abs(a)>.9)c.u.yh.value=-1});
  if(up){up.wa=ph<0?turn:turn-2*STEP;up.rows.forEach(r=>{if(r.kind!='h')return;const o=head(r.m,r,tt,-1,up.wa);r.m.material.opacity=o;r.m.visible=Math.abs(up.wa)<1.1})}
