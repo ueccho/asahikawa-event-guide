@@ -23,7 +23,7 @@ TOP
  <https://higashikawa-town.jp/portal/kurashi>
 東川らしさ
  <https://higashikawa-town.jp/portal/rashisa>
- 29
+ 30
 カレンダー
  <https://higashikawa-town.jp/portal/calendar/12>
  お問い合わせ
@@ -59,21 +59,21 @@ FOLLOW US!
  <https://higashikawa-town.jp/portal/kurashi>
 東川らしさ
  <https://higashikawa-town.jp/portal/rashisa>
- 29
+ 30
 カレンダー
  <https://higashikawa-town.jp/portal/calendar/12>
 INFORMATION
  一覧ページ <https://higashikawa-town.jp/portal/top/information>
+ 26.12.29
+ 農業経営基盤強化促進法に基づく地域計画変更について <https://higashikawa-town.jp/portal/top/information/1951>
+ 26.12.29
+ 2026-2027 年末年始の東川町公共施設等 休館情報 <https://higashikawa-town.jp/portal/top/information/1950>
+ 26.12.29
+ 台湾家具ブランド「DANN BED」「New House」とのパートナーシップ協定の締結について <https://higashikawa-town.jp/portal/top/information/1948>
  26.12.25
  東川町公式アプリ 年末年始ごみカレンダー通知に関する修正について <https://higashikawa-town.jp/portal/top/information/1949>
  26.12.25
  東川町スポーツ・文化地域クラブの「新しいクラブ名」を募集します（1月31日まで） <https://higashikawa-town.jp/portal/top/information/1947>
- 26.12.25
- 1/17（日）天女ヶ原スノーシューツアー（旭岳ビジターセンター） <https://higashikawa-town.jp/portal/top/information/1946>
- 26.12.25
- 令和9年東川消防団出初式の開催について <https://higashikawa-town.jp/portal/top/information/1944>
- 26.12.25
- 令和８年度 くらしを守る緊急支援給付金 「お支払い予定日」のお知らせ <https://higashikawa-town.jp/portal/top/information/1942>
 24.2.14
  24.2.14
  便利でお得なHUCアプリはこちらから！
@@ -177,6 +177,9 @@ PICK UP
 選挙情報
 衆院選・参院選用
  <https://higashikawa-town.jp/portal/top/panel/155>
+選挙情報
+町長・町議選用
+ <https://higashikawa-town.jp/portal/top/panel/225>
 くらしにちょっと便利な東川町公式アプリ
 町の最新情報や防災情報など、
 くらしに必要な情報満載
