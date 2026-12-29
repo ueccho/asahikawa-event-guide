@@ -147,7 +147,7 @@ function make(i){ // 記事1本ぶんの板を用意
  const guide=touch?'画面をタップすると全文が読めます':`全文を読むには"${(i+1)%10}"キーを押してください`;
  const hh=HS*(port?1.4:1.62),lh=LS*(port?1.66:1.95),th=hl.length*hh+.12+ll.length*lh+LS*(port?.7:1.1)+LS*1.7+GS*1.4;
  const noimg=!n.img;if(noimg){const[c,x]=canvas(4,1);n.img=c;n.none=1;n.c=''}const rat=n.none?.01:n.img.height/n.img.width,CS=port?W*.036:.235,CH=CS*1.45;let pw=port?W*.80:Math.min(W*.245,4.6),ph=pw*rat;if(!port&&ph>4.2){ph=4.2;pw=ph/rat} // 縦長の写真は高さでそろえる
- // 写真の提供元。横長の画面では写真の右端にそろえる（左が手前に来る間も切れにくい）
+ // 写真の提供元。写真の左端にそろえる
  const cp=q(CS),cl_=n.c?(M.font=`400 ${cp}px ${FONT}`,wrap(words(n.c),(port?W*.86:Math.max(pw*.84,3))/CS*cp)):[],ch=cl_.length?cl_.length*CH+.12:0;
  if(port&&!n.none){const room=9.0-th-ch;if(ph>room){ph=Math.max(1.6,room);pw=ph/rat}}
  const top=port?(ph+ch+.3+th)/2+.25-ph-ch-.3:Math.max(1.75,th-4.45);let y=top;const rows=[];
@@ -155,7 +155,7 @@ function make(i){ // 記事1本ぶんの板を用意
  hl.forEach(s=>put(s,HS,hp,hh,'h'));y-=.12;ll.forEach(s=>put(s,LS,lp,lh,'l'));y-=LS*(port?.7:1.1);put(MEDIA+(n.date?'　'+n.date.slice(0,10).replace(/-/g,'.'):''),LS,lp,LS*1.7,'m');put(guide,GS,gp,GS*1.4,'g');
  let k=0;rows.forEach(r=>{r.on=r.kind=='h'?0:r.kind=='l'?.70+.13*k++:r.kind=='m'?1.25:1.45});
  k=0;[...rows].reverse().forEach(r=>{r.off=r.kind=='h'?.30+.07*ll.length:.07*k++;});const hOff=.30+.07*ll.length;
- {let cy=port?top+.3+ch-.1:top-.12-ph-.1;cl_.forEach(s=>{const o=line(s,CS,cp),cx=port?x0:-W/2+Math.max(pw,3.2)-(o.w-o.pad*2);rows.push(Object.assign(row(o,cx,cy-CH/2,4),{kind:'c',on:1.0,off:hOff}));cy-=CH})}
+ {let cy=port?top+.3+ch-.1:top-.12-ph-.1;cl_.forEach(s=>{const o=line(s,CS,cp),cx=-W/2;rows.push(Object.assign(row(o,cx,cy-CH/2,4),{kind:'c',on:1.0,off:hOff}));cy-=CH})}
  const pt=new THREE.Texture(n.img);pt.needsUpdate=true;pt.minFilter=THREE.LinearFilter;pt.generateMipmaps=false;
  const photo=plane(pw,ph,new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{m:{value:pt},c:{value:0},o:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:'precision highp float;varying vec2 v;uniform sampler2D m;uniform float c,o;void main(){vec3 a=texture2D(m,v).rgb;float l=dot(a,vec3(.3,.59,.11));gl_FragColor=vec4(mix(vec3(.0,.16,.80)+l*vec3(.08,.50,.22),a,c),o);}'}),2);
@@ -182,7 +182,9 @@ function pose(m,r,a,ex,wa){ // a=出てからの秒、ex=退場してからの�
  const e=Math.max(0,a-r.on),k=still?0:Math.exp(-e/.36),p=still?0:Math.max(0,(ex-r.off)/1.05),q=Math.pow(p,2.5);
  const th=drift(a)+1.02*k-(1.0*p*p),c=Math.cos(th),s=Math.sin(th),x=r.x;
  m.position.set(x*c-1.6*q,r.y-9.5*q,-x*s-1.75*k+4.6*q);m.rotation.set(0,th,-.11*p*p);
- let o=a<r.on?0:ss(e/.6)*(still?1-ss((ex-.2)/.8):1-ss((p-.72)/.4));if(r.kind=='g')o*=.45;if(r.kind=='c')o*=.85;return o}
+ let o=a<r.on?0:ss(e/.6)*(still?1-ss((ex-.2)/.8):1-ss((p-.72)/.4));if(r.kind=='g')o*=.45;if(r.kind=='c'){o*=.85; // 写真の左端が画面の外にある間は、画面の端で止めて文字が切れないようにする
+  const h=r.w/2-r.pad,kx=5/DIST*W/10,d=(W*(port?.02:.009)-kx*(DIST-m.position.z-h*s)-m.position.x+h*c)/(c+kx*s);if(d>0){m.position.x+=d*c;m.position.z-=d*s}}
+ return o}
 function draw(o,a,ex){
  o.rows.forEach(r=>{const op=pose(r.m,r,a,ex,o.wa);r.m.material.opacity=op;r.m.visible=op>.004;
   const fast=!still&&(ex>r.off||r.kind!='h'&&a-r.on<.7&&a>r.on);r.g.forEach((g,i)=>{const d=.034*(i+1);let v=0;if(fast)v=pose(g,r,a-d,ex-d,o.wa)*[.34,.2,.1][i]*(ex>r.off?cl((ex-r.off)*3):1-cl((a-r.on)/.7));g.material.opacity=v;g.visible=v>.004})});
