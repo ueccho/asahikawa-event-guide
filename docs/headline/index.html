@@ -142,7 +142,7 @@ function make(i){ // 記事1本ぶんの板を用意
  const hp=q(HS),lp=q(LS),gp=q(GS);M.font=`400 ${hp}px ${FONT}`;const hl=n.t.split(' ').flatMap(p=>even(p,tw/HS*hp));M.font=`400 ${lp}px ${FONT}`;const ll=even(n.l,tw/LS*lp);
  const guide=touch?'画面をタップすると全文が読めます':`全文を読むには"${(i+1)%10}"キーを押してください`;
  const hh=HS*(port?1.4:1.62),lh=LS*(port?1.66:1.95),th=hl.length*hh+.12+ll.length*lh+LS*(port?.7:1.1)+LS*1.7+GS*1.4;
- const noimg=!n.img;if(noimg){const[c,x]=canvas(4,1);n.img=c;n.none=1}const rat=n.none?.01:n.img.height/n.img.width;let pw=port?W*.80:Math.min(W*.245,4.6),ph=pw*rat;
+ const noimg=!n.img;if(noimg){const[c,x]=canvas(4,1);n.img=c;n.none=1}const rat=n.none?.01:n.img.height/n.img.width;let pw=port?W*.80:Math.min(W*.245,4.6),ph=pw*rat;if(!port&&ph>4.2){ph=4.2;pw=ph/rat} // 縦長の写真は高さでそろえる
  if(port&&!n.none){const room=9.0-th;if(ph>room){ph=Math.max(1.6,room);pw=ph/rat}}
  const top=port?(ph+.3+th)/2+.25-ph-.3:Math.max(1.75,th-4.45);let y=top;const rows=[];
  const put=(s,size,p,h,kind)=>{rows.push(Object.assign(row(line(s,size,p),x0,y-h/2,4),{kind,on:0,off:0}));y-=h};
