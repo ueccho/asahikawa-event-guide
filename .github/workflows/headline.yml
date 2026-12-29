@@ -1,0 +1,39 @@
+name: 見出しページの記事を入れ替える
+
+on:
+  schedule:
+    - cron: "37 * * * *"   # 毎時37分ごろ（予備。GitHub側で遅れることがある。本番は外の定時サービスから）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 承認や巡回とは別の列にする（同じ列だと、待っている承認を押し出してしまうため）
+concurrency:
+  group: headline
+  cancel-in-progress: false
+
+jobs:
+  headline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: RSSを読んで、記事と写真をそろえる（AIは使わない）
+        run: python3 scripts/headline.py
+
+      - name: 変わったときだけ保存
+        if: always()
+        run: |
+          git config user.name "event-guide-bot"
+          git config user.email "event-guide-bot@users.noreply.github.com"
+          git add -A docs/headline data/headline_status.json
+          git diff --cached --quiet && exit 0
+          git commit -m "見出しページの記事を更新"
+          ok=0
+          for i in 1 2 3; do
+            if git pull --rebase --autostash && git push; then ok=1; break; fi
+            sleep 5
+          done
+          [ "$ok" = 1 ] || { echo "保存（push）に失敗しました"; exit 1; }

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旭川経済新聞 ヘッドライン</title>
+<meta name="description" content="旭川経済新聞の最新記事が、青い光の中を1本ずつ流れてくるページです。">
+<link rel="canonical" href="https://ueccho.github.io/asahikawa-event-guide/headline/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="旭川経済新聞 ヘッドライン">
+<meta property="og:description" content="最新記事が、青い光の中を1本ずつ流れてきます。">
+<meta property="og:url" content="https://ueccho.github.io/asahikawa-event-guide/headline/">
+<meta property="og:image" content="https://ueccho.github.io/asahikawa-event-guide/headline/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0018c0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a3be0'/%3E%3Cpath d='M7 10h18M7 16h18M7 22h11' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;900&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0018c0;color:#fff;overflow:hidden}
+body{font:400 16px/1.5 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans CJK JP",sans-serif}
+#stage{position:fixed;inset:0;touch-action:none;cursor:pointer}
+#stage canvas{display:block}
+button,nav a{font:inherit;color:#fff;background:none;border:0;min-width:48px;height:44px;cursor:pointer;border-radius:8px;padding:0;text-decoration:none}
+button:focus-visible,nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#clock{position:fixed;display:flex;align-items:center;justify-content:center;border-radius:8px;pointer-events:none;right:4vw;bottom:4vh;background:#00000073;width:clamp(96px,14vw,230px);height:clamp(44px,6.6vh,72px);font-size:clamp(18px,3.6vh,38px);font-variant-numeric:tabular-nums}
+nav{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:#000a4ad9;border-radius:12px;padding:4px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+nav.on,nav:focus-within{opacity:1;visibility:visible}
+nav a{padding:0 16px;line-height:44px;white-space:nowrap}
+nav svg{width:20px;height:20px;fill:#fff;display:block;margin:auto}
+@media(max-aspect-ratio:1/1){#clock{right:16px;bottom:14px}nav{bottom:70px}}
+#list{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.flat #list{position:fixed;inset:20px 0 70px;width:auto;height:auto;overflow:auto;clip-path:none;padding:0 20px}
+.flat #list a{color:#fff}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
+</style></head><body>
+<div id="stage"></div>
+<div id="list"></div>
+<nav id="nav">
+<button id="prev" aria-label="前の記事"><svg viewBox="0 0 24 24"><path d="M16 4 7 12l9 8z"/></svg></button>
+<button id="pause" aria-label="止める"><svg viewBox="0 0 24 24"><path id="pp" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<button id="next" aria-label="次の記事"><svg viewBox="0 0 24 24"><path d="m8 4 9 8-9 8z"/></svg></button>
+<a id="open" target="_blank" rel="noopener" href="https://asahikawa.keizai.biz/">記事を読む</a>
+</nav>
+<div id="clock"></div>
+<script src="three.min.js"></script>
+<script>
+{
+// ===== 記事は news.json から読む（scripts/headline.py が1時間ごとに作り直す） =====
+let NEWS=[],N=0,LOGO=null;
+const MEDIA='旭川経済新聞',TAU=Math.PI*2,FONT='"Zen Kaku Gothic New","Hiragino Sans","Noto Sans CJK JP",sans-serif';
+function sorry(){document.body.classList.add('flat');if(!NEWS.length)$('list').innerHTML='<p>記事を読み込めませんでした。<a href="https://asahikawa.keizai.biz/">旭川経済新聞のサイトへ</a></p>'}
+// 時間の割り振り（秒）。もとの映像から測った値
+const P=11.2,READ=7.8,INTRO=4.4;
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
+const mod=(a,n)=>((a%n)+n)%n,cl=x=>Math.min(1,Math.max(0,x)),ss=x=>(x=cl(x),x*x*(3-2*x));
+const url=n=>`https://asahikawa.keizai.biz/headline/${n.id}/`;
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function fill(){$('list').textContent='';NEWS.forEach(n=>{const h=document.createElement('h2'),a=document.createElement('a'),p=document.createElement('p');a.href=url(n);a.textContent=n.t;a.target='_blank';a.rel='noopener';a.tabIndex=-1;h.append(a);p.textContent=n.l;$('list').append(h,p)})}
+const pic=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+async function load(){ // 記事と写真をそろえてから返す
+ const q=await fetch('news.json?'+Math.floor(Date.now()/6e4),{cache:'no-cache'});if(!q.ok)throw 0;const j=await q.json();
+ const L=j.items.filter(n=>n.id&&n.t).slice(0,10);if(!L.length)throw 0;
+ await Promise.all(L.map(async n=>{n.l=n.l||'';n.img=n.img?await pic('p/'+encodeURIComponent(n.img)):null}));
+ return{items:L,logo:j.logo}}
+
+// ===== 改行（言葉の途中で切らず、行の長さをそろえる） =====
+const seg=self.Intl&&Intl.Segmenter?new Intl.Segmenter('ja',{granularity:'word'}):null;
+const [,M]=canvas(8,8);
+function canvas(w,h){const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return[c,c.getContext('2d')]}
+function words(t){const W=[];for(const s of seg?[...seg.segment(t)].map(x=>x.segment):[...t]){const p=W[W.length-1]||'';
+  if(p&&(/^[、。，．・」』）ーっゃゅょ！？]/.test(s)||/[「『（]$/.test(p)||p.length+s.length<=8&&(/^[ぁ-ん]{1,2}$/.test(s)&&!/[、。」』）]$/.test(p)||/[一-龠0-9]$/.test(p)&&/^[一-龠]+$/.test(s)||/[ァ-ヶー]$/.test(p)&&/^[ァ-ヶー一-龠]$/.test(s))))W[W.length-1]+=s;else W.push(s)}return W}
+function wrap(W,max){const L=[''];for(const s of W){const n=L.length-1;if(L[n]&&M.measureText((L[n]+s).trim()).width>max){L[n]=L[n].trim();L.push(s.trimStart())}else L[n]+=s}return L.filter(x=>x.trim())}
+function even(t,max){const W=words(t);let L=wrap(W,max);for(let m=max*.97;m>max*.5;m*=.97){const q=wrap(W,m);if(q.length>L.length||q.some(x=>M.measureText(x).width>m*1.02))break;L=q}return L}
+
+
+// ===== 旭川の空：太陽の高さから、昼・朝・夕・夜の度合いを出す =====
+function sun(d){const j=new Date(d.getTime()+9*36e5),y0=Date.UTC(j.getUTCFullYear(),0,1),day=(j-y0)/864e5,h=j.getUTCHours()+j.getUTCMinutes()/60+(142.36-135)/15,r=Math.PI/180,de=-23.44*r*Math.cos(TAU*(day+10)/365),la=43.77*r,H=(h-12)*15*r;
+ return{e:Math.asin(Math.sin(la)*Math.sin(de)+Math.cos(la)*Math.cos(de)*Math.cos(H))/r,am:H<0}}
+function sky(){const s=sun(self.fakeNow||new Date()),low=Math.exp(-Math.pow((s.e-1)/6,2));
+ return{night:1-ss((s.e+9)/15),dawn:s.am?low:0,dusk:s.am?0:low}}
+const now={night:0,dawn:0,dusk:0};
+function face(){$('clock').textContent=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',hour:'numeric',minute:'2-digit',hour12:false}).format(self.fakeNow||new Date())}
+face();setInterval(face,1000);
+
+let ren=null;try{ren=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){document.body.classList.add('flat');load().then(j=>{NEWS=j.items;fill()}).catch(sorry)}
+if(ren){
+$('stage').append(ren.domElement);ren.autoClear=false;
+const FOV=40,DIST=5/Math.tan(FOV*Math.PI/360),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(FOV,1,.1,120);cam.position.z=DIST; // z=0 で画面の高さが10
+const aniso=Math.min(8,ren.capabilities.getMaxAnisotropy());
+const tex=c=>{const t=new THREE.CanvasTexture(c);t.anisotropy=aniso;return t};
+
+// ===== 背景の光（小さく描いて引き伸ばす） =====
+const quad=(fs,u)=>{const s=new THREE.Scene();s.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'precision highp float;varying vec2 v;'+fs})));return s};
+const ortho=new THREE.OrthographicCamera(-1,1,1,-1,0,1),rt=new THREE.WebGLRenderTarget(256,160,{depthBuffer:false});
+const lu={t:{value:0},g:{value:0},asp:{value:1},night:{value:0},dawn:{value:0},dusk:{value:0}};
+const light=quad(`uniform float t,g,asp,night,dawn,dusk;
+float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return n(p)*.58+n(p*2.1+7.1)*.28+n(p*4.3+3.7)*.14;}
+void main(){vec2 p=(v-.5)*vec2(max(asp,.9),1.);
+ vec2 w=vec2(fb(p*1.1+vec2(t*.05,3.)),fb(p*1.2+vec2(8.,-t*.045)))-.5;
+ vec2 q=p+w*vec2(.9,.55);
+ float a=fb(vec2(q.x*.95-t*.035,q.y*2.5+t*.03)),b=fb(vec2(q.x*1.5+t*.03+5.,q.y*5.2-q.x*1.1)),s=n(vec2(q.x*1.9-t*.05,q.y*15.));
+ float beam=exp(-pow((q.y+.05+q.x*.16+.10*sin(t*.11))*3.0,2.))*smoothstep(-.35,.65,.35-q.x*.55+.35*sin(t*.09));
+ float k=smoothstep(.28,.80,a)*.72+(b-.5)*.42+(s-.5)*.09+beam*(.10+.36*g)-.05+.03*g;k+=(n(vec2(q.x*1.3-q.y*.8+t*.04,q.y*9.+q.x*2.2))-.5)*.16;k=k<.8?k:.8+(1.-exp(-(k-.8)*2.2))*.36;
+ vec3 deep=mix(vec3(0.,.015,.66),vec3(0.,.008,.36),night),mid=mix(vec3(0.,.20,.91),vec3(0.,.12,.66),night),hi=mix(vec3(.03,.54,1.),vec3(.02,.36,.93),night),top=mix(vec3(.12,.86,1.),vec3(.10,.66,1.),night);
+ hi=mix(hi,vec3(.40,.76,1.),dawn*.65);top=mix(top,vec3(.86,.96,1.),dawn*.7);mid=mix(mid,vec3(.10,.34,.93),dawn*.5);
+ vec3 c=mix(deep,mid,smoothstep(0.,.40,k));c=mix(c,hi,smoothstep(.34,.78,k));c=mix(c,top,smoothstep(.74,1.16,k)*.9);
+ float ed=smoothstep(-.10,-.62,p.y+w.y*.5)*smoothstep(-.2,.9,p.x+w.x+.35);
+ c=mix(c,vec3(.96,.36,.36),ed*dusk*.62);c=mix(c,vec3(1.,.62,.42),ed*ed*dusk*.35);
+ gl_FragColor=vec4(c,1.);}`,lu);
+const show=quad(`uniform sampler2D m;void main(){float r=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(texture2D(m,v).rgb+(r-.5)/110.,1.);}`,{m:{value:rt.texture}});
+
+const flatMat=(t,add)=>new THREE.MeshBasicMaterial({map:t,transparent:true,depthTest:false,depthWrite:false,opacity:0,side:THREE.DoubleSide,blending:add?THREE.AdditiveBlending:THREE.NormalBlending});
+const plane=(w,h,m,o)=>{const x=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);x.renderOrder=o;x.visible=false;scene.add(x);return x};
+
+// ===== 奥を流れる見出しの列：細い列が7本、カメラのまわりを回る =====
+const FAR=25,CW=4.6,COLS=7,STEP=TAU/COLS,cols=[];
+function makeCols(){for(let k=0;k<COLS;k++){const[c,x]=canvas(384,2048),rows=k%2?58:74,fs=k%2?17:14;x.font=`400 ${fs}px ${FONT}`;x.fillStyle='#fff';x.textBaseline='middle';
+  for(let i=0;i<rows;i++){x.globalAlpha=.35+rnd()*.65;x.fillText(NEWS[Math.floor(rnd()*N)].t.slice(0,8+Math.floor(rnd()*30)),4,(i+.5)*2048/rows)}
+  const t=tex(c);t.wrapT=THREE.RepeatWrapping;const u={m:{value:t},off:{value:0},op:{value:0},yc:{value:0},yh:{value:-1}},m=plane(CW,24.5,new THREE.ShaderMaterial({uniforms:u,transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:'varying vec2 v;varying float y;void main(){v=uv;y=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+   fragmentShader:'precision highp float;varying vec2 v;varying float y;uniform sampler2D m;uniform float off,op,yc,yh;void main(){float g=yh<0.?1.:smoothstep(yh,yh+.12,abs(y-yc));gl_FragColor=vec4(.66,.91,1.,texture2D(m,vec2(v.x,v.y+off)).a*op*g);}'}),0);m.visible=true;cols.push({m,t,u,o:.50+rnd()*.20,v:(k%2?1:-1)*(.002+rnd()*.002)})}}
+// 列の進み。読む間はゆっくり、切れ目で速い。1記事でちょうど2本ぶん進み、見出しが出る瞬間に必ず1本が真ん中に来る
+const S0=.079,A=(2*STEP-S0*P)/(P*.3125);
+const spin=x=>{const F=z=>(10*z+15*Math.sin(z)+3*Math.sin(2*z)+Math.sin(3*z)/3)/32,o=TAU*.35/P;return S0*x+A*P/TAU*(F(TAU*x/P+o)-F(o))};
+const surge=x=>Math.pow(.5+.5*Math.cos(TAU*(x+.35)/P),3);
+const onWall=(m,al,y)=>{m.position.set(Math.sin(al)*FAR,y,DIST-Math.cos(al)*FAR);m.rotation.y=-al};
+// 見出しの旅：列の中の小さな1行 → そのまま手前へ → 読む位置。同じ板を動かし続けるので継ぎ目がない
+const FLY=-.45,FLYT=1.75,WS=.19,WL=.36;
+
+// ===== 文字の板（1行＝1枚） =====
+function line(str,size,px,weight=400){M.font=`${weight} ${px}px ${FONT}`;const pad=px*.25,[c,x]=canvas(M.measureText(str).width+pad*2,px*1.5);x.font=M.font;x.textBaseline='middle';x.fillStyle='#fff';x.fillText(str,pad,c.height/2);const k=size/px;return{t:tex(c),w:c.width*k,h:c.height*k,pad:pad*k}}
+const GH=3; // 残像の枚数
+// 文字は濃さだけを使う（縮んだときにふちが黒ずまない）
+const inkMat=t=>{const m=flatMat(t);m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <map_fragment>','diffuseColor.a*=texture2D(map,vUv).a;')};return m};
+function row(o,x0,y,order){const mk=(q)=>plane(o.w,o.h,inkMat(o.t),order-q*.1),r={x:x0-o.pad+o.w/2,y,w:o.w,pad:o.pad,m:mk(0),g:[]};for(let i=1;i<=GH;i++)r.g.push(mk(i));return r}
+function kill(r){[r.m,...r.g].forEach(m=>{scene.remove(m);m.geometry.dispose();m.material.dispose()});r.m.material.map.dispose()}
+
+let W=17.8,port=false;const upq=[]; // 画像の転送は1コマに1枚ずつ
+function make(i){ // 記事1本ぶんの板を用意
+ const n=NEWS[i],px=ren.getPixelRatio()*innerHeight/10,HS=port?W*.083:.57,LS=port?W*.0445:.375,GS=port?LS*.95:.33;
+ const x0=port?-W/2+W*.06:n.img&&!n.none?-W/2+W*.268:-W/2+W*.16,tw=port?W*.88:W*.66,q=s=>Math.min(150,Math.max(30,Math.round(s*px*1.15)));
+ const hp=q(HS),lp=q(LS),gp=q(GS);M.font=`400 ${hp}px ${FONT}`;const hl=n.t.split(' ').flatMap(p=>even(p,tw/HS*hp));M.font=`400 ${lp}px ${FONT}`;const ll=even(n.l,tw/LS*lp);
+ const guide=touch?'画面をタップすると全文が読めます':`全文を読むには"${(i+1)%10}"キーを押してください`;
+ const hh=HS*(port?1.4:1.62),lh=LS*(port?1.66:1.95),th=hl.length*hh+.12+ll.length*lh+LS*(port?.7:1.1)+LS*1.7+GS*1.4;
+ const noimg=!n.img;if(noimg){const[c,x]=canvas(4,1);n.img=c;n.none=1}const rat=n.none?.01:n.img.height/n.img.width;let pw=port?W*.80:Math.min(W*.245,4.6),ph=pw*rat;
+ if(port&&!n.none){const room=9.0-th;if(ph>room){ph=Math.max(1.6,room);pw=ph/rat}}
+ const top=port?(ph+.3+th)/2+.25-ph-.3:Math.max(1.75,th-4.45);let y=top;const rows=[];
+ const put=(s,size,p,h,kind)=>{rows.push(Object.assign(row(line(s,size,p),x0,y-h/2,4),{kind,on:0,off:0}));y-=h};
+ hl.forEach(s=>put(s,HS,hp,hh,'h'));y-=.12;ll.forEach(s=>put(s,LS,lp,lh,'l'));y-=LS*(port?.7:1.1);put(MEDIA,LS,lp,LS*1.7,'m');put(guide,GS,gp,GS*1.4,'g');
+ let k=0;rows.forEach(r=>{r.on=r.kind=='h'?0:r.kind=='l'?.70+.13*k++:r.kind=='m'?1.25:1.45});
+ k=0;[...rows].reverse().forEach(r=>{r.off=r.kind=='h'?.30+.07*ll.length:.07*k++;});const hOff=.30+.07*ll.length;
+ const pt=new THREE.Texture(n.img);pt.needsUpdate=true;pt.minFilter=THREE.LinearFilter;pt.generateMipmaps=false;
+ const photo=plane(pw,ph,new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{m:{value:pt},c:{value:0},o:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'precision highp float;varying vec2 v;uniform sampler2D m;uniform float c,o;void main(){vec3 a=texture2D(m,v).rgb;float l=dot(a,vec3(.3,.59,.11));gl_FragColor=vec4(mix(vec3(.0,.16,.80)+l*vec3(.08,.50,.22),a,c),o);}'}),2);
+ const ob={i,none:n.none,rows,photo,px:-W/2+pw/2,py:port?top+.3+ph/2:top-.12-ph/2,hOff,hn:hl.length,wa:0,sy:(rows[0].y+rows[hl.length-1].y)/2*FAR/DIST};
+ rows.forEach((r,j)=>{if(r.kind=='h'){r.sc=WS/HS;r.wy=ob.sy+((hl.length-1)/2-j)*WL;r.wx=-CW/2+.06+(r.w-r.pad*2)*r.sc/2;r.j=j}});
+ [...rows.map(r=>r.m.material.map),pt].forEach(t=>upq.push(t));return ob}
+function drop(o){if(!o)return;upq.length=0;o.rows.forEach(kill);scene.remove(o.photo);o.photo.geometry.dispose();o.photo.material.uniforms.m.value.dispose();o.photo.material.dispose()}
+
+// ひと筋の光
+const flare=(()=>{const[c,x]=canvas(256,64),g=x.createRadialGradient(128,128,0,128,128,128);x.setTransform(1,0,0,.25,0,0);g.addColorStop(0,'#ffffffff');g.addColorStop(.25,'#8fe4ff88');g.addColorStop(1,'#3aa8ff00');x.fillStyle=g;x.fillRect(0,0,256,256);return plane(9,2.0,flatMat(tex(c),true),1)})();
+
+// 向き：右奥から正面を通って右手前へ、止まらず回る
+const drift=a=>still?0:(port?.36:.45)-(port?.094:.113)*a;
+const quint=x=>(x=cl(x),x*x*x*(x*(x*6-15)+10)),tint=new THREE.Color('#a8e8ff'),white=new THREE.Color('#fff');
+function head(m,r,a,ex,wa){ // 見出しの行。aは出る瞬間を0とした秒（それより前は列の中）
+ const e=still?1:quint((a-FLY-r.j*.025)/FLYT),p=still?0:Math.max(0,(ex-r.off)/1.05),q=Math.pow(p,2.5),lit=still?1:ss((a+1.7)/1.3);
+ const th=(1-e)*-wa+e*drift(a)+(still?0:.62*Math.pow(Math.sin(Math.PI*e),2)*(1-e*.3))-p*p,c=Math.cos(th),s=Math.sin(th),x=r.x;
+ const X=Math.sin(wa)*FAR+Math.cos(wa)*r.wx,Z=DIST-Math.cos(wa)*FAR+Math.sin(wa)*r.wx;
+ m.position.set(X+(x*c-X)*e-1.6*q,r.wy+(r.y-r.wy)*e-9.5*q,Z+(-x*s-Z)*e+4.6*q);m.rotation.set(0,th,-.11*p*p);m.scale.setScalar(Math.pow(r.sc,1-e));
+ m.material.color.copy(tint).lerp(white,lit);
+ return still?ss(a/.6)*(1-ss((ex-.2)/.8)):(.5+.5*lit)*(1-ss((p-.72)/.4))}
+function pose(m,r,a,ex,wa){ // a=出てからの秒、ex=退場してからの秒
+ if(r.kind=='h')return head(m,r,a,ex,wa);
+ const e=Math.max(0,a-r.on),k=still?0:Math.exp(-e/.36),p=still?0:Math.max(0,(ex-r.off)/1.05),q=Math.pow(p,2.5);
+ const th=drift(a)+1.02*k-(1.0*p*p),c=Math.cos(th),s=Math.sin(th),x=r.x;
+ m.position.set(x*c-1.6*q,r.y-9.5*q,-x*s-1.75*k+4.6*q);m.rotation.set(0,th,-.11*p*p);
+ let o=a<r.on?0:ss(e/.6)*(still?1-ss((ex-.2)/.8):1-ss((p-.72)/.4));if(r.kind=='g')o*=.45;return o}
+function draw(o,a,ex){
+ o.rows.forEach(r=>{const op=pose(r.m,r,a,ex,o.wa);r.m.material.opacity=op;r.m.visible=op>.004;
+  const fast=!still&&(ex>r.off||r.kind!='h'&&a-r.on<.7&&a>r.on);r.g.forEach((g,i)=>{const d=.034*(i+1);let v=0;if(fast)v=pose(g,r,a-d,ex-d,o.wa)*[.34,.2,.1][i]*(ex>r.off?cl((ex-r.off)*3):1-cl((a-r.on)/.7));g.material.opacity=v;g.visible=v>.004})});
+ const r={x:o.px,y:o.py,on:0,off:o.hOff,kind:'p'},u=o.photo.material.uniforms,p=Math.max(0,(ex-o.hOff)/1.05);pose(o.photo,r,Math.max(a,0)+9,-1);
+ {const q=still?0:Math.pow(p,2.5),th=drift(a)-(still?0:.75*p*p),c=Math.cos(th),s=Math.sin(th);o.photo.position.set(o.px*c-.4*q,o.py-9.5*q,-o.px*s+2*q);o.photo.rotation.set(0,th,-.06*p*p)}
+ u.c.value=ss((a-1.05)/1.25)*(1-ss((p-.25)/.5));u.o.value=(.62*ss((a-.45)/.8)+.38*ss((a-1.0)/1.0))*(still?1-ss((ex-.2)/.8):1-ss((p-.55)/.5)*.9);o.photo.visible=!o.none&&u.o.value>.004&&p<1.25}
+
+// ===== 冒頭の題字 =====
+let logo=null;
+function makeLogo(){if(LOGO){const s=port?W/9.2:1,h=3.4*s,w=Math.min(W*.8,h*LOGO.width/LOGO.height),t=new THREE.Texture(LOGO);t.needsUpdate=true;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;const o=line('旭川経済新聞 ヘッドライン',(port?.62:.42)*s,Math.round(60*s+20)),mk=(o,x,y,cap)=>Object.assign(row(o,x,y,6),{cap}),L=mk({t,w,h:w*LOGO.height/LOGO.width,pad:0},-w/2,.7*s,false);[L.m,...L.g].forEach(m=>{m.material.dispose();m.material=flatMat(t)});logo=[L,mk(o,-(o.w-o.pad*2)/2,-1.9*s,true)];return}
+ const s=port?W/9.2:1,a=[['旭川',2.0,900,1.15],['経済新聞',.98,900,-.42],['旭川経済新聞 ヘッドライン',port?.62:.42,400,-1.9]];
+ logo=a.map(([t,z,w,y],i)=>{const o=line(t,z*s,Math.min(220,Math.round(z*s*innerHeight/10*ren.getPixelRatio()*1.3)),w);return Object.assign(row(o,-(o.w-o.pad*2)/2,y*s,6),{cap:i==2})})}
+function drawLogo(T){const f=(m,r,t)=>{const p=still?0:Math.max(0,(t-(r.cap?2.35:2.5))/1.15),q=Math.pow(p,2.4),z=(still?0:t*.28)+(r.cap?8:7.5)*q,th=-(r.cap?.75:1.25)*q,c=Math.cos(th),s=Math.sin(th);
+  m.position.set(r.x*c-(r.cap?2.2:5.2)*q,r.y*(1+.02*t)-(r.cap?3.6*q:0),-r.x*s+z);m.rotation.set(0,th,r.cap?-.10*q:0);return ss(t/.9)*(still?1-ss((t-2.6)/.8):1-ss((p-.78)/.24))};
+ logo.forEach(r=>{const o=f(r.m,r,T);r.m.material.opacity=o;r.m.visible=o>.004;r.g.forEach((g,i)=>{const v=!still&&T>2.6?f(g,r,T-.036*(i+1))*[.36,.22,.12][i]:0;g.material.opacity=v;g.visible=v>.004})})}
+
+// ===== 進行 =====
+let T=0,bgT=30,ph=-INTRO,cur=null,old=null,nxt=null,idx=-1,want=0,age=0,ex=-1,oldA=0,oldX=0,rush=null,rate=1,run=true,cyc=0;
+function ready(i){if(!nxt||nxt.i!==i){drop(nxt);nxt=make(i)}}
+function leave(){if(!cur)return;drop(old);old=cur;oldA=age;oldX=0;cur=null}
+function born(){drop(cur);cur=null;ready(want);cur=nxt;nxt=null;idx=want;age=0;want=mod(idx+1,N);ph=0;cyc++;rush=null;$('open').href=url(NEWS[idx]);$('open').setAttribute('aria-label','記事を読む：'+NEWS[idx].t)}
+let fresh=null;
+function renew(){ // 今の記事を見せている間に、次からの順番だけを新しくする
+ const id=NEWS[idx].id,old=new Set(NEWS.map(n=>n.id)),nid=NEWS[want].id;NEWS=fresh;fresh=null;N=NEWS.length;fill();
+ const at=q=>NEWS.findIndex(n=>n.id===q),now=at(id),neu=NEWS.findIndex(n=>!old.has(n.id));idx=Math.max(0,now);cur.i=idx;want=neu>=0?neu:at(nid)>=0?at(nid):mod(idx+1,N);drop(nxt);nxt=null;
+ if(now<0)want=neu>=0?neu:0}
+setInterval(()=>{if(!document.hidden)load().then(j=>{if(JSON.stringify(j.items.map(n=>[n.id,n.t,n.l]))!==JSON.stringify(NEWS.map(n=>[n.id,n.t,n.l])))fresh=j.items}).catch(()=>{})},6e5);
+function go(d){if(ph<0){T=Math.max(T,2.4);return}if(rush){want=mod(want+d,N);return}want=mod(idx+d,N);leave();ready(want);const x=mod(ph,P),l=P-x;rush={a:x,l,t:0,d:Math.min(2.3,l)}}
+function tick(dt){
+ if(upq.length){const t=upq.shift();if(t.image)ren.initTexture(t)}
+ rate+=((run?1:0)-rate)*Math.min(1,dt*3);if(rate<.002)rate=0;const d=dt*rate;T+=d;bgT+=dt*(still?0:1);
+ if(logo&&ph<0){drawLogo(T);ph=T-INTRO;if(T>.5&&!nxt)ready(0);if(ph>=0){logo.forEach(kill);logo=null;want=0;const r=ph;born();ph=r;age=r-d}}
+ else if(rush){rush.t+=d;const e=cl(rush.t/rush.d);ph=rush.a+rush.l*e*e*(3-2*e)+rush.d*(e*(1-e)*(1-e)-e*e*(1-e));if(e>=1){const r=rush.t-rush.d;born();ph=r;age=r-d}}
+ else{ph+=d;if(ph>=P){const r=ph-P;born();ph=r;age=r-d}}
+ if(cur){if(!rush)age+=d;if(age>=READ)leave();else if(age>4&&!nxt)ready(want)}
+ if(old){oldX+=d;oldA+=d;draw(old,oldA,oldX);if(oldX>2.4){drop(old);old=null}}
+ if(fresh&&cur&&!rush&&age>2.5&&age<3.8&&!nxt)renew();
+ if(cur){if(age<2)cur.wa=still?0:spin(ph);draw(cur,age,-1)}
+ // 奥の列と、そこから生まれる見出し
+ const turn=still?0:spin(ph),al=still?.35:cyc*2*STEP+turn,tt=ph<0?ph:rush?rush.t-rush.d:ph-P,up=!still&&nxt&&tt>-3&&(ph<0||nxt.i===want)?nxt:null,pick=mod(ph<0?0:cyc*2+2,COLS),mine=mod(cyc*2,COLS);
+ cols.forEach((c,k)=>{const a=mod(al-k*STEP+Math.PI,TAU)-Math.PI;onWall(c.m,a,0);c.m.visible=Math.abs(a)<1.1;c.u.off.value=still?0:mod(bgT*c.v,1);c.u.op.value=c.o*(port?.75:1);
+  const h=k===pick&&up?up:k===mine&&cur&&ph>=0&&age<5?cur:null;if(h){c.u.yc.value=h.sy;c.u.yh.value=h.hn*WL/2}else if(Math.abs(a)>.9)c.u.yh.value=-1});
+ if(up){up.wa=ph<0?turn:turn-2*STEP;up.rows.forEach(r=>{if(r.kind!='h')return;const o=head(r.m,r,tt,-1,up.wa);r.m.material.opacity=o;r.m.visible=Math.abs(up.wa)<1.1})}
+ // 光は文字の後ろで、じわっと満ちて引く
+ const src=cur&&age<1.2?cur:up,ft=cur&&age<1.2?age:tt,gl=!still&&src?ss((ft+1.5)/1.4)*(1-ss((ft+.1)/1.1)):0;flare.visible=gl>.004;
+ if(flare.visible){const m=src.rows[0].m,n=src.rows[src.hn-1].m;flare.position.set((m.position.x+n.position.x)/2,(m.position.y+n.position.y)/2,(m.position.z+n.position.z)/2-.3);flare.rotation.y=-src.wa;flare.material.opacity=gl*.42}
+ const k=sky(),m=Math.min(1,dt*1.2);for(const z in now){now[z]+=(k[z]-now[z])*(tick.init?m:1);lu[z].value=now[z]}tick.init=1;
+ lu.t.value=bgT;const g=ph<0?.9:surge(ph);lu.g.value+=(g-lu.g.value)*Math.min(1,dt*3);
+ ren.setRenderTarget(rt);ren.render(light,ortho);ren.setRenderTarget(null);ren.render(show,ortho);ren.render(scene,cam)}
+
+let asp=0,rz;function fit(){const w=innerWidth,h=innerHeight;if(!w||!h)return;ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.setSize(w,h);cam.aspect=lu.asp.value=w/h;cam.updateProjectionMatrix();
+ if(Math.abs(w/h-asp)>.01){asp=w/h;W=10*asp;port=asp<1;clearTimeout(rz);const re=()=>{drop(old);old=null;drop(nxt);nxt=null;if(cur){const i=cur.i;drop(cur);cur=make(i)}if(logo){logo.forEach(kill);makeLogo()}};fit.on?rz=setTimeout(re,150):0}fit.on=1}
+let last=0,sm=1/60;function loop(t){requestAnimationFrame(loop);const d=Math.min(.05,(t-last)/1000||.016);last=t;sm+=(d-sm)*.25;tick(sm)}
+
+// ===== 操作（ふだんは隠れていて、触ると出る） =====
+let hide;function wake(){$('nav').classList.add('on');clearTimeout(hide);hide=setTimeout(()=>$('nav').classList.remove('on'),3000)}
+function setRun(v){run=v;$('pp').setAttribute('d',v?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');$('pause').setAttribute('aria-label',v?'止める':'動かす')}
+for(const e of['pointermove','pointerdown'])addEventListener(e,wake);
+$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);$('pause').onclick=()=>setRun(!run);
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key===' '&&e.target===document.body)setRun(!run);else if(/^\d$/.test(e.key)){const n=NEWS[(+e.key+9)%10];if(n){$('open').href=url(n);$('open').click()}}});
+let sx=null;$('stage').addEventListener('pointerdown',e=>{sx=[e.clientX,e.clientY]});$('stage').addEventListener('pointercancel',()=>sx=null);
+$('stage').addEventListener('pointerup',e=>{if(!sx)return;const d=e.clientX-sx[0],v=e.clientY-sx[1];sx=null;if(Math.abs(d)>40&&Math.abs(d)>Math.abs(v))go(d<0?1:-1);else if(Math.hypot(d,v)<10&&cur)$('open').click()});
+
+// ===== 開始 =====
+load().then(async j=>{NEWS=j.items;N=NEWS.length;fill();
+ const all=NEWS.map(n=>n.t+n.l).join('')+MEDIA+'全文を読むには"0123456789"キーを押してください画面をタップすると全文が読めますヘッドライン';
+ const fonts=document.fonts?Promise.race([Promise.all([document.fonts.load(`400 40px "Zen Kaku Gothic New"`,all),document.fonts.load(`900 40px "Zen Kaku Gothic New"`,MEDIA)]),new Promise(r=>setTimeout(r,4000))]).catch(()=>{}):0;
+ if(j.logo)LOGO=await pic(encodeURIComponent(j.logo));await fonts;
+ fit();makeCols();makeLogo();addEventListener('resize',fit);
+ self.viz={tick,go,feed:x=>{fresh=x},ids:()=>[NEWS.map(n=>n.id).join(),NEWS[idx]&&NEWS[idx].id]};if(!self.noloop)requestAnimationFrame(loop)}).catch(sorry);
+}
+}
+</script></body></html>
