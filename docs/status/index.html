@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>システム一覧</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15181d);--ink:light-dark(#1c1f24,#eceef1);--sub:light-dark(#5a616b,#a9b0ba);--line:light-dark(#d9dde2,#343a43);--blue:light-dark(#1769c2,#7db7f5);--fill:#1769c2;--soft:light-dark(#eef4fb,#1e2935);
+--ok:light-dark(#1a7f45,#6fd49a);--okb:light-dark(#e3f5ea,#17352a);--wa:light-dark(#8a5a00,#f5c451);--wab:light-dark(#fff1cc,#3d3012);--ng:light-dark(#b3231b,#ff9d94);--ngb:light-dark(#fde5e2,#45201d);--no:light-dark(#5a616b,#a9b0ba);--nob:light-dark(#eceef1,#2a2f37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif;overflow-x:clip}
+.w{max-width:1080px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--blue)}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+header{background:var(--fill);color:#fff;padding:14px 0}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{margin:0;font-size:20px;line-height:1.3}
+header button{background:none;border:0;color:#fff;text-decoration:underline;min-height:44px;padding:0 2px;white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>システム一覧</h1><button id="re">最新にする</button></div></header>
+<style>
+.sum{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:14px 0 10px}
+.sum p{margin:0;color:var(--sub);font-size:14px;margin-left:auto}
+.st{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okb)}.wa{color:var(--wa);background:var(--wab)}.ng{color:var(--ng);background:var(--ngb)}.no{color:var(--no);background:var(--nob);font-weight:400}
+.g{display:grid;grid-template-columns:92px minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.3fr) 76px;gap:0 14px;align-items:center}
+.hd{font-size:14px;color:var(--sub);padding:6px 0;border-bottom:1px solid var(--line)}
+.r{border-bottom:1px solid var(--line)}
+.r>.g{padding:9px 0;cursor:pointer}.r>.g:hover{background:var(--soft)}
+.nm{background:none;border:0;padding:0;text-align:left;font-size:17px;font-weight:700;line-height:1.35;min-height:36px}
+.nm::after{content:"▾";color:var(--sub);font-weight:400;font-size:13px;margin-left:6px}.nm[aria-expanded=true]::after{content:"▴"}
+.r small{display:block;font-size:13px;line-height:1.4;color:var(--sub)}.r .why{color:var(--wa)}.r .why{background:none}.r .why.ng{color:var(--ng)}.r .why.q{color:var(--sub)}.q{color:var(--no);border:1px dashed var(--no);font-weight:400}.r .why.q{border:0}
+.me b{color:var(--blue)}.me i{font-style:normal;color:var(--sub)}
+.go{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:7px;background:var(--fill);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.x{background:var(--soft);border-radius:8px;padding:12px 16px;margin:0 0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;font-size:15px}
+.x[hidden]{display:none}.x .wide{grid-column:1/-1}
+.x div span{display:block;font-size:13px;color:var(--sub)}
+@media(max-width:760px){
+.hd{display:none}
+.r>.g{display:flex;flex-wrap:wrap;gap:2px 10px;padding:9px 0}
+.r .c2{flex:1 1 calc(100% - 190px)}.r .c6{flex:none;width:68px;order:0}
+.r .c1{order:-3}.r .c2{order:-2}.r .c6{order:-1}.nm{min-height:32px}
+.r .me,.r .c3,.r .c4{font-size:14px}.r .c3,.r .c4{color:var(--sub)}.r .me:has(i){display:none}
+.r .c3::before{content:"最後 "}.r .c4::before{content:"次 "}
+.x{grid-template-columns:repeat(2,minmax(0,1fr))}.sum p{margin-left:0;width:100%}}
+</style>
+<main class="w">
+<div class="sum" id="sum"></div>
+<div class="g hd"><span>状態</span><span>システム</span><span>最後に動いた</span><span>次の予定</span><span>あなたの番</span><span></span></div>
+<div id="list"></div>
+<style>
+.ft{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;padding:20px 0 8px;font-size:15px}
+.ft div p{margin:0;display:flex;justify-content:space-between;gap:10px}
+.bar{height:8px;border-radius:4px;background:var(--nob);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--fill)}.bar .hot{background:var(--ng)}
+.nt{color:var(--sub);font-size:14px;margin:12px 0 40px}
+@media(max-width:600px){.ft{grid-template-columns:1fr}}
+</style>
+<div class="ft" id="ft"></div>
+<p class="nt">状態は、開いたときにGitHubの記録を見て決めています。<b>停止</b>＝失敗したか、予定の日に動いていない。<b>注意</b>＝3時間以上遅れた、読めないサイトがある、一部の作業が失敗した。<b>待機中</b>＝押したときだけ動くもの。料金と時間は目安です。</p>
+</main>
+<script>
+{
+"use strict";
+/* システムを増やすときは、下の S に1つ足す。
+   n 名前／u 開く先／repo・key 記録の場所と、その管理ページが端末に保存している合言葉の名前／d 詳しい欄（何をする・使うAI・費用・時刻に動かす仕組み）
+   look(c) が {s:'ok|wa|ng|no', last, next, why, me} を返す。look がないものはリンクだけ（自動では確かめられない） */
+const P='https://ueccho.github.io/',A='https://api.github.com/repos/ueccho/',H=36e5,Z=9*H;
+const L={ok:'正常',wa:'注意',ng:'停止',no:'待機中',q:'未確認'};
+const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=k=>{try{return localStorage.getItem(k)||''}catch{return ''}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+let now=Date.now();
+const jst=t=>new Date(t+Z),pad=n=>String(n).padStart(2,'0'),iso=t=>jst(t).toISOString().slice(0,10);
+const md=d=>+d.slice(5,7)+'/'+ +d.slice(8,10),W='日月火水木金土';
+const day=t=>{const d=iso(t);return d===iso(now)?'今日':d===iso(now-24*H)?'昨日':d===iso(now+24*H)?'明日':md(d)};
+const at=t=>{const j=jst(t);return day(t)+' '+j.getUTCHours()+':'+pad(j.getUTCMinutes())};
+async function api(c,path,raw){
+  const k=get(c.key),h={Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'};
+  if(!k&&!c.open)throw {q:'この端末では、合言葉がまだ。「開く」で入れると出ます'};
+  if(k)h.Authorization='Bearer '+k;
+  let r;try{r=await fetch(A+c.repo+path,{headers:h,cache:'no-store'})}catch{throw {q:'GitHubにつながりません'}}
+  if(r.status===401)throw {q:'合言葉の期限が切れています。「開く」で入れ直してください'};
+  if(r.status===403||r.status===429)throw {q:'読む権限がないか、読みすぎです。しばらくしてから「最新にする」を'};
+  if(!r.ok)throw {q:'記録を読めませんでした（'+r.status+'）'};
+  return r.json();
+}
+const file=(c,p)=>api(c,'/contents/'+p,1);
+/* 今月の実行の記録（本番だけ見るときは main）。失敗の見つけ方と、使った時間の計算に使う */
+async function runs(c,q){let a=[];for(let p=1;p<8;p++){const d=(await api(c,'/actions/runs?per_page=100&page='+p+q)).workflow_runs||[];a=a.concat(d);if(d.length<100)break}return a}
+const wf=(a,f)=>a.filter(x=>x.head_branch==='main'&&x.path.split('@')[0].endsWith('/'+f)),T=x=>Date.parse(x.run_started_at||x.created_at);
+const good=a=>a.filter(x=>x.conclusion==='success');
+/* 毎日 h時m分 の予定どおり動いたか */
+function daily(a,h,m){
+  const j=jst(now),due0=Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate(),h,m)-Z,due=due0>now?due0-24*H:due0;
+  const g=good(a),last=g[0]&&Date.parse(g[0].updated_at),bad=a.find(x=>x.status==='completed');
+  const o={s:'ok',last:last?at(last):'記録なし'};
+  if(bad&&/failure|timed_out|startup_failure/.test(bad.conclusion))return {...o,s:'ng',why:'最後の回が失敗した'};
+  const f=g.filter(x=>Date.parse(x.updated_at)>=due-10*6e4).pop();
+  if(!f){const w=(now-due)/H;if(!last||now-last>30*H)return {...o,s:'ng',why:'予定の日に動いていない'};if(w>=3)return {...o,s:'wa',why:'予定の時刻から'+Math.floor(w)+'時間、まだ動いていない'};return o}
+  const late=(T(f)-due)/H;if(late>=3)return {...o,s:'wa',why:'予定より'+Math.floor(late)+'時間遅れた'};
+  return o;
+}
+/* ほかの作業で、最後の回が失敗したままのもの（7日以内） */
+const NAME={'movie.yml':'ムービー','make.yml':'紙面づくり','light.yml':'一覧の更新','approve.yml':'掲載','edit.yml':'掲載の直し','add.yml':'追加','unpublish.yml':'取り下げ','swap.yml':'入れかえ','act.yml':'ネタの操作','headline.yml':'記事の入れ替え','settings.yml':'設定の保存','posted.yml':'投稿済みの記録','copy.yml':'日付を変える','pool.yml':'候補の操作'};
+function broken(a,only){const seen={},o=[];for(const x of a){const f=x.path.split('@')[0].split('/').pop();if(x.head_branch!=='main'||!NAME[f]||seen[f]||x.status!=='completed'||(only&&!only.includes(f)))continue;if(x.conclusion==='cancelled')continue;seen[f]=1;if(x.conclusion!=='success'&&x.conclusion!=='skipped'&&now-T(x)<168*H)o.push(NAME[f])}return o}
+const add=(o,why,s='wa')=>{if(!why)return o;return {...o,s:o.s==='ng'?'ng':s,why:[o.why,why].filter(Boolean).join('。')}};
+const month=()=>iso(now).slice(0,7),mq=()=>'&created='+encodeURIComponent('>='+month()+'-01');
+const use={yen:{},min:{}};
+const mins=a=>a.reduce((t,x)=>t+Math.max(1,Math.ceil((Date.parse(x.updated_at)-T(x))/6e4)),0);
+/* 月の初めは前の月の実行も見ないと「最後に動いた」が出ないので、最近の100件と今月分を両方読む */
+async function both(c,k){const [r,m]=await Promise.all([api(c,'/actions/runs?per_page=100'),runs(c,mq())]);use.min[k]=mins(m);return r.workflow_runs||[]}
+
+const S=[
+{n:'イベント',repo:'asahikawa-event-guide',key:'keg-admin-token',open:1,u:P+'asahikawa-event-guide/admin/',
+ d:['催しを集めて特集ページに掲載','Claude（Sonnet）','追加0円・Claude Proの使用枠','cron-job.org'],
+ async look(c){
+  const [a,st,is]=await Promise.all([api(c,'/actions/workflows/collect.yml/runs?per_page=30'),file(c,'data/status.json'),api(c,'/issues?labels='+encodeURIComponent('候補')+'&state=open&per_page=100')]);
+  let o=daily(a.workflow_runs,0,0);o.last=at(Date.parse(st.checked.replace(' ','T')+':00+09:00'));o.next='明日 0時';
+  const ng=st.sources.filter(x=>!x.ok),w=is.filter(x=>!x.pull_request).length;
+  o=add(o,ng.length?'読めないサイトが'+ng.length+'つ':'');
+  o=add(o,broken((await api(c,'/actions/runs?per_page=100')).workflow_runs,['approve.yml','edit.yml','add.yml','unpublish.yml']).map(x=>x+'が失敗').join('・'));
+  if(ng.length)o.more='読めないサイト：'+ng.map(x=>x.name).join('、');
+  o.me=w?'判断待ち '+w+(w>99?'件以上':'件'):'';return o}},
+{n:'ネタ① リサーチ',repo:'asahikawa-neta',key:'neta_key',u:P+'asahikawa-event-guide/neta/',
+ d:['サイトとメールからネタを拾って調べる','Gemini（Flash系）','','GitHubの予約（遅れることあり）'],
+ async look(c){
+  const [a,n,y]=await Promise.all([both(c,'neta'),file(c,'data/neta.json'),file(c,'data/stats.json')]);
+  let o=daily(wf(a,'night.yml'),1,7);o.next=(jst(now).getUTCHours()<1?'今日':'明日')+' 1時すぎ';
+  o=add(o,broken(a,['act.yml']).map(x=>x+'が失敗').join('・'));
+  const l=y[y.length-1]||{},w=n.filter(x=>x.status==='open'&&x.first===l.date).length;
+  use.yen.neta=y.filter(x=>x.date.startsWith(month())).reduce((t,x)=>t+(x.yen||0),0);
+  o.cost='前回 約'+(l.yen||0)+'円・1晩の上限150円';o.me=w?'新しいネタ '+w+'件':'';return o}},
+{n:'ネタ② 記事化',u:'https://claude.ai/project/019f8fac-3bf4-74f8-b703-e4df4f36f5ae',next:'貼って送ったとき',
+ d:['材料から原稿と取材シートを作る','Claude（旭川経済新聞プロジェクト）','追加0円・Claude Proの使用枠','なし。動いたかは自動で確かめられません']},
+{n:'ペーパーPDF',repo:'asahikawa-paper',key:'paper-admin-token',u:P+'asahikawa-event-guide/paper/',
+ d:['記事をA4両面のPDFに。掲載報告メールの文面も','なし','0円','なし'],
+ async look(c){const a=await both(c,'paper'),g=good(wf(a,'make.yml'))[0];return add({s:'no',last:g?at(Date.parse(g.updated_at)):'記録なし',next:'押したとき'},broken(a,['make.yml','light.yml']).map(x=>x+'が失敗').join('・'))}},
+{n:'旭川経済新聞サイネージ',repo:'asahikawa-event-guide',key:'keg-admin-token',open:1,u:P+'asahikawa-event-guide/headline/',
+ d:['旭川経済新聞の記事20件が流れるページ','なし','0円','GitHubの予約（遅れることあり）'],
+ async look(c){
+  const a=(await api(c,'/actions/workflows/headline.yml/runs?per_page=30&branch=main')).workflow_runs,g=good(a)[0],b=a.find(x=>x.status==='completed'),t=g&&Date.parse(g.updated_at),o={s:'ok',last:t?at(t):'記録なし',next:'数時間おき'};
+  if(!t||now-t>24*H)return {...o,s:'ng',why:'1日以上、記事を確かめていない'};
+  if(b.conclusion!=='success')return {...o,s:'wa',why:'最後の回が失敗した'};
+  if(now-t>12*H)return {...o,s:'wa',why:Math.floor((now-t)/H)+'時間、記事を確かめていない'};return o}},
+{n:'トピメモ',repo:'asahikawa-topic-memo',key:'tm_token',u:P+'topic-memo-admin/',
+ d:['市の話題を画像、SNS文、縦型ムービーに','Gemini（3.8 Flash）','','cron-job.org'],
+ async look(c){
+  const [a,st,po,fo,ls]=await Promise.all([both(c,'topic'),file(c,'data/settings.json'),file(c,'data/posted.json'),file(c,'data/followup.json'),api(c,'/contents/out')]);
+  let o=daily(wf(a,'daily.yml'),0,1);
+  const sc=st.schedule||{},offd=t=>{const d=iso(t);return sc.off_from&&sc.off_to&&sc.off_from<=d&&d<=sc.off_to||Array.isArray(sc.days)&&!sc.days.includes(jst(t).getUTCDay())};
+  o.next='押したとき';for(let i=1;i<60;i++){const t=now+i*24*H;if(!offd(t)){o.next=(i===1?'明日':md(iso(t))+'（'+W[jst(t).getUTCDay()]+'）')+' 0時に次の号';break}}
+  o=add(o,broken(a,['movie.yml','swap.yml','settings.yml','posted.yml','copy.yml','pool.yml']).map(x=>x+'が失敗').join('・'));
+  const ds=ls.filter(x=>x.type==='dir'&&/^\d{4}-\d\d-\d\d$/.test(x.name)).sort((x,y)=>x.name<y.name?1:-1),n=ds[0]&&ds[0].name,me=[];
+  const h=(fo.hits||[]).filter(x=>x.st==='open'&&now-Date.parse(x.d)<7*24*H).length;if(h)me.push('続報 '+h+'件');
+  if(n&&!po.some(x=>x.date===n)&&now-Date.parse(n)<7*24*H)me.push(+n.slice(8)+'日号が未投稿');
+  o.me=me.join('・');
+  let sum=(fo.usage||[]).filter(x=>x.d.startsWith(month())).reduce((t,x)=>t+(x.yen||0),0),ch={};try{ch=JSON.parse(get('sys_yen')||'{}')}catch{}
+  const nw={};let lastYen=null;
+  await Promise.all(ds.filter((x,i)=>x.name.startsWith(month())||i===0).map(async x=>{let y=ch[x.sha];if(y===undefined){const r=await file(c,'out/'+x.name+'/result.json').catch(()=>null);y=r?(r.usage&&r.usage.yen)||0:undefined}
+    if(y!==undefined){nw[x.sha]=y;if(x.name.startsWith(month()))sum+=y;if(x.name===n)lastYen=y}}));
+  put('sys_yen',JSON.stringify(nw));use.yen.topic=sum;
+  o.cost=(lastYen?'前回 約'+lastYen+'円':'1回 約30円')+'。ムービーは0円';return o}},
+{n:'おくやみ弔詞',u:'https://claude.ai/artifact/5JwcyH2qTfAU114UvntAVm',next:'貼ったとき',
+ d:['弔詞と封筒のPDF、回る順','なし','0円','なし。動いたかは自動で確かめられません']}];
+
+const R=S.map(()=>null),open=new Set();
+function draw(busy){
+  const c=k=>R.filter(x=>x&&x.s===k).length;
+  $('sum').innerHTML=['ng','wa','ok','no'].concat(c('q')?['q']:[]).map(k=>`<span><span class="st ${k}">${L[k]}</span> ${c(k)}</span>`).join('')+`<p>${busy?'確認しています…':at(now)+' に確認'}</p>`;
+  $('list').innerHTML=S.map((x,i)=>{const r=R[i]||{},d=[...x.d];if(r.cost)d[2]=r.cost;if(!d[2])d[2]='―';
+    return `<div class="r"><div class="g" data-i="${i}">
+<span class="c1"><span class="st ${r.s||'no'}">${r.s?L[r.s]:'確認中'}</span></span>
+<span class="c2"><button class="nm" aria-expanded="${open.has(i)}" aria-controls="x${i}">${e(x.n)}</button>${r.why?`<small class="why ${r.s}">${e(r.why)}</small>`:''}</span>
+<span class="c3">${e(r.last||'―')}</span><span class="c4">${e(r.next||'―')}</span>
+<span class="me">${r.me?`<b>${e(r.me)}</b>`:`<i>${r.s&&r.s!=='q'?'なし':'―'}</i>`}</span>
+<a class="go c6" href="${e(x.u)}" target="_blank" rel="noopener" aria-label="${e(x.n)}を開く">開く</a></div>
+<div class="x" id="x${i}"${open.has(i)?'':' hidden'}>${['何をする','使うAI','費用','時刻に動かす仕組み'].map((t,j)=>`<div><span>${t}</span>${e(d[j])}</div>`).join('')}${r.more?`<div class="wide">${e(r.more)}</div>`:''}</div></div>`}).join('');
+  const s=(o,ks)=>ks.every(k=>k in o)?ks.reduce((t,k)=>t+o[k],0):null,y=s(use.yen,['neta','topic']),m=s(use.min,['neta','paper','topic']);
+  $('ft').innerHTML=[{t:'Geminiの今月の料金',v:y,m:1593,f:'円 / クレジット1,593円'},{t:'GitHubの今月の時間',v:m,m:2000,f:'分 / 無料枠2,000分'}].map(x=>`<div><p><span>${x.t}</span><span>${x.v===null?(busy?'確認中':'合言葉がそろうと出ます'):'約'+x.v.toLocaleString()+x.f}</span></p><div class="bar"><i style="width:${Math.min(100,Math.round((x.v||0)/x.m*100))}%"${x.v>x.m*.8?' class="hot"':''}></i></div></div>`).join('');
+}
+let busy=false,did=0;
+async function load(){
+  if(busy)return;busy=true;now=Date.now();$('re').disabled=true;use.yen={};use.min={};draw(true);
+  await Promise.all(S.map(async(x,i)=>{try{R[i]=x.look?await x.look(x):{s:'no',next:x.next}}catch(er){R[i]={s:'q',why:er&&er.q||'記録の形が変わったため、読めませんでした'};if(!(er&&er.q))console.error(x.n,er)}draw(true)}));
+  busy=false;did=Date.now();$('re').disabled=false;draw(false);
+}
+$('list').addEventListener('click',v=>{if(v.target.closest('a'))return;const g=v.target.closest('[data-i]');if(!g)return;const i=+g.dataset.i,b=$('x'+i);b.hidden=!b.hidden;b.hidden?open.delete(i):open.add(i);g.querySelector('.nm').setAttribute('aria-expanded',!b.hidden)});
+$('re').onclick=load;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-did>6e4)load()});
+load();
+}
+</script>
+</body>
+</html>
