@@ -1,4 +1,4 @@
-name: 見出しページの記事を入れ替える
+name: サイネージの記事を入れ替える
 
 on:
   schedule:
@@ -36,7 +36,7 @@ jobs:
           git config user.email "event-guide-bot@users.noreply.github.com"
           git add -A docs/headline data/headline_status.json
           git diff --cached --quiet && exit 0
-          git commit -m "見出しページの記事を更新"
+          git commit -m "サイネージの記事を更新"
           ok=0
           for i in 1 2 3; do
             if git pull --rebase --autostash && git push; then ok=1; break; fi

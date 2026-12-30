@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""見出しページ（docs/headline/）の記事を、旭川経済新聞のRSSに合わせて入れ替える。AIは使わない。
+"""旭川経済新聞サイネージ（docs/headline/）の記事を、旭川経済新聞のRSSに合わせて入れ替える。AIは使わない。
 
 - 見出し・リード・写真を docs/headline/ に保存する。変わりがなければ何も書かない
 - 写真の提供元（「写真提供＝〇〇」や©）は、記事ページの写真の説明から読み取って一緒に保存する
@@ -298,7 +298,7 @@ def failed(reason):
         new["told"] = today if alarm else st["told"]
     write(STATUS, new)
     if alarm:
-        print("::error::見出しページの記事が24時間以上、新しくなっていません。RSSが読めていません")
+        print("::error::サイネージの記事が24時間以上、新しくなっていません。RSSが読めていません")
         return 1
     return 0
 
