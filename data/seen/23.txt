@@ -23,7 +23,7 @@ TOP
  <https://higashikawa-town.jp/portal/kurashi>
 東川らしさ
  <https://higashikawa-town.jp/portal/rashisa>
- 30
+ 31
 カレンダー
  <https://higashikawa-town.jp/portal/calendar/12>
  お問い合わせ
@@ -59,11 +59,13 @@ FOLLOW US!
  <https://higashikawa-town.jp/portal/kurashi>
 東川らしさ
  <https://higashikawa-town.jp/portal/rashisa>
- 30
+ 31
 カレンダー
  <https://higashikawa-town.jp/portal/calendar/12>
 INFORMATION
  一覧ページ <https://higashikawa-town.jp/portal/top/information>
+ 26.12.30
+ 「未来は、意外と、素朴な顔をしているものだから。」日本経済新聞に東川町PR広告を掲載しました。（12/28朝刊） <https://higashikawa-town.jp/portal/top/information/1952>
  26.12.29
  農業経営基盤強化促進法に基づく地域計画変更について <https://higashikawa-town.jp/portal/top/information/1951>
  26.12.29
@@ -72,8 +74,6 @@ INFORMATION
  台湾家具ブランド「DANN BED」「New House」とのパートナーシップ協定の締結について <https://higashikawa-town.jp/portal/top/information/1948>
  26.12.25
  東川町公式アプリ 年末年始ごみカレンダー通知に関する修正について <https://higashikawa-town.jp/portal/top/information/1949>
- 26.12.25
- 東川町スポーツ・文化地域クラブの「新しいクラブ名」を募集します（1月31日まで） <https://higashikawa-town.jp/portal/top/information/1947>
 24.2.14
  24.2.14
  便利でお得なHUCアプリはこちらから！
