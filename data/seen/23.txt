@@ -23,9 +23,9 @@ TOP
  <https://higashikawa-town.jp/portal/kurashi>
 東川らしさ
  <https://higashikawa-town.jp/portal/rashisa>
- 31
+ 1
 カレンダー
- <https://higashikawa-town.jp/portal/calendar/12>
+ <https://higashikawa-town.jp/portal/calendar/01>
  お問い合わせ
  <https://higashikawa-town.jp/portal/contact>
 FOLLOW US!
@@ -59,9 +59,9 @@ FOLLOW US!
  <https://higashikawa-town.jp/portal/kurashi>
 東川らしさ
  <https://higashikawa-town.jp/portal/rashisa>
- 31
+ 1
 カレンダー
- <https://higashikawa-town.jp/portal/calendar/12>
+ <https://higashikawa-town.jp/portal/calendar/01>
 INFORMATION
  一覧ページ <https://higashikawa-town.jp/portal/top/information>
  26.12.30

@@ -106,49 +106,6 @@ more <https://www.visit-hokkaido.jp/event/detail_11140.html>
  指定した条件で検索
  検索条件をクリア
 開催日を選択
- 12月
- | 日
- | 月
- | 火
- | 水
- | 木
- | 金
- | 土
- | 
- | 
- | 1
- | 2
- | 3
- | 4
- | 5
- | 6
- | 7
- | 8
- | 9
- | 10
- | 11
- | 12
- | 13
- | 14
- | 15
- | 16
- | 17
- | 18
- | 19
- | 20
- | 21
- | 22
- | 23
- | 24
- | 25
- | 26
- | 27
- | 28
- | 29
- | 30
- | 31
- | 
- | 
  1月
  | 日
  | 月
@@ -643,6 +600,49 @@ more <https://www.visit-hokkaido.jp/event/detail_11140.html>
  | 
  | 
  | 
+ 12月
+ | 日
+ | 月
+ | 火
+ | 水
+ | 木
+ | 金
+ | 土
+ | 
+ | 
+ | 
+ | 1
+ | 2
+ | 3
+ | 4
+ | 5
+ | 6
+ | 7
+ | 8
+ | 9
+ | 10
+ | 11
+ | 12
+ | 13
+ | 14
+ | 15
+ | 16
+ | 17
+ | 18
+ | 19
+ | 20
+ | 21
+ | 22
+ | 23
+ | 24
+ | 25
+ | 26
+ | 27
+ | 28
+ | 29
+ | 30
+ | 31
+ | 
  指定した条件で検索
  検索条件をクリア
 現在の条件指定
@@ -696,16 +696,16 @@ more <https://www.visit-hokkaido.jp/event/detail_11075.html>
  2026/9/13-10/12 18:00-21:00
 層雲峡温泉の紅葉谷で、紅葉のライトアップとデジタルアートを楽しむ秋の夜間イベントです。会場は、大雪…
 more <https://www.visit-hokkaido.jp/event/detail_12209.html>
-士別神社例大祭（士別まつり）
-旭川・層雲峡・天人峡エリア
- 2026/7/14-7/16
-「士別まつり」の名で親しまれる士別神社の例大祭。神輿や太鼓、華やかな行列が街を彩る夏の一大行事です…
-more <https://www.visit-hokkaido.jp/event/detail_11071.html>
 北の恵みあさひかわ食べマルシェ
 旭川・層雲峡・天人峡エリア
  2026/9/19-9/21
 旭川の街が賑やかな市場へと姿を変える、期間限定で開催される「きた北海道」最大級の食のイベントです。…
 more <https://www.visit-hokkaido.jp/event/detail_11446.html>
+士別神社例大祭（士別まつり）
+旭川・層雲峡・天人峡エリア
+ 2026/7/14-7/16
+「士別まつり」の名で親しまれる士別神社の例大祭。神輿や太鼓、華やかな行列が街を彩る夏の一大行事です…
+more <https://www.visit-hokkaido.jp/event/detail_11071.html>
 愛別町雪中ソフトボール大会
 旭川・層雲峡・天人峡エリア
  2025年3月2日（日）開会式8:30、競技開始9:00
@@ -761,4 +761,4 @@ FAX:011-232-5064
 動画ライブラリー <https://www.visit-hokkaido.jp/movie/index.html>
 観光資料 <https://www.visit-hokkaido.jp/pamphlet/index.html>
 お問い合わせフォーム <https://www.visit-hokkaido.jp/form/inquiry/>
-©2022-2026 Hokkaido Tourism Organization
+©2022-2027 Hokkaido Tourism Organization
