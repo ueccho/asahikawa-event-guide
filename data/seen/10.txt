@@ -1,7 +1,7 @@
 旭川経済新聞 <https://asahikawa.keizai.biz/>
 Facebook <https://www.facebook.com/asahikawakeizai>
 Twitter <https://twitter.com/asahikawakeizai>
--4°C <https://asahikawa.keizai.biz/weather/>
+-1°C <https://asahikawa.keizai.biz/weather/>
 食べる <https://asahikawa.keizai.biz/gourmet/archives/1/>
 見る・遊ぶ <https://asahikawa.keizai.biz/play/archives/1/>
 買う <https://asahikawa.keizai.biz/shopping/archives/1/>
@@ -89,21 +89,6 @@ Twitter <https://twitter.com/asahikawakeizai>
 旭川・高砂酒造で久住昌之さん・あべみちこさん二人展「クスミチコ展」
  <https://asahikawa.keizai.biz/headline/466/>
 もっと見る <https://asahikawa.keizai.biz/shopping/archives/1/>
-暮らす・働く
-暮らす・働く
-旭川で「ほんもの＆クリスマスヴィレッジ」 冬支度テーマに1500人来場
-「北海道ほんもの＆クリスマスヴィレッジ」が11月7日・8日、旭川市市民活動交流センター「CoCoDe」（旭川市宮前1条3）で開かれた。
- <https://asahikawa.keizai.biz/headline/480/>
-暮らす・働く
-紅葉残る旭川に雪化粧 白樺や池の水鳥に季節の移ろい
- <https://asahikawa.keizai.biz/headline/476/>
-暮らす・働く
-鷹栖町議会議場でドキュメンタリー映画上映会 畠山理仁さんトークライブも
- <https://asahikawa.keizai.biz/headline/471/>
-暮らす・働く
-旭川で「アートマルシェ」 規模を拡大し実演やワークショップも
- <https://asahikawa.keizai.biz/headline/465/>
-もっと見る <https://asahikawa.keizai.biz/life/archives/1/>
 見る・遊ぶ
 見る・遊ぶ
 旭川で若手の公募展「ACAG'26」 44人が絵画・立体作品など出品
@@ -118,9 +103,6 @@ Twitter <https://twitter.com/asahikawakeizai>
 見る・遊ぶ
 旭川で夫婦イラスト展「話鎔折衷」 スチームパンクと和風ファンタジー
  <https://asahikawa.keizai.biz/headline/478/>
-見る・遊ぶ
-旭川でプログラミングフェスタ 小学生9人を表彰、体験ブースに列
- <https://asahikawa.keizai.biz/headline/477/>
 もっと見る <https://asahikawa.keizai.biz/play/archives/1/>
 食べる
 食べる
@@ -140,6 +122,24 @@ Twitter <https://twitter.com/asahikawakeizai>
 旭川で西洋ファンタジー体験アートカフェ「幻想雑貨店・ユンガーの研究室」
  <https://asahikawa.keizai.biz/headline/442/>
 もっと見る <https://asahikawa.keizai.biz/gourmet/archives/1/>
+暮らす・働く
+暮らす・働く
+旭川で「ほんもの＆クリスマスヴィレッジ」 冬支度テーマに1500人来場
+「北海道ほんもの＆クリスマスヴィレッジ」が11月7日・8日、旭川市市民活動交流センター「CoCoDe」（旭川市宮前1条3）で開かれた。
+ <https://asahikawa.keizai.biz/headline/480/>
+暮らす・働く
+紅葉残る旭川に雪化粧 白樺や池の水鳥に季節の移ろい
+ <https://asahikawa.keizai.biz/headline/476/>
+暮らす・働く
+鷹栖町議会議場でドキュメンタリー映画上映会 畠山理仁さんトークライブも
+ <https://asahikawa.keizai.biz/headline/471/>
+暮らす・働く
+旭川で「アートマルシェ」 規模を拡大し実演やワークショップも
+ <https://asahikawa.keizai.biz/headline/465/>
+暮らす・働く
+旭川で企画展「ワタシノハミガキ」 13組が「はみがき」テーマに多彩に表現
+ <https://asahikawa.keizai.biz/headline/445/>
+もっと見る <https://asahikawa.keizai.biz/life/archives/1/>
 学ぶ・知る
 学ぶ・知る
 旭川でプログラミングフェスタ 小学生9人を表彰、体験ブースに列
@@ -159,17 +159,17 @@ Twitter <https://twitter.com/asahikawakeizai>
  <https://asahikawa.keizai.biz/headline/468/>
 もっと見る <https://asahikawa.keizai.biz/study/archives/1/>
 みん経トピックス
-伊勢・おかげ横丁「伊勢醤油本舗」が2店舗に 35周年の節目に物販を拡充
-伊勢志摩経済新聞 <http://iseshima.keizai.biz/headline/4530/>
-八王子の写真店、PICT形式の画像を変換するツール公開 生成AIで開発
-八王子経済新聞 <http://hachioji.keizai.biz/headline/4371/>
-本庄レンガ倉庫で一日遅れのクリスマスコンサート 来場者も歌声響かせ
-本庄経済新聞 <http://honjo.keizai.biz/headline/1051/>
-表参道ヒルズで「内藤ルネ×KAWAII LAB.」展 藤原ヒロシさん監修
-シブヤ経済新聞 <http://www.shibukei.com/headline/20394/>
-渋谷ヒカリエなどでバレンタイン企画 150ブランド超、スタンプラリーも
-シブヤ経済新聞 <http://www.shibukei.com/headline/20393/>
- <https://minkei.net/radio/>
+香港、過去最大規模の花火で新年迎える 沿道に45万人超
+香港経済新聞 <http://hongkong.keizai.biz/headline/3079/>
+銚子の初日の出に4万5000人 犬吠駅で来訪者迎える
+銚子経済新聞 <http://choshi.keizai.biz/headline/164/>
+家族そろって新年の福運を祈る 勝負の神・亀戸香取神社に元日朝から初詣客
+江東経済新聞 <http://koto.keizai.biz/headline/1078/>
+木更津・八剱八幡神社で「年越しの大祓式」 半年間の罪やけがれ清める
+木更津経済新聞 <http://kisarazu.keizai.biz/headline/89/>
+COEDO KAWAGOE F.Cの新監督に元日本代表・鈴木隆行さん
+川越経済新聞 <http://kawagoe.keizai.biz/headline/1657/>
+ <https://share.google/hjkBTr7dA0asWhfpa>
 アクセスランキング
 旭川で「ほんもの＆クリスマスヴィレッジ」 冬支度テーマに1500人来場
  <https://asahikawa.keizai.biz/headline/480/>
@@ -197,16 +197,16 @@ Twitter <https://twitter.com/asahikawakeizai>
  <https://asahikawa.keizai.biz/photoflash/1334/>
 もっと見る <https://asahikawa.keizai.biz/photoflash/archives/1/>
 ワールドフォトニュース
-能登半島地震から３年
- <https://asahikawa.keizai.biz/gpnews/1780334/>
-吉良大弥、世界２階級制覇
- <https://asahikawa.keizai.biz/gpnews/1780332/>
-井岡一翔は再起戦飾れず
- <https://asahikawa.keizai.biz/gpnews/1780333/>
-井岡は再起戦飾れず
- <https://asahikawa.keizai.biz/gpnews/1780330/>
-吉良、２階級制覇
- <https://asahikawa.keizai.biz/gpnews/1780331/>
+会見する吉良大弥 ボクシング
+ <https://asahikawa.keizai.biz/gpnews/1780356/>
+朝市通りで黙とうする人たち
+ <https://asahikawa.keizai.biz/gpnews/1780355/>
+皇居で新年祝賀の儀
+ <https://asahikawa.keizai.biz/gpnews/1780354/>
+能登地震３年で追悼式
+ <https://asahikawa.keizai.biz/gpnews/1780353/>
+鹿島が６度目Ｖ 天皇杯サッカー
+ <https://asahikawa.keizai.biz/gpnews/1780352/>
 もっと見る <https://asahikawa.keizai.biz/gpnews/archives/1/>
 みんなの経済新聞ネットワーク <https://minkei.net/>
 エリア一覧
@@ -406,7 +406,7 @@ Twitter <https://twitter.com/asahikawakeizai>
 アクセスデータの利用について <https://asahikawa.keizai.biz/info/accessdata.html>
 お問い合わせ <https://asahikawa.keizai.biz/contact/contact.html>
 広告のご案内 <https://asahikawa.keizai.biz/contact/adcontact.html>
-Copyright 2026 Nesty Corporation All rights reserved.
+Copyright 2027 Nesty Corporation All rights reserved.
 旭川経済新聞に掲載の記事・写真・図表などの無断転載を禁止します。
 著作権は旭川経済新聞またはその情報提供者に属します。
 みんなの経済新聞ネットワーク <https://minkei.net/>

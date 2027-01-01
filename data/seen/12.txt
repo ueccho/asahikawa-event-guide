@@ -198,30 +198,30 @@ asatanトップ <https://asatan.com/>
 週間
 月間
  1
- <https://asatan.com/articles/11684>
-寒い日に食べたい！旭川の焼きグルメをテイクアウト <https://asatan.com/articles/11684>
- ゴールド
- あじつけたまご <https://asatan.com/users/101>
+ <https://asatan.com/articles/11711>
+ 焼きそば・うどん・カツラーメン！みんな大好き麺特集【旭川... <https://asatan.com/articles/11711>
+ ブロンズ
+ 恵美 <https://asatan.com/users/3157>
  2
- <https://asatan.com/articles/9148>
-【毎日更新】旭川近郊お悔やみ情報 <https://asatan.com/articles/9148>
- asatan公認
- asatan <https://asatan.com/users/7>
- 3
- <https://asatan.com/articles/11517>
-寒い冬こそ食べたい！心も体も温まる旭川市のおすすめカレー店... <https://asatan.com/articles/11517>
- ゴールド
- つづり。 <https://asatan.com/users/1125>
- 4
  <https://asatan.com/articles/11725>
 【2027年】旭川市で年末年始に営業しているお店・営業時間... <https://asatan.com/articles/11725>
  asatan公認
  asatan <https://asatan.com/users/7>
- 5
- <https://asatan.com/articles/11679>
-ドライブと合わせて楽しむ「ポケふた」巡り！東川町・比布町・... <https://asatan.com/articles/11679>
+ 3
+ <https://asatan.com/articles/9148>
+【毎日更新】旭川近郊お悔やみ情報 <https://asatan.com/articles/9148>
+ asatan公認
+ asatan <https://asatan.com/users/7>
+ 4
+ <https://asatan.com/articles/11684>
+寒い日に食べたい！旭川の焼きグルメをテイクアウト <https://asatan.com/articles/11684>
  ゴールド
- 都良（TORA） <https://asatan.com/users/35>
+ あじつけたまご <https://asatan.com/users/101>
+ 5
+ <https://asatan.com/articles/11517>
+寒い冬こそ食べたい！心も体も温まる旭川市のおすすめカレー店... <https://asatan.com/articles/11517>
+ ゴールド
+ つづり。 <https://asatan.com/users/1125>
  1
  <https://asatan.com/articles/11664>
 そばと丼物のセットが670円などランチタイムがお得なおそば... <https://asatan.com/articles/11664>
@@ -248,8 +248,8 @@ asatanトップ <https://asatan.com/>
  ゴールド
  も～ちゃ <https://asatan.com/users/410>
  1
- <https://asatan.com/articles/11533>
-炊き立てごはんと温かいおみそ汁！おいしい朝定食3選 <https://asatan.com/articles/11533>
+ <https://asatan.com/articles/11628>
+ギョウザ・野菜炒め・しょうが焼き！おいしい定食ランチが味わ... <https://asatan.com/articles/11628>
  ゴールド
  都良（TORA） <https://asatan.com/users/35>
  2
@@ -258,20 +258,20 @@ asatanトップ <https://asatan.com/>
  asatan公認
  asatan <https://asatan.com/users/7>
  3
- <https://asatan.com/articles/11564>
-あえてバラ売りでほしいお菓子のお店3選 <https://asatan.com/articles/11564>
- レギュラー
- コバルト <https://asatan.com/users/3363>
- 4
- <https://asatan.com/articles/11573>
-とろ～りとしたあんには具材がいっぱい！旨いあんかけ焼きそば... <https://asatan.com/articles/11573>
+ <https://asatan.com/articles/11664>
+そばと丼物のセットが670円などランチタイムがお得なおそば... <https://asatan.com/articles/11664>
  ゴールド
  都良（TORA） <https://asatan.com/users/35>
+ 4
+ <https://asatan.com/articles/11693>
+コーヒーチェーンの【モーニング】３選 <https://asatan.com/articles/11693>
+ シルバー
+ パグわんわん <https://asatan.com/users/687>
  5
- <https://asatan.com/articles/11567>
-何回も食べたくなるスイーツ3選 <https://asatan.com/articles/11567>
+ <https://asatan.com/articles/11618>
+旨いのに安いラーメン！今時ラーメン1杯がワンコイン500円... <https://asatan.com/articles/11618>
  ゴールド
- だるまさん <https://asatan.com/users/394>
+ 都良（TORA） <https://asatan.com/users/35>
  >>総合人気ランキング <https://asatan.com/articles/ranking>
  <https://asatan.com/articles/11641”_blank>
  <https://asatan.com/keyword/2596>
@@ -300,46 +300,46 @@ asatanトップ <https://asatan.com/>
  asatan <https://asatan.com/users/7>
 最近話題のキーワード
 asatanで話題のキーワード
- 朝定食
- <https://asatan.com/keyword/3392> 
- 朝食
- <https://asatan.com/keyword/629> 
- 和食
- <https://asatan.com/keyword/488> 
+ ギョウザ
+ <https://asatan.com/keyword/3450> 
+ 野菜炒め
+ <https://asatan.com/keyword/1970> 
+ しょうが焼き
+ <https://asatan.com/keyword/947> 
+ ランチ
+ <https://asatan.com/keyword/45> 
  お悔やみ
  <https://asatan.com/keyword/2728> 
  葬儀
  <https://asatan.com/keyword/2714> 
- お菓子
- <https://asatan.com/keyword/1078> 
- バラ売り
- <https://asatan.com/keyword/3396> 
- あんかけ焼きそば
- <https://asatan.com/keyword/1023> 
- 中華
- <https://asatan.com/keyword/1192> 
- スイーツ
- <https://asatan.com/keyword/257> 
- シュークリーム
- <https://asatan.com/keyword/1007> 
- ショートケーキ
- <https://asatan.com/keyword/2852> 
- ソフトクリーム
- <https://asatan.com/keyword/39> 
- 直売所
- <https://asatan.com/keyword/1627> 
- 東光
- <https://asatan.com/keyword/3412> 
- お肉
- <https://asatan.com/keyword/2822> 
- 卵
- <https://asatan.com/keyword/286> 
- 期間限定
- <https://asatan.com/keyword/2056> 
+ そば
+ <https://asatan.com/keyword/84> 
+ 丼もの
+ <https://asatan.com/keyword/3311> 
+ コーヒー
+ <https://asatan.com/keyword/161> 
+ モーニング
+ <https://asatan.com/keyword/1820> 
+ コーヒーチェーン
+ <https://asatan.com/keyword/2859> 
  ラーメン
  <https://asatan.com/keyword/55> 
- 利尻
- <https://asatan.com/keyword/3399> 
+ ワンコイン
+ <https://asatan.com/keyword/314> 
+ 新店
+ <https://asatan.com/keyword/247> 
+ お肉屋
+ <https://asatan.com/keyword/3466> 
+ 万代
+ <https://asatan.com/keyword/3467> 
+ クレーンゲーム
+ <https://asatan.com/keyword/2129> 
+ ソフトクリーム
+ <https://asatan.com/keyword/39> 
+ ミント
+ <https://asatan.com/keyword/3041> 
+ 赤みそ
+ <https://asatan.com/keyword/3429> 
  asatan[アサタン] | 旭川のグルメ/観光/ショップ/イベント情報満載 <https://www.facebook.com/asatankun/>
  <https://twitter.com/intent/follow?screen_name=asatankun>
  <https://asatan.com/> 

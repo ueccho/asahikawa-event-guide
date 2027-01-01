@@ -41,11 +41,11 @@ WEBチケット購入 <https://www.kkday.com/ja/product/128506-hokkaido-asahiyam
 白
 黃
  Language
-English <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j-server.com/LUCAKC/ns/warning_mess.cgi%3furl=https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202612.html%26target=_top&SLANG=ja&TLANG=en&XMODE=0>
-簡体字 <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j-server.com/LUCAKC/ns/warning_mess.cgi%3furl=https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202612.html%26target=_top&SLANG=ja&TLANG=zh&XMODE=0>
-繁体字 <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j-server.com/LUCAKC/ns/warning_mess.cgi%3furl=https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202612.html%26target=_top&SLANG=ja&TLANG=zhb&XMODE=0>
-한국어 <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j-server.com/LUCAKC/ns/warning_mess.cgi%3furl=https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202612.html%26target=_top&SLANG=ja&TLANG=ko&XMODE=0>
-русский язык <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j-server.com/LUCAKC/ns/warning_mess.cgi%3furl=https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202612.html%26target=_top&SLANG=ja&TLANG=ru&XMODE=0>
+English <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j-server.com/LUCAKC/ns/warning_mess.cgi%3furl=https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202701.html%26target=_top&SLANG=ja&TLANG=en&XMODE=0>
+簡体字 <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j-server.com/LUCAKC/ns/warning_mess.cgi%3furl=https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202701.html%26target=_top&SLANG=ja&TLANG=zh&XMODE=0>
+繁体字 <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j-server.com/LUCAKC/ns/warning_mess.cgi%3furl=https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202701.html%26target=_top&SLANG=ja&TLANG=zhb&XMODE=0>
+한국어 <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j-server.com/LUCAKC/ns/warning_mess.cgi%3furl=https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202701.html%26target=_top&SLANG=ja&TLANG=ko&XMODE=0>
+русский язык <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j-server.com/LUCAKC/ns/warning_mess.cgi%3furl=https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202701.html%26target=_top&SLANG=ja&TLANG=ru&XMODE=0>
  チケット <https://www.kkday.com/ja/product/128506-hokkaido-asahiyama-zoo-admission-ticket-japan?cid=13229&ud1=officialsite>
 ページの本文です。
 イベント
@@ -57,11 +57,9 @@ English <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j
 本日のスケジュール
 現在募集中のイベント
 開園日カレンダー・月別イベント
-本日のスケジュール
-※旭山動物園は12月30日（水）から1月1日（金）まで休園となります。
 現在募集中のイベント
-2026年12月の開園日
-次の月 <https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202701.html#eventCalendar>
+2027年1月の開園日
+次の月 <https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202702.html#eventCalendar>
  | 日曜日
  | 月曜日
  | 火曜日
@@ -72,7 +70,11 @@ English <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j
  | 
  | 
  | 
+ | 
+ | 
+ | 
 1
+休園
  | 
 2
  | 
@@ -131,10 +133,12 @@ English <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j
 29
  | 
 30
-休園
  | 
 31
-休園
+ | 
+ | 
+ | 
+ | 
  | 
  | 
 通常開園（2026年）
@@ -189,14 +193,20 @@ English <https://honyaku.j-server.com/LUCAKC/ns/tl_ex.cgi?SURL=https://honyaku.j
  | 8/10(火)〜8/16(月)
  | 9:30〜21:00
  | 20:00
-12月のイベント一覧
-次の月 <https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202701.html#eventList>
+1月のイベント一覧
+次の月 <https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/event202702.html#eventList>
 第27回旭山動物園動物読書感想文コンクールの実施について
 12月7日（月）～1月25日（月）
  <https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d085063.html>
 第32回旭山動物園動物ふれあいフォトコンテストの作品募集について
 12月20日（日）～1月31日（日）
  <https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d085062.html>
+「ワンポイントガイド」スケジュール
+1月3日（日）～1月31日（日）
+ <https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d05498410.html>
+事前予約制園内イベント「とことん旭山」
+1月9日（土）
+ <https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/event/d079724.html>
 フッターです。
 上部へ戻る
  チャットボットでご質問にお答えいたします。
