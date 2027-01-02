@@ -198,30 +198,30 @@ asatanトップ <https://asatan.com/>
 週間
 月間
  1
- <https://asatan.com/articles/11711>
- 焼きそば・うどん・カツラーメン！みんな大好き麺特集【旭川... <https://asatan.com/articles/11711>
- ブロンズ
- 恵美 <https://asatan.com/users/3157>
- 2
  <https://asatan.com/articles/11725>
 【2027年】旭川市で年末年始に営業しているお店・営業時間... <https://asatan.com/articles/11725>
  asatan公認
  asatan <https://asatan.com/users/7>
+ 2
+ <https://asatan.com/articles/11715>
+郊外で飲むならココ！隠れ家居酒屋から本格焼肉までオススメの... <https://asatan.com/articles/11715>
+ ゴールド
+ も～ちゃ <https://asatan.com/users/410>
  3
+ <https://asatan.com/articles/11711>
+ 焼きそば・うどん・カツラーメン！みんな大好き麺特集【旭川... <https://asatan.com/articles/11711>
+ ブロンズ
+ 恵美 <https://asatan.com/users/3157>
+ 4
  <https://asatan.com/articles/9148>
 【毎日更新】旭川近郊お悔やみ情報 <https://asatan.com/articles/9148>
  asatan公認
  asatan <https://asatan.com/users/7>
- 4
- <https://asatan.com/articles/11684>
-寒い日に食べたい！旭川の焼きグルメをテイクアウト <https://asatan.com/articles/11684>
- ゴールド
- あじつけたまご <https://asatan.com/users/101>
  5
- <https://asatan.com/articles/11517>
-寒い冬こそ食べたい！心も体も温まる旭川市のおすすめカレー店... <https://asatan.com/articles/11517>
+ <https://asatan.com/articles/11664>
+そばと丼物のセットが670円などランチタイムがお得なおそば... <https://asatan.com/articles/11664>
  ゴールド
- つづり。 <https://asatan.com/users/1125>
+ 都良（TORA） <https://asatan.com/users/35>
  1
  <https://asatan.com/articles/11664>
 そばと丼物のセットが670円などランチタイムがお得なおそば... <https://asatan.com/articles/11664>
@@ -233,20 +233,20 @@ asatanトップ <https://asatan.com/>
  シルバー
  パグわんわん <https://asatan.com/users/687>
  3
- <https://asatan.com/articles/11707>
-旭川に新店続々オープン！大町にお肉屋さん＆永山に万代が登場... <https://asatan.com/articles/11707>
- ゴールド
- あじつけたまご <https://asatan.com/users/101>
- 4
  <https://asatan.com/articles/9148>
 【毎日更新】旭川近郊お悔やみ情報 <https://asatan.com/articles/9148>
  asatan公認
  asatan <https://asatan.com/users/7>
- 5
- <https://asatan.com/articles/11696>
-ピザにスープカレー、喫茶店のオムライス！ジャンルいろいろ旭... <https://asatan.com/articles/11696>
+ 4
+ <https://asatan.com/articles/11707>
+旭川に新店続々オープン！大町にお肉屋さん＆永山に万代が登場... <https://asatan.com/articles/11707>
  ゴールド
- も～ちゃ <https://asatan.com/users/410>
+ あじつけたまご <https://asatan.com/users/101>
+ 5
+ <https://asatan.com/articles/11517>
+寒い冬こそ食べたい！心も体も温まる旭川市のおすすめカレー店... <https://asatan.com/articles/11517>
+ ゴールド
+ つづり。 <https://asatan.com/users/1125>
  1
  <https://asatan.com/articles/11628>
 ギョウザ・野菜炒め・しょうが焼き！おいしい定食ランチが味わ... <https://asatan.com/articles/11628>
